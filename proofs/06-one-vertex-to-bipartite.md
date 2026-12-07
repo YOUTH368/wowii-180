@@ -2,7 +2,7 @@
 
 设 \(G\) 为至少两点的有限简单连通图，\(L\) 是最大生成树叶数，\(\alpha\) 是独立数，\(b\) 是最大诱导二分子图阶，\(M\) 是最大偶距离球的大小（含根）。
 
-**定理。** 记 \(\tau=n-\alpha\) 为最小顶点覆盖数。若 \(G\) 非二分，则 \(L+\tau\ge M+2\)。因此，若删去至多一个顶点即能使 \(G\) 二分（即 \(b\ge n-1\)），则第 180 题成立。非二分情形由 \(b=n-1\) 直接代入；二分情形由 \(b=n\)、或已知的 [\(L+b\ge2\alpha+1\)](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v15i1r33/pdf/) 和 \(M\le\alpha\) 得到。
+**定理。** 记 \(\tau=n-\alpha\) 为最小顶点覆盖数。若 \(G\) 非二分，则 \(L+\tau\ge M+2\)。因此，若删去至多一个顶点即能使 \(G\) 二分（即 \(b\ge n-1\)），则第 180 题成立。非二分情形由 \(b=n-1\) 直接代入；二分情形由已知的 [\(L+b\ge2\alpha+1\)](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v15i1r33/pdf/) 和 \(M\le\alpha\) 立即推出。
 
 ## 1. 一个逐项非负的计数式
 
