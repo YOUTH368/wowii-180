@@ -13,3 +13,9 @@
 - [九点有限核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
 新增结果应标明是一般证明、子类证明、反例，还是有限核验。
+
+## 许可
+
+- 原创证明和说明文档： [CC BY 4.0](LICENSE-CC-BY-4.0.md)。
+- 原创核验代码（`verification/explore.py`、`verification/exhaustive-extensions.cpp`）：[MIT](LICENSE-MIT)。
+- Graph Atlas 数据（`verification/atlas.dat.gz`）：保留 [NetworkX 原许可](verification/NetworkX-LICENSE.txt)，不重新授权。

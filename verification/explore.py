@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 import gzip
 from collections import deque
 from collections import Counter

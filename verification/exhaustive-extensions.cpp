@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Build: g++ -O3 -std=c++17 exhaustive-extensions.cpp -o exhaustive-extensions
 // Run: zcat atlas.dat.gz | ./exhaustive-extensions
 #include <algorithm>
