@@ -25,6 +25,7 @@
 - [二分图替换桥](proofs/13-bipartite-bridge-replacement.md)：匹配条件下保持猜想；桥路径中两个相邻二度点可压缩，猜想余量不变。
 - [二分块内的边替换](proofs/14-bipartite-block-replacement.md)：把桥的规则推广到二分块的非桥边；给出六点例子解释为何不能直接推广到任意边。
 - [删除两个顶点可二分](proofs/15-two-vertices-to-bipartite.md)：证明全部 $b\ge n-2$ 的连通图；允许奇环任意重叠。
+- [由二度路径连接的森林分量](proofs/16-degree-two-corridors.md)：给出不限制最少删点数的充分条件，允许同层边跨越指定森林分量。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
 - [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
