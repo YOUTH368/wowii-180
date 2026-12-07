@@ -1,0 +1,44 @@
+n=2 graphs=1 short-root-proof=1 known-Waller-proof=0 exact=0 exact-equalities=0
+n=3 graphs=2 short-root-proof=2 known-Waller-proof=0 exact=0 exact-equalities=0
+n=4 graphs=6 short-root-proof=6 known-Waller-proof=0 exact=0 exact-equalities=0
+n=5 graphs=21 short-root-proof=21 known-Waller-proof=0 exact=0 exact-equalities=0
+n=6 graphs=112 short-root-proof=110 known-Waller-proof=0 exact=2 exact-equalities=2
+n=7 graphs=853 short-root-proof=833 known-Waller-proof=7 exact=13 exact-equalities=13
+n=8 graphs=11117 short-root-proof=10819 known-Waller-proof=73 exact=225 exact-equalities=92
+n=9 graphs=261080 short-root-proof=256240 known-Waller-proof=785 exact=4055 exact-equalities=642
+n=10 graphs=11716571 short-root-proof=11589853 known-Waller-proof=30134 exact=96584 exact-equalities=5342
+
+00/32 n=11 graphs=31630191 short-root-proof=31459393 known-Waller-proof=83176 exact=87622 exact-equalities=2341
+01/32 n=11 graphs=29682141 short-root-proof=29526879 known-Waller-proof=55535 exact=99727 exact-equalities=2519
+02/32 n=11 graphs=27608615 short-root-proof=27453355 known-Waller-proof=76307 exact=78953 exact-equalities=3093
+03/32 n=11 graphs=34948492 short-root-proof=34812500 known-Waller-proof=48640 exact=87352 exact-equalities=1596
+04/32 n=11 graphs=28728180 short-root-proof=28544702 known-Waller-proof=72506 exact=110972 exact-equalities=1263
+05/32 n=11 graphs=35172547 short-root-proof=35039465 known-Waller-proof=50939 exact=82143 exact-equalities=805
+06/32 n=11 graphs=36328447 short-root-proof=36210837 known-Waller-proof=35806 exact=81804 exact-equalities=484
+07/32 n=11 graphs=33436678 short-root-proof=33322717 known-Waller-proof=36796 exact=77165 exact-equalities=1061
+08/32 n=11 graphs=32729466 short-root-proof=32545745 known-Waller-proof=62951 exact=120770 exact-equalities=1877
+09/32 n=11 graphs=28578522 short-root-proof=28476296 known-Waller-proof=35833 exact=66393 exact-equalities=1696
+10/32 n=11 graphs=33113149 short-root-proof=32919390 known-Waller-proof=50639 exact=143120 exact-equalities=4407
+11/32 n=11 graphs=30708473 short-root-proof=30504175 known-Waller-proof=73328 exact=130970 exact-equalities=697
+12/32 n=11 graphs=26596580 short-root-proof=26480628 known-Waller-proof=37879 exact=78073 exact-equalities=1650
+13/32 n=11 graphs=29818429 short-root-proof=29729525 known-Waller-proof=29356 exact=59548 exact-equalities=2153
+14/32 n=11 graphs=29786991 short-root-proof=29630860 known-Waller-proof=17135 exact=138996 exact-equalities=1581
+15/32 n=11 graphs=31000243 short-root-proof=30798361 known-Waller-proof=42465 exact=159417 exact-equalities=942
+16/32 n=11 graphs=25702568 short-root-proof=25593128 known-Waller-proof=41260 exact=68180 exact-equalities=535
+17/32 n=11 graphs=32391226 short-root-proof=32116292 known-Waller-proof=50131 exact=224803 exact-equalities=1262
+18/32 n=11 graphs=26195660 short-root-proof=25997199 known-Waller-proof=28158 exact=170303 exact-equalities=823
+19/32 n=11 graphs=25584415 short-root-proof=25403703 known-Waller-proof=24572 exact=156140 exact-equalities=442
+20/32 n=11 graphs=30972927 short-root-proof=30864779 known-Waller-proof=29614 exact=78534 exact-equalities=159
+21/32 n=11 graphs=31537654 short-root-proof=31394312 known-Waller-proof=23817 exact=119525 exact-equalities=653
+22/32 n=11 graphs=31821454 short-root-proof=31672912 known-Waller-proof=47450 exact=101092 exact-equalities=151
+23/32 n=11 graphs=28566757 short-root-proof=28434988 known-Waller-proof=22775 exact=108994 exact-equalities=1411
+24/32 n=11 graphs=30554679 short-root-proof=30344012 known-Waller-proof=35429 exact=175238 exact-equalities=1527
+25/32 n=11 graphs=31919105 short-root-proof=31661411 known-Waller-proof=78718 exact=178976 exact-equalities=3786
+26/32 n=11 graphs=31277715 short-root-proof=30932382 known-Waller-proof=60022 exact=285311 exact-equalities=5325
+27/32 n=11 graphs=34926129 short-root-proof=34632543 known-Waller-proof=60184 exact=233402 exact-equalities=2963
+28/32 n=11 graphs=31472583 short-root-proof=31238221 known-Waller-proof=50720 exact=183642 exact-equalities=4064
+29/32 n=11 graphs=38914779 short-root-proof=38675500 known-Waller-proof=48164 exact=191115 exact-equalities=1669
+30/32 n=11 graphs=42112215 short-root-proof=41799561 known-Waller-proof=78146 exact=234508 exact-equalities=1838
+31/32 n=11 graphs=32883555 short-root-proof=32701935 known-Waller-proof=63890 exact=117730 exact-equalities=3023
+
+n=11 graphs=1006700565 short-root-proof=1000917706 known-Waller-proof=1552341 exact=4230518 exact-equalities=57796

@@ -20,12 +20,13 @@
 - [同层边集中在一个偶数距离层](proofs/08-single-even-layer.md)：允许该层有任意多个重叠的环，不要求对应树路径不共边。
 - [两项缩图规则](proofs/09-twin-reductions.md)：加入相邻孪生点或复制已有叶子都保留结论，可排除一批最小反例候选。
 - [不相邻孪生点的缩图规则](proofs/10-false-twin-reduction.md)：最小反例不能有度数至多 3 的一对不相邻孪生点，并给出一般阈值。
-- [九点有限核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
+- [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
+- [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
 新增结果应标明是一般证明、子类证明、反例，还是有限核验。
 
 ## 许可
 
 - 原创证明和说明文档： [CC BY 4.0](LICENSE-CC-BY-4.0.md)。
-- 原创核验代码（`verification/explore.py`、`verification/exhaustive-extensions.cpp`）：[MIT](LICENSE-MIT)。
+- 原创核验代码（`verification/explore.py`、`verification/exhaustive-extensions.cpp`、`verification/graph6-exact.cpp`）：[MIT](LICENSE-MIT)。
 - Graph Atlas 数据（`verification/atlas.dat.gz`）：保留 [NetworkX 原许可](verification/NetworkX-LICENSE.txt)，不重新授权。
