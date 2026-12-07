@@ -4,7 +4,9 @@
 >
 > **最新已证范围：** 所有连通仙人掌图（两个不同的环至多共享一个顶点），以及删去至多两个顶点即可变成二分图的连通图。连通块图也已另行证明。
 >
-> **审查状态（2026-12-07）：** 另一名 AI 审查者逐步复核了仙人掌图证明与删一点可二分的证明，未发现数学漏洞。[阅览审查记录](proofs/REVIEW-2026-12-07.md)。这不是 Lean 形式化验证或外部同行评审。
+> **审查状态（2026-12-07）：** 另一名 AI 审查者逐步复核了仙人掌图证明与删一点可二分的证明，未发现数学漏洞。[阅览审查记录](proofs/REVIEW-2026-12-07.md)。这不是 Lean 形式化验证或外部同行评审。 
+>
+> **多邻域删点证明（2026-12-08，北京时间）：** [第 23 节](proofs/23-multi-neighborhood-deletion.md)中的删点不等式和十点例子另经独立 AI 复核；没有外部同行评审或 Lean 核验。
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
@@ -30,6 +32,7 @@
 - [改进独立数下界](proofs/18-independence-bound-equality.md)：刻画旧下界的等号必要条件，并由一度点个数和顶点连通度给出新的充分条件。
 - [距离类大小至多为独立数加一](proofs/19-independence-plus-one.md)：利用旧独立数下界的等号结构，证明所有 $P\le\alpha+1$ 的图，不再对一度点加限制。
 - [团状顶点覆盖与叶数下界取等](proofs/20-clique-cover-tight-leaf-bound.md)：不限制奇偶距离类大小，给出根据团分量与非割点数量判断的充分条件。
+- [跨多个邻域的删点判据](proofs/23-multi-neighborhood-deletion.md)：删点不必共享邻居，给出了旧规则无法覆盖的十点例子。
 - [完整的顶点连通度下界](proofs/22-connectivity-full-unit.md)：证明 $L+b\ge2\alpha+\kappa$，覆盖所有 $P\le\alpha+\kappa-1$ 的图。
 - [奇偶对称形式核验至 11 点](verification/geng-parity-through-11.md)：在先前偶距离核验的基础上，检查每个根的奇、偶距离类，仍未见反例。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
