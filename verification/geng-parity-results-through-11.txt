@@ -1,0 +1,44 @@
+n=2 graphs=1 short-root-proof=1 degree-proof=0 alpha-or-order-proof=0 exact=0 exact-equalities=0
+n=3 graphs=2 short-root-proof=1 degree-proof=1 alpha-or-order-proof=0 exact=0 exact-equalities=0
+n=4 graphs=6 short-root-proof=4 degree-proof=2 alpha-or-order-proof=0 exact=0 exact-equalities=0
+n=5 graphs=21 short-root-proof=14 degree-proof=7 alpha-or-order-proof=0 exact=0 exact-equalities=0
+n=6 graphs=112 short-root-proof=70 degree-proof=36 alpha-or-order-proof=6 exact=0 exact-equalities=0
+n=7 graphs=853 short-root-proof=526 degree-proof=271 alpha-or-order-proof=22 exact=34 exact-equalities=14
+n=8 graphs=11117 short-root-proof=7048 degree-proof=3303 alpha-or-order-proof=356 exact=410 exact-equalities=151
+n=9 graphs=261080 short-root-proof=171863 degree-proof=74018 alpha-or-order-proof=3600 exact=11599 exact-equalities=1484
+n=10 graphs=11716571 short-root-proof=8072272 degree-proof=3202857 alpha-or-order-proof=69183 exact=372259 exact-equalities=17402
+
+order11 shard 0/32: n=11 graphs=31630191 short-root-proof=22647665 degree-proof=8252013 alpha-or-order-proof=179781 exact=550732 exact-equalities=9238
+order11 shard 1/32: n=11 graphs=29682141 short-root-proof=20749018 degree-proof=8283549 alpha-or-order-proof=146981 exact=502593 exact-equalities=7489
+order11 shard 2/32: n=11 graphs=27608615 short-root-proof=19596901 degree-proof=7375790 alpha-or-order-proof=162750 exact=473174 exact-equalities=7147
+order11 shard 3/32: n=11 graphs=34948492 short-root-proof=25066545 degree-proof=9247671 alpha-or-order-proof=107251 exact=527025 exact-equalities=8072
+order11 shard 4/32: n=11 graphs=28728180 short-root-proof=20489150 degree-proof=7517336 alpha-or-order-proof=137639 exact=584055 exact-equalities=8223
+order11 shard 5/32: n=11 graphs=35172547 short-root-proof=25335333 degree-proof=9118467 alpha-or-order-proof=122428 exact=596319 exact-equalities=9670
+order11 shard 6/32: n=11 graphs=36328447 short-root-proof=25956367 degree-proof=9715410 alpha-or-order-proof=115574 exact=541096 exact-equalities=6300
+order11 shard 7/32: n=11 graphs=33436678 short-root-proof=23963375 degree-proof=8831540 alpha-or-order-proof=106769 exact=534994 exact-equalities=10421
+order11 shard 8/32: n=11 graphs=32729466 short-root-proof=24116029 degree-proof=7830217 alpha-or-order-proof=126177 exact=657043 exact-equalities=14478
+order11 shard 9/32: n=11 graphs=28578522 short-root-proof=19615177 degree-proof=8407914 alpha-or-order-proof=112409 exact=443022 exact-equalities=6341
+order11 shard 10/32: n=11 graphs=33113149 short-root-proof=23385489 degree-proof=9001242 alpha-or-order-proof=146799 exact=579619 exact-equalities=12901
+order11 shard 11/32: n=11 graphs=30708473 short-root-proof=22325326 degree-proof=7607645 alpha-or-order-proof=140729 exact=634773 exact-equalities=6787
+order11 shard 12/32: n=11 graphs=26596580 short-root-proof=18838346 degree-proof=7233790 alpha-or-order-proof=99238 exact=425206 exact-equalities=7092
+order11 shard 13/32: n=11 graphs=29818429 short-root-proof=21055214 degree-proof=8277111 alpha-or-order-proof=95841 exact=390263 exact-equalities=10189
+order11 shard 14/32: n=11 graphs=29786991 short-root-proof=21421346 degree-proof=7774809 alpha-or-order-proof=59831 exact=531005 exact-equalities=6833
+order11 shard 15/32: n=11 graphs=31000243 short-root-proof=22171991 degree-proof=8093059 alpha-or-order-proof=92635 exact=642558 exact-equalities=5976
+order11 shard 16/32: n=11 graphs=25702568 short-root-proof=17651614 degree-proof=7540099 alpha-or-order-proof=94537 exact=416318 exact-equalities=6192
+order11 shard 17/32: n=11 graphs=32391226 short-root-proof=24136409 degree-proof=7337893 alpha-or-order-proof=126224 exact=790700 exact-equalities=7395
+order11 shard 18/32: n=11 graphs=26195660 short-root-proof=18646250 degree-proof=6846280 alpha-or-order-proof=72964 exact=630166 exact-equalities=6894
+order11 shard 19/32: n=11 graphs=25584415 short-root-proof=18422380 degree-proof=6509013 alpha-or-order-proof=59429 exact=593593 exact-equalities=6806
+order11 shard 20/32: n=11 graphs=30972927 short-root-proof=21986753 degree-proof=8451440 alpha-or-order-proof=79256 exact=455478 exact-equalities=3261
+order11 shard 21/32: n=11 graphs=31537654 short-root-proof=22431002 degree-proof=8470278 alpha-or-order-proof=77468 exact=558906 exact-equalities=5001
+order11 shard 22/32: n=11 graphs=31821454 short-root-proof=22217484 degree-proof=8979849 alpha-or-order-proof=107210 exact=516911 exact-equalities=3258
+order11 shard 23/32: n=11 graphs=28566757 short-root-proof=19811663 degree-proof=8176409 alpha-or-order-proof=85722 exact=492963 exact-equalities=8634
+order11 shard 24/32: n=11 graphs=30554679 short-root-proof=22096565 degree-proof=7696480 alpha-or-order-proof=94593 exact=667041 exact-equalities=8669
+order11 shard 25/32: n=11 graphs=31919105 short-root-proof=22384460 degree-proof=8635493 alpha-or-order-proof=193564 exact=705588 exact-equalities=11778
+order11 shard 26/32: n=11 graphs=31277715 short-root-proof=22337443 degree-proof=7996690 alpha-or-order-proof=153268 exact=790314 exact-equalities=16933
+order11 shard 27/32: n=11 graphs=34926129 short-root-proof=25099535 degree-proof=8924411 alpha-or-order-proof=154233 exact=747950 exact-equalities=10643
+order11 shard 28/32: n=11 graphs=31472583 short-root-proof=22105505 degree-proof=8575494 alpha-or-order-proof=125298 exact=666286 exact-equalities=13080
+order11 shard 29/32: n=11 graphs=38914779 short-root-proof=28575588 degree-proof=9441788 alpha-or-order-proof=126569 exact=770834 exact-equalities=9805
+order11 shard 30/32: n=11 graphs=42112215 short-root-proof=31085076 degree-proof=9888004 alpha-or-order-proof=205486 exact=933649 exact-equalities=12269
+order11 shard 31/32: n=11 graphs=32883555 short-root-proof=23185585 degree-proof=9007419 alpha-or-order-proof=127622 exact=562929 exact-equalities=10178
+
+All-exact cross-check: n=8 graphs=11117 short-root-proof=0 degree-proof=0 alpha-or-order-proof=0 exact=11117 exact-equalities=696
