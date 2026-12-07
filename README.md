@@ -1,2 +1,15 @@
-# wowii-180
-WOWII #180 research notes and verification
+# WOWII 第 180 题
+
+**研究状态：一般情形未解决。** 本仓库记录可核查的部分证明和有限验证，不声称已经解决原题。
+
+设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
+
+## 已核查的进展
+
+- [基本情形](proofs/01-basic-cases.md)：当某个实现 M 的顶点离心率至多 3，或 b = α + 1 时，猜想成立。
+- [奇数距离层方法](proofs/02-odd-layers.md)：证明了一类不限直径的情形。
+- [奇数层孤立点的删减](proofs/04-odd-layer-pruning.md)：覆盖所有碍事孤立点位于最外奇数层的情形，并给出更一般的充分条件。
+- [所有连通块图](proofs/03-block-graphs.md)：沿块分解归纳，得到不限制大小或直径的完整子类证明。
+- [九点有限核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
+
+新增结果应标明是一般证明、子类证明、反例，还是有限核验。

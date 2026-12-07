@@ -1,0 +1,5 @@
+FIXED I FAIL n=9 alpha=5 b=8 gamma=5 M=6 min-ecc=6 Amax=3 Amin=2 Iw=482 edges: 0-3 0-7 0-8 1-3 1-4 2-4 2-5 2-6 3-8
+FIXED I FAIL n=8 alpha=4 b=7 gamma=5 M=5 min-ecc=6 Amax=3 Amin=2 Iw=228 edges: 0-1 0-6 0-7 1-2 1-7 2-3 3-4 4-5
+n=7 extension-representations=853 short-root-proof=0 exact=853 exact-equalities=95 strong-fails=0 fixed-I-fails=0
+n=8 extension-representations=108331 short-root-proof=0 exact=108331 exact-equalities=4201 strong-fails=0 fixed-I-fails=5
+n=9 extension-representations=27624405 short-root-proof=27372332 exact=252073 exact-equalities=26305 strong-fails=0 fixed-I-fails=136
