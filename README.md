@@ -29,6 +29,7 @@
 - [原题与奇偶对称形式的等价](proofs/17-parity-equivalence.md)：若奇距离类出现违反，两份图加一个点可构造原题的偶距离反例。
 - [改进独立数下界](proofs/18-independence-bound-equality.md)：刻画旧下界的等号必要条件，并由一度点个数和顶点连通度给出新的充分条件。
 - [距离类大小至多为独立数加一](proofs/19-independence-plus-one.md)：利用旧独立数下界的等号结构，证明所有 $P\le\alpha+1$ 的图，不再对一度点加限制。
+- [团状顶点覆盖与叶数下界取等](proofs/20-clique-cover-tight-leaf-bound.md)：不限制奇偶距离类大小，给出根据团分量与非割点数量判断的充分条件。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
 - [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
