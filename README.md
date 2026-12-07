@@ -33,6 +33,7 @@
 - [距离类大小至多为独立数加一](proofs/19-independence-plus-one.md)：利用旧独立数下界的等号结构，证明所有 $P\le\alpha+1$ 的图，不再对一度点加限制。
 - [团状顶点覆盖与叶数下界取等](proofs/20-clique-cover-tight-leaf-bound.md)：不限制奇偶距离类大小，给出根据团分量与非割点数量判断的充分条件。
 - [跨多个邻域的删点判据](proofs/23-multi-neighborhood-deletion.md)：删点不必共享邻居，给出了旧规则无法覆盖的十点例子。
+- [只取空 $X_0$ 的局限](proofs/24-deletion-certificate-limits.md)：七点反例及任意大的例子表明，删点不能一律要求由保留的覆盖点支配；原猜想仍取等。
 - [完整的顶点连通度下界](proofs/22-connectivity-full-unit.md)：证明 $L+b\ge2\alpha+\kappa$，覆盖所有 $P\le\alpha+\kappa-1$ 的图。
 - [奇偶对称形式核验至 11 点](verification/geng-parity-through-11.md)：在先前偶距离核验的基础上，检查每个根的奇、偶距离类，仍未见反例。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
