@@ -22,6 +22,7 @@
 - [不相邻孪生点的缩图规则](proofs/10-false-twin-reduction.md)：最小反例不能有度数至多 3 的一对不相邻孪生点，并给出一般阈值。
 - [悬挂路径缩图](proofs/11-pendant-path-reduction.md)：最小反例的叶子向内不能接连遇到两个二度点；给出奇偶对称形式。
 - [用森林处理重叠同层边](proofs/12-overlapping-horizontal-edges.md)：允许同层边跨多个距离层、对应的树路径共边；给出一个新的充分条件。
+- [二分图替换桥](proofs/13-bipartite-bridge-replacement.md)：匹配条件下保持猜想；桥路径中两个相邻二度点可压缩，猜想余量不变。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
 - [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
