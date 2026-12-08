@@ -50,6 +50,7 @@
 - [不同双连通块混用三种判据](proofs/36-mixed-block-certificates.md)：覆盖既含需删多点的奇偶块，又含非奇偶块的一类图。
 - [二度走廊与外部尾路径](proofs/37-exterior-tails.md)：最优广度优先树的外部尾可翻转，排除一批潜在的删三点反例结构。
 - [彻底消除二度尾路径的染色冲突](proofs/38-tail-conflict-eliminated.md)：最优广度优先树在指定森林外没有分支时，逐根不等式成立，不限制外部叶数量。
+- [无外部叶的三臂结构](proofs/39-tripod-no-exterior-leaves.md)：排除最优广度优先树含一个外部分支时的一类删三点反例候选。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
 - [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
