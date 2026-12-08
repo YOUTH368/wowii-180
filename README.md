@@ -52,6 +52,7 @@
 - [彻底消除二度尾路径的染色冲突](proofs/38-tail-conflict-eliminated.md)：最优广度优先树在指定森林外没有分支时，逐根不等式成立，不限制外部叶数量。
 - [无外部叶的三臂结构](proofs/39-tripod-no-exterior-leaves.md)：排除最优广度优先树含一个外部分支时的一类删三点反例候选。
 - [排除无外部叶的其余三臂结构](proofs/40-tripod-opposite-branch.md)：用两次换边处理分支点在另一奇偶类的情形，不再限制分支点奇偶。
+- [延长悬挂路径消去外部真叶](proofs/41-extend-exterior-leaves.md)：把一批有外部叶的三臂候选规约到已排除的无外部叶情形。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
 - [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
