@@ -58,6 +58,7 @@
 - [同侧分支与一片外部叶](proofs/44-one-exterior-tail-even-branch.md)：根在森林内时，用翻转与换边排除相应的全部单外尾删三点候选。
 - [根在森林外的单外叶三臂](proofs/45-one-exterior-leaf-root-outside.md)：覆盖分支点的两种奇偶，排除这类全部删三点候选。
 - [单外叶的长臂与换边限制](proofs/46-single-leaf-opposite-root-inside.md)：完全排除根侧长臂，并缩小剩余短根侧臂候选。
+- [两条长外尾的删点与翻转](proofs/47-two-long-tails-opposite-branch.md)：覆盖不限制根位置的一大类双外叶候选，两种分支点奇偶均有结论。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
 - [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
