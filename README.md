@@ -36,6 +36,7 @@
 - [只取空 $X_0$ 的局限](proofs/24-deletion-certificate-limits.md)：七点反例及任意大的例子表明，删点不能一律要求由保留的覆盖点支配；原猜想仍取等。
 - [完整的顶点连通度下界](proofs/22-connectivity-full-unit.md)：证明 $L+b\ge2\alpha+\kappa$，覆盖所有 $P\le\alpha+\kappa-1$ 的图。
 - [奇偶对称形式核验至 11 点](verification/geng-parity-through-11.md)：在先前偶距离核验的基础上，检查每个根的奇、偶距离类，仍未见反例。
+- [一度点与无爪图](proofs/25-pendant-and-claw-free.md)：证明有一度点时 $L+b\ge n+2$，从而覆盖所有有一度点的连通无爪图。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
 - [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
