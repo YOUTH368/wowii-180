@@ -39,6 +39,7 @@
 - [一度点与无爪图](proofs/25-pendant-and-claw-free.md)：证明有一度点时 $L+b\ge n+2$，从而覆盖所有有一度点的连通无爪图。
 - [两种颜色类不平衡的极大连通二分子图](proofs/26-unbalanced-bipartite-component.md)：改进 $L+b$ 下界，覆盖 $P\le\tau+1$ 的部分删三点情形。
 - [全部连通无爪图及 $P\le\tau+1$](proofs/27-claw-free.md)：距离类达到边界时，其根在所有最大独立集中的归属固定；由此证明整个边界，不限最少删点数。
+- [有界最大叶数的有限判定](proofs/28-bounded-leaf-decision.md)：将固定叶数上限下的无限图类化为有限个骨架上的整数线性判定；尚未完成实际求解。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
 - [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
