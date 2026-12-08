@@ -56,6 +56,7 @@
 - [用森林内换边补足最大叶数](proofs/42-local-leaf-improvement.md)：排除一批广度优先树比最优树少一片叶的删三点候选。
 - [排除广度优先树少一片叶的删三点候选](proofs/43-one-leaf-deficit-no-exterior-leaves.md)：走廊和尾路径两种形状都已解决，剩余候选的广度优先树必须最优。
 - [同侧分支与一片外部叶](proofs/44-one-exterior-tail-even-branch.md)：根在森林内时，用翻转与换边排除相应的全部单外尾删三点候选。
+- [根在森林外的单外叶三臂](proofs/45-one-exterior-leaf-root-outside.md)：覆盖分支点的两种奇偶，排除这类全部删三点候选。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
 - [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
