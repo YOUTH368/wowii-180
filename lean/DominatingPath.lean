@@ -532,6 +532,141 @@ theorem two_even_pins_dominating_budgets [Fintype V] [DecidableEq V]
   cases Subsingleton.elim inst₂ inst₁
   exact ⟨inst₁, ⟨T, hT⟩, ⟨W, hW⟩⟩
 
+/-- The paid budgets for both parity sides in Section 50. The difference
+between the bounds is exactly the allowance for retaining a pinned root. -/
+theorem parity_dominating_budgets_of_no_independent_triple [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (r : V) (I : Finset V) (hI : G.IsIndepSet (I : Set V))
+    (A : V → Prop) [DecidablePred A]
+    (hA : A = (fun v => Even (G.dist r v)) ∨ A = (fun v => Odd (G.dist r v))) :
+    let S := I.filter A
+    let paid := fun v => A v ∨ v ∈ I
+    ∃ _ : DecidablePred paid,
+      (∃ T : Finset V, (T.filter paid).card ≤ 3 - S.card ∧ IsConnectedDominating G (T : Set V)) ∧
+      (∃ T : Finset V, r ∈ T ∧
+        (T.filter paid).card ≤ 3 - S.card + (if r ∈ S then 1 else 0) ∧
+        IsConnectedDominating G (T : Set V)) := by
+  classical
+  let S := I.filter A
+  let paid : V → Prop := fun v => A v ∨ v ∈ I
+  let inst : DecidablePred paid := Classical.decPred _
+  let _ : DecidablePred paid := inst
+  have hS (x : V) : x ∈ S ↔ x ∈ I ∧ A x := Finset.mem_filter
+  have hSI : S ⊆ I := Finset.filter_subset _ _
+  have hcard : I.card ≤ 2 := by
+    by_contra! h
+    obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := Finset.two_lt_card_iff.mp h
+    exact hα
+      ((SimpleGraph.compl_adj G a b).mpr ⟨hab, hI ha hb hab⟩)
+      ((SimpleGraph.compl_adj G b c).mpr ⟨hbc, hI hb hc hbc⟩)
+      ((SimpleGraph.compl_adj G a c).mpr ⟨hac, hI ha hc hac⟩)
+  have hSc : S.card ≤ 2 := (Finset.card_le_card hSI).trans hcard
+  have common (T : Finset V) (hrT : r ∈ T) (hc : (T.filter paid).card ≤ 3 - S.card)
+      (hT : IsConnectedDominating G (T : Set V)) :
+      (∃ T : Finset V, (T.filter paid).card ≤ 3 - S.card ∧ IsConnectedDominating G (T : Set V)) ∧
+      (∃ T : Finset V, r ∈ T ∧
+        (T.filter paid).card ≤ 3 - S.card + (if r ∈ S then 1 else 0) ∧
+        IsConnectedDominating G (T : Set V)) :=
+    ⟨⟨T, hc, hT⟩, ⟨T, hrT, hc.trans (Nat.le_add_right _ _), hT⟩⟩
+  refine ⟨inst, ?_⟩
+  by_cases h0 : S.card = 0
+  · obtain ⟨T, hrT, hc, hT⟩ := exists_rooted_dominating_card_le_three G hG hα r
+    exact common T hrT (by simpa [h0] using (Finset.card_filter_le _ _).trans hc) hT
+  by_cases h2 : S.card = 2
+  · obtain ⟨s, hs, t, ht, hst⟩ := Finset.one_lt_card.mp (show 1 < S.card by omega)
+    have hEq : S = I := Finset.eq_of_subset_of_card_le hSI (by omega)
+    rcases hA with ha | ha
+    · have hs' := (hS s).mp hs
+      have ht' := (hS t).mp ht
+      have hsr := congrFun ha s
+      have htr := congrFun ha t
+      obtain ⟨i, ⟨T, hT, hdom⟩, ⟨W, hrW, hW, hdomW⟩⟩ :=
+        two_even_pins_dominating_budgets G hG hα r (I : Set V) hI
+          hs'.1 ht'.1 hst (hsr ▸ hs'.2) (htr ▸ ht'.2)
+      have hrS : r ∈ S := by
+        by_contra hn
+        have hneS : r ≠ s := fun e => hn (e.symm ▸ hs)
+        have hneT : r ≠ t := fun e => hn (e.symm ▸ ht)
+        have hall (v : V) (hv : A v) : ¬ G.Adj r v := by
+          have h := congrFun ha v ▸ hv
+          intro e
+          rw [G.dist_eq_one_iff_adj.mpr e] at h
+          exact (by decide : ¬ Even (1 : ℕ)) h
+        exact hα
+          ((SimpleGraph.compl_adj G r s).mpr ⟨hneS, hall s hs'.2⟩).symm
+          ((SimpleGraph.compl_adj G r t).mpr ⟨hneT, hall t ht'.2⟩)
+          ((SimpleGraph.compl_adj G s t).mpr ⟨hst, hI hs'.1 ht'.1 hst⟩)
+      have hp : paid = (fun v => Even (G.dist r v) ∨ v ∈ (I : Set V)) := by
+        funext v
+        change (A v ∨ v ∈ I) = (Even (G.dist r v) ∨ v ∈ I)
+        rw [ha]
+      have htBound : (T.filter paid).card ≤ 1 := by
+        have heq : T.filter paid = @Finset.filter V _ i T := by simp only [hp]
+        rwa [heq]
+      have hwBound : (W.filter paid).card ≤ 2 := by
+        have heq : W.filter paid = @Finset.filter V _ i W := by simp only [hp]
+        rwa [heq]
+      refine ⟨⟨T, ?_, hdom⟩, ⟨W, hrW, ?_, hdomW⟩⟩
+      · change (T.filter paid).card ≤ 3 - S.card
+        rw [h2]
+        exact htBound
+      · change (W.filter paid).card ≤ 3 - S.card + (if r ∈ S then 1 else 0)
+        rw [h2, if_pos hrS]
+        exact hwBound
+    · have hOdd (v : V) (hv : v ∈ (I : Set V)) : Odd (G.dist r v) := by
+        have hvS : v ∈ S := hEq.symm ▸ hv
+        exact congrFun ha v ▸ ((hS v).mp hvS).2
+      obtain ⟨T, i, hrT, hc, ht⟩ := odd_side_dominating_paid_le_one G hG hα r (I : Set V) hOdd
+      have hp : paid = (fun v => Odd (G.dist r v) ∨ v ∈ (I : Set V)) := by
+        funext v
+        change (A v ∨ v ∈ I) = (Odd (G.dist r v) ∨ v ∈ I)
+        rw [ha]
+      have heq : T.filter paid = @Finset.filter V _ i T := by simp only [hp]
+      exact common T hrT (by simpa [h2, heq]) ht
+  have h1 : S.card = 1 := by omega
+  obtain ⟨s, hs⟩ := Finset.card_pos.mp (show 0 < S.card by omega)
+  have hsI := ((hS s).mp hs).1
+  have hsA := ((hS s).mp hs).2
+  rcases hA with ha | ha
+  · have hp : paid = (fun v => Even (G.dist r v) ∨ v ∈ (I : Set V)) := by
+      funext v
+      change (A v ∨ v ∈ I) = (Even (G.dist r v) ∨ v ∈ I)
+      rw [ha]
+    by_cases he : r = s
+    · have hrI : r ∈ I := he.symm ▸ hsI
+      obtain ⟨T, i, hc, hT⟩ := even_pinned_root_dominating_paid_le_one G hG hα r (I : Set V) hI hrI
+      have heq : T.filter paid = @Finset.filter V _ i T := by simp only [hp]
+      have hc' : (T.filter paid).card ≤ 1 := heq ▸ hc
+      let W := insert r T
+      have hW : IsConnectedDominating G (W : Set V) :=
+        connected_dominating_mono G (fun _ hx => Finset.mem_insert_of_mem hx) hT
+      have hsub : W.filter paid ⊆ insert r (T.filter paid) := by
+        intro v hv
+        rcases Finset.mem_filter.mp hv with ⟨hm, hpay⟩
+        rcases Finset.mem_insert.mp hm with he' | hm'
+        · exact Finset.mem_insert.mpr (Or.inl he')
+        · exact Finset.mem_insert_of_mem (Finset.mem_filter.mpr ⟨hm', hpay⟩)
+      have hcW := (Finset.card_le_card hsub).trans (Finset.card_insert_le r (T.filter paid))
+      exact common W (Finset.mem_insert_self _ _) (by omega) hW
+    · obtain ⟨T, i, hrT, hc, hT⟩ := even_pin_dominating_paid_le_two G hG hα r (I : Set V)
+        hI s hsI he (congrFun ha s ▸ hsA)
+      have heq : T.filter paid = @Finset.filter V _ i T := by simp only [hp]
+      exact common T hrT (by simpa [h1, heq]) hT
+  · by_cases hrI : r ∈ I
+    · obtain ⟨T, i, hrT, hc, hT⟩ := odd_paid_root_dominating_paid_le_two G hG hα r
+        (I : Set V) hI hrI s hsI (congrFun ha s ▸ hsA)
+      have hp : paid = (fun v => Odd (G.dist r v) ∨ v ∈ (I : Set V)) := by
+        funext v
+        change (A v ∨ v ∈ I) = (Odd (G.dist r v) ∨ v ∈ I)
+        rw [ha]
+      have heq : T.filter paid = @Finset.filter V _ i T := by simp only [hp]
+      exact common T hrT (by simpa [h1, heq]) hT
+    · have hf : ¬ paid r := fun h => h.elim
+        (fun e => (by simp : ¬ Odd (G.dist r r)) (congrFun ha r ▸ e)) hrI
+      obtain ⟨T, hrT, hc, hT⟩ := @exists_rooted_dominating_paid_le_two V _ G hG hα r paid inst hf
+      exact common T hrT (by simpa [h1]) hT
+
 end WOWII180
 
 #print axioms WOWII180.exists_rooted_two_step
@@ -559,3 +694,5 @@ end WOWII180
 #print axioms WOWII180.even_pinned_root_dominating_paid_le_one
 
 #print axioms WOWII180.two_even_pins_dominating_budgets
+
+#print axioms WOWII180.parity_dominating_budgets_of_no_independent_triple
