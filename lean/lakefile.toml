@@ -1,5 +1,5 @@
 name = "wowii180_partial"
-defaultTargets = ["PinnedFour"]
+defaultTargets = ["PinnedFour", "DominatingPath"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,6 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 [[lean_lib]]
 name = "PinnedFour"
+
+[[lean_lib]]
+name = "DominatingPath"

@@ -10,7 +10,7 @@
 - `induced_bipartite_card_le_four`：任何诱导二分见证至多四点。
 - `maximum_pinned_bipartite_order_four`：合并存在性与上界，最大阶恰为 4。
 
-五个定理均通过 Lean 4.33.1 检查；启用警告即错误。文件不含 `sorry`。文件底部的 `#print axioms` 输出仅为 `propext`、`Classical.choice`、`Quot.sound`。预算与连通支配集论证、§49–53 的其他结论及完整猜想不在这次核验范围内。
+五个定理均通过 Lean 4.33.1 检查；启用警告即错误。文件不含 `sorry`。文件底部的 `#print axioms` 输出仅为 `propext`、`Classical.choice`、`Quot.sound`。[DominatingPath.lean](DominatingPath.lean) 另外严格核验了 §50 的二步路径与连通支配论证：无独立三元组的连通图对任意根都有至多三点的连通支配集；若根免费，则收费点至多两个。该文件中的四个定理同样没有 `sorry`，只依赖上述三个基础公理。其他收费分支、割点归约及一般猜想仍未形式化。
 
 ## 复现
 
@@ -21,6 +21,7 @@ cd lean
 lake update
 lake exe cache get
 lake env lean -DwarningAsError=true PinnedFour.lean
+lake env lean -DwarningAsError=true DominatingPath.lean
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。
