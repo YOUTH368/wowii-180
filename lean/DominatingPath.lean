@@ -4,6 +4,7 @@ Rooted connected domination lemmas for the independence-at-most-two case.
 -/
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 import Mathlib.Combinatorics.SimpleGraph.Metric
+import Mathlib.Combinatorics.SimpleGraph.Clique
 
 namespace WOWII180
 
@@ -281,6 +282,126 @@ theorem odd_side_dominating_paid_le_one [DecidableEq V]
   obtain ⟨T, ht⟩ := @exists_rooted_dominating_paid_le_one V _ G hG hα r paid inst hr h₂
   exact ⟨T, inst, ht⟩
 
+/-- Diameter bound used in the distance-parity cases of Section 50. -/
+theorem dist_le_three_of_no_independent_triple (G : SimpleGraph V)
+    (hG : G.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (r x : V) : G.dist r x ≤ 3 := by
+  classical
+  by_cases he : r = x
+  · subst x
+    simp
+  by_cases ha : G.Adj r x
+  · rw [G.dist_eq_one_iff_adj.mpr ha]
+    decide
+  have hx : Gᶜ.Adj r x := (SimpleGraph.compl_adj G r x).mpr ⟨he, ha⟩
+  obtain ⟨u, w, hru, huw, hrw⟩ := exists_rooted_two_step G hG r ⟨x, hx⟩
+  by_cases h : w = x
+  · subst x
+    have hd : G.dist r w ≤ 2 := by
+      simpa using (G.dist_le (SimpleGraph.Walk.cons hru (.cons huw .nil)))
+    omega
+  · have h' : G.Adj w x := by
+      by_contra hn
+      exact hα hrw ((SimpleGraph.compl_adj G w x).mpr ⟨h, hn⟩) hx
+    simpa using (G.dist_le (SimpleGraph.Walk.cons hru (.cons huw (.cons h' .nil))))
+
+/-- A paid-root strategy using a free vertex on a prescribed two-step path. -/
+theorem two_step_dominating_paid_le_two [DecidableEq V]
+    (G : SimpleGraph V)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    {r u w : V} (hru : G.Adj r u) (huw : G.Adj u w) (hrw : Gᶜ.Adj r w)
+    (paid : V → Prop) [DecidablePred paid] (hf : ¬ paid u ∨ ¬ paid w) :
+    ∃ T : Finset V, r ∈ T ∧ (T.filter paid).card ≤ 2 ∧
+      IsConnectedDominating G (T : Set V) := by
+  classical
+  let T : Finset V := {r,u,w}
+  have hcard : T.card ≤ 3 := by
+    have h₁ := Finset.card_insert_le r ({u,w} : Finset V)
+    have h₂ := Finset.card_insert_le u ({w} : Finset V)
+    simp only [Finset.card_singleton] at h₂
+    change ({r,u,w} : Finset V).card ≤ 3
+    omega
+  have hsub : T.filter paid ⊂ T := by
+    apply Finset.filter_ssubset.mpr
+    rcases hf with hu | hw
+    · exact ⟨u, by simp [T], hu⟩
+    · exact ⟨w, by simp [T], hw⟩
+  have hlt := Finset.card_lt_card hsub
+  refine ⟨T, by simp [T], by omega, ?_⟩
+  simpa [T] using (two_step_is_connected_dominating G hα hru huw hrw)
+
+/-- With even chosen side, a non-root even pin supplies a two-step path
+whose predecessor is free. -/
+theorem even_pin_dominating_paid_le_two [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (r : V) (I : Set V) (hI : G.IsIndepSet I)
+    (w : V) (hwI : w ∈ I) (hne : r ≠ w) (he : Even (G.dist r w)) :
+    let paid := fun v => Even (G.dist r v) ∨ v ∈ I
+    ∃ (T : Finset V) (_ : DecidablePred paid), r ∈ T ∧
+      (T.filter paid).card ≤ 2 ∧ IsConnectedDominating G (T : Set V) := by
+  classical
+  have ht : G.dist r w ≤ 3 := dist_le_three_of_no_independent_triple G hG hα r w
+  have hnz : G.dist r w ≠ 0 := fun h => hne ((hG.dist_eq_zero_iff).mp h)
+  have h₂ : G.dist r w = 2 := by
+    obtain ⟨k, hk⟩ := he
+    omega
+  have he₂ : G.edist r w = 2 := by
+    unfold SimpleGraph.dist at h₂
+    rw [ENat.toNat_eq_iff] at h₂ <;> try decide
+    simpa using h₂
+  obtain ⟨_, hrw, u, hu⟩ := G.edist_eq_two_iff.mp he₂
+  obtain ⟨hru, hwu⟩ := (G.mem_commonNeighbors).mp hu
+  have huI : u ∉ I := fun h => hI hwI h hwu.ne hwu
+  have huOdd : ¬ Even (G.dist r u) := by
+    rw [G.dist_eq_one_iff_adj.mpr hru]
+    decide
+  let paid : V → Prop := fun v => Even (G.dist r v) ∨ v ∈ I
+  let inst : DecidablePred paid := Classical.decPred _
+  obtain ⟨T, hT⟩ := @two_step_dominating_paid_le_two V _ G hα r u w hru hwu.symm
+    ((SimpleGraph.compl_adj G r w).mpr ⟨hne, hrw⟩) paid inst
+    (Or.inl (fun h => h.elim huOdd huI))
+  exact ⟨T, inst, hT⟩
+
+/-- On the odd selected side, a paid root in the independent set and
+one odd pin leave the distance-two endpoint free. -/
+theorem odd_paid_root_dominating_paid_le_two [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (r : V) (I : Set V) (hI : G.IsIndepSet I) (hrI : r ∈ I)
+    (s : V) (hsI : s ∈ I) (hs : Odd (G.dist r s)) :
+    let paid := fun v => Odd (G.dist r v) ∨ v ∈ I
+    ∃ (T : Finset V) (_ : DecidablePred paid), r ∈ T ∧
+      (T.filter paid).card ≤ 2 ∧ IsConnectedDominating G (T : Set V) := by
+  classical
+  have hrs : r ≠ s := by
+    rintro rfl
+    simp at hs
+  have hcs : Gᶜ.Adj r s := (SimpleGraph.compl_adj G r s).mpr
+    ⟨hrs, hI hrI hsI hrs⟩
+  obtain ⟨u, w, hru, huw, hrw⟩ := exists_rooted_two_step G hG r ⟨s, hcs⟩
+  have e : G.edist r w = 2 :=
+    G.edist_eq_two_iff.mpr ⟨hrw.ne, ((SimpleGraph.compl_adj G r w).mp hrw).2,
+      ⟨u, (G.mem_commonNeighbors).mpr ⟨hru, huw.symm⟩⟩⟩
+  have d : G.dist r w = 2 := by rw [SimpleGraph.dist, e]; rfl
+  have hws : w ≠ s := by
+    rintro rfl
+    rw [d] at hs
+    exact (by decide : ¬ Odd (2 : ℕ)) hs
+  have hwI : w ∉ I := by
+    intro hwi
+    exact hα hrw ((SimpleGraph.compl_adj G w s).mpr
+      ⟨hws, hI hwi hsI hws⟩) hcs
+  have hwEven : ¬ Odd (G.dist r w) := by
+    rw [d]
+    decide
+  let paid : V → Prop := fun v => Odd (G.dist r v) ∨ v ∈ I
+  let inst : DecidablePred paid := Classical.decPred _
+  obtain ⟨T, hT⟩ := @two_step_dominating_paid_le_two V _ G hα r u w hru huw hrw
+    paid inst (Or.inr (fun h => h.elim hwEven hwI))
+  exact ⟨T, inst, hT⟩
+
 end WOWII180
 
 #print axioms WOWII180.exists_rooted_two_step
@@ -297,3 +418,9 @@ end WOWII180
 #print axioms WOWII180.exists_rooted_dominating_paid_le_one
 
 #print axioms WOWII180.odd_side_dominating_paid_le_one
+
+#print axioms WOWII180.dist_le_three_of_no_independent_triple
+#print axioms WOWII180.two_step_dominating_paid_le_two
+#print axioms WOWII180.even_pin_dominating_paid_le_two
+
+#print axioms WOWII180.odd_paid_root_dominating_paid_le_two
