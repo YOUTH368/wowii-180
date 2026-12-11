@@ -1,5 +1,5 @@
 name = "wowii180_partial"
-defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates"]
+defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge"]
 
 [[require]]
 name = "mathlib"
@@ -17,3 +17,6 @@ name = "Section50"
 
 [[lean_lib]]
 name = "JoinCertificates"
+
+[[lean_lib]]
+name = "LeafBridge"
