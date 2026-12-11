@@ -3,6 +3,7 @@ SPDX-License-Identifier: MIT
 Rooted connected domination lemmas for the independence-at-most-two case.
 -/
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.Combinatorics.SimpleGraph.Metric
 
 namespace WOWII180
 
@@ -207,6 +208,79 @@ theorem paid_budget_iff_card_budget [Fintype V] [DecidableEq V]
     rw [card_split W hFW] at hcard
     omega
 
+/-- If the root and every vertex reached by an induced two-step path from
+it are free, a rooted connected dominating set needs at most one paid vertex. -/
+theorem exists_rooted_dominating_paid_le_one [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (r : V) (paid : V → Prop) [DecidablePred paid]
+    (hr : ¬ paid r)
+    (hfree : ∀ u w, G.Adj r u → G.Adj u w → Gᶜ.Adj r w → ¬ paid w) :
+    ∃ T : Finset V, r ∈ T ∧ (T.filter paid).card ≤ 1 ∧
+      IsConnectedDominating G (T : Set V) := by
+  classical
+  by_cases h : ∃ w, Gᶜ.Adj r w
+  · obtain ⟨u, w, hru, huw, hrw⟩ := exists_rooted_two_step G hG r h
+    have hw := hfree u w hru huw hrw
+    have hsub : ({r,u,w} : Finset V).filter paid ⊆ {u} := by
+      intro x hx
+      obtain ⟨hx, hp⟩ := Finset.mem_filter.mp hx
+      have hx' : x = r ∨ x = u ∨ x = w := by simpa using hx
+      rcases hx' with he | he | he
+      · exact (hr (he ▸ hp)).elim
+      · simpa using he
+      · exact (hw (he ▸ hp)).elim
+    refine ⟨{r,u,w}, by simp, ?_, ?_⟩
+    · simpa using Finset.card_le_card hsub
+    · simpa using (two_step_is_connected_dominating G hα hru huw hrw)
+  · refine ⟨{r}, Finset.mem_singleton_self r, ?_, ?_⟩
+    · have hem : ({r} : Finset V).filter paid = ∅ := by
+        ext x
+        simp only [Finset.mem_filter, Finset.mem_singleton, Finset.notMem_empty, iff_false]
+        rintro ⟨rfl, hpr⟩
+        exact hr hpr
+      simp [hem]
+    · simp only [Finset.coe_singleton]
+      refine ⟨?_, ?_⟩
+      · have : Nonempty ({r} : Set V) := ⟨⟨r, by simp⟩⟩
+        exact SimpleGraph.Connected.of_subsingleton
+      · intro x
+        by_cases he : x = r
+        · exact Or.inl (by simp [he])
+        · refine Or.inr ⟨r, by simp, ?_⟩
+          by_contra hadj
+          exact h ⟨x, (SimpleGraph.compl_adj G r x).mpr
+            ⟨fun he' => he he'.symm, hadj⟩⟩
+
+/-- The odd-selected-side case when the independent set is entirely on that
+side: the root and all distance-two vertices are free. -/
+theorem odd_side_dominating_paid_le_one [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (r : V) (I : Set V) (hI : ∀ v ∈ I, Odd (G.dist r v)) :
+    let paid := fun v => Odd (G.dist r v) ∨ v ∈ I
+    ∃ (T : Finset V) (_ : DecidablePred paid), r ∈ T ∧
+      (T.filter paid).card ≤ 1 ∧ IsConnectedDominating G (T : Set V) := by
+  classical
+  let paid : V → Prop := fun v => Odd (G.dist r v) ∨ v ∈ I
+  have hf (v : V) (h : ¬ Odd (G.dist r v)) : ¬ paid v := by
+    rintro (ho | hi)
+    · exact h ho
+    · exact h (hI v hi)
+  have hr : ¬ paid r := hf r (by simp)
+  have h₂ (u w : V) (hru : G.Adj r u) (huw : G.Adj u w)
+      (hrw : Gᶜ.Adj r w) : ¬ paid w := by
+    apply hf
+    have e : G.edist r w = 2 :=
+      G.edist_eq_two_iff.mpr ⟨hrw.ne, ((SimpleGraph.compl_adj G r w).mp hrw).2,
+        ⟨u, (G.mem_commonNeighbors).mpr ⟨hru, huw.symm⟩⟩⟩
+    have d : G.dist r w = 2 := by rw [SimpleGraph.dist, e]; rfl
+    rw [d]
+    decide
+  let inst : DecidablePred paid := Classical.decPred _
+  obtain ⟨T, ht⟩ := @exists_rooted_dominating_paid_le_one V _ G hG hα r paid inst hr h₂
+  exact ⟨T, inst, ht⟩
+
 end WOWII180
 
 #print axioms WOWII180.exists_rooted_two_step
@@ -219,3 +293,7 @@ end WOWII180
 #print axioms WOWII180.include_free_vertices
 
 #print axioms WOWII180.paid_budget_iff_card_budget
+
+#print axioms WOWII180.exists_rooted_dominating_paid_le_one
+
+#print axioms WOWII180.odd_side_dominating_paid_le_one
