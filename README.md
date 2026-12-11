@@ -14,7 +14,7 @@
 
 - [§49 指定点、连通支配与割点拼接](proofs/49-anchored-block-reduction.md)
 - [§50 独立数至多二](proofs/50-independence-at-most-two.md)；[§51 分裂图块](proofs/51-split-blocks.md)
-- [§52 距离奇偶与两分量判据](proofs/52-parity-cut-certificates.md)；[§53 任意顶点替换](proofs/53-modular-substitution.md)
+- [§52 距离奇偶与两分量判据](proofs/52-parity-cut-certificates.md)；[§53 任意顶点替换](proofs/53-modular-substitution.md)；[§54 紧界下的指定根情形](proofs/54-tight-witness-root-cases.md)
 - [Lean 源码与复现说明](lean/README.md)：**已验证 §50 中指定独立集的最大诱导二分见证恰有四点**。连通支配部分及一般猜想没有被形式化证明。
 
 ## 已核查的进展
