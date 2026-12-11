@@ -130,8 +130,58 @@ theorem four_vertex_bipartite_witness [Nontrivial V] [DecidableEq V]
   · simpa using ha
   · simpa using hb
 
+/-- No induced bipartite subgraph of a graph with no independent triple
+has more than four vertices. -/
+theorem induced_bipartite_card_le_four (G : SimpleGraph V) [DecidableEq V]
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (T : Finset V) (hT : (G.induce (T : Set V)).IsBipartite) : T.card ≤ 4 := by
+  classical
+  obtain ⟨C⟩ := hT
+  let t (i : Fin 2) : Finset (T : Set V) := Finset.univ.filter (fun v => C v = i)
+  have bound (i : Fin 2) : (t i).card ≤ 2 := by
+    by_contra! h
+    obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := Finset.two_lt_card_iff.mp h
+    have ca : C a = i := (Finset.mem_filter.mp ha).2
+    have cb : C b = i := (Finset.mem_filter.mp hb).2
+    have cc : C c = i := (Finset.mem_filter.mp hc).2
+    have H {u v : (T : Set V)} (hne : u ≠ v) (heq : C u = C v) :
+        Gᶜ.Adj u.val v.val := by
+      rw [SimpleGraph.compl_adj]
+      exact ⟨fun h => hne (Subtype.ext h), fun h => C.valid h heq⟩
+    exact hα (H hab (ca.trans cb.symm)) (H hbc (cb.trans cc.symm)) (H hac (ca.trans cc.symm))
+  have hu : t 0 ∪ t 1 = Finset.univ := by
+    ext x
+    simp only [Finset.mem_union, t, Finset.mem_filter, Finset.mem_univ, true_and, iff_true]
+    have two (i : Fin 2) : i = 0 ∨ i = 1 := by omega
+    exact two (C x)
+  have H := Finset.card_union_le (t 0) (t 1)
+  rw [hu, Finset.card_univ] at H
+  have hcard : Fintype.card ((T : Set V)) = T.card := by
+    exact Fintype.card_coe T
+  rw [hcard] at H
+  have h0 := bound 0
+  have h1 := bound 1
+  omega
+
+/-- An independent pin set admits a maximum induced bipartite witness of order four. -/
+theorem maximum_pinned_bipartite_order_four [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected) (hcG : Gᶜ.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (S : Set V) (hS : G.IsIndepSet S) :
+    ∃ T : Finset V, S ⊆ (T : Set V) ∧ T.card = 4 ∧
+      (G.induce (T : Set V)).IsBipartite ∧
+      ∀ U : Finset V, (G.induce (U : Set V)).IsBipartite → U.card ≤ T.card := by
+  obtain ⟨T, hST, hcard, hT⟩ := four_vertex_bipartite_witness G hG hcG hα S hS
+  refine ⟨T, hST, hcard, hT, ?_⟩
+  intro U hU
+  rw [hcard]
+  exact induced_bipartite_card_le_four G hα U hU
+
 end WOWII180
 
 #print axioms WOWII180.edge_covered_by_two_matching_edges
 #print axioms WOWII180.four_of_two_nonedges
 #print axioms WOWII180.four_vertex_bipartite_witness
+
+#print axioms WOWII180.induced_bipartite_card_le_four
+#print axioms WOWII180.maximum_pinned_bipartite_order_four
