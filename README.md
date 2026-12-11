@@ -10,6 +10,13 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-11：公开证明与 Lean 核验
+
+- [§49 指定点、连通支配与割点拼接](proofs/49-anchored-block-reduction.md)
+- [§50 独立数至多二](proofs/50-independence-at-most-two.md)；[§51 分裂图块](proofs/51-split-blocks.md)
+- [§52 距离奇偶与两分量判据](proofs/52-parity-cut-certificates.md)；[§53 任意顶点替换](proofs/53-modular-substitution.md)
+- [Lean 源码与复现说明](lean/README.md)：**已验证 §50 的四点诱导二分见证引理及其两个辅助引理**。连通支配部分及一般猜想没有被形式化证明。
+
 ## 已核查的进展
 
 - [基本情形](proofs/01-basic-cases.md)：当某个实现 M 的顶点离心率至多 3，或 b = α + 1 时，猜想成立。
@@ -68,5 +75,5 @@
 ## 许可
 
 - 原创证明和说明文档： [CC BY 4.0](LICENSE-CC-BY-4.0.md)。
-- 原创核验代码（`verification/explore.py`、`verification/exhaustive-extensions.cpp`、`verification/graph6-exact.cpp`、`verification/graph6-parity.cpp`）：[MIT](LICENSE-MIT)。
+- 原创核验代码（`verification/explore.py`、`verification/exhaustive-extensions.cpp`、`verification/graph6-exact.cpp`、`verification/graph6-parity.cpp`）及原创 Lean 源码：[MIT](LICENSE-MIT)。
 - Graph Atlas 数据（`verification/atlas.dat.gz`）：保留 [NetworkX 原许可](verification/NetworkX-LICENSE.txt)，不重新授权。
