@@ -4,6 +4,7 @@ Combining the two verified certificates in Section 50.
 -/
 import PinnedFour
 import DominatingPath
+import JoinCertificates
 
 namespace WOWII180
 
@@ -35,6 +36,24 @@ theorem alpha_two_with_connected_complement [Fintype V] [Nontrivial V] [Decidabl
   · simpa only [hb] using hfree
   · simpa only [hb] using hroot
 
+/-- Both budgets of Section 50 for every nontrivial connected graph
+with no independent triple, whether or not its complement is connected. -/
+theorem alpha_two_parity_budgets [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (r : V) (I : Finset V) (hI : G.IsIndepSet (I : Set V))
+    (A : V → Prop) [d : DecidablePred A]
+    (hA : A = (fun v => Even (G.dist r v)) ∨ A = (fun v => Odd (G.dist r v))) :
+    let paid := fun v => A v ∨ v ∈ I
+    ∃ _ : DecidablePred paid, HasJoinBudget G r (@Finset.filter V A d I) paid := by
+  classical
+  by_cases hcG : Gᶜ.Connected
+  · obtain ⟨B, i, hSB, _, hB, _, hT, hR⟩ :=
+      alpha_two_with_connected_complement G hG hcG hα r I hI A hA
+    exact ⟨i, B, hSB, hB, hT, hR⟩
+  · exact join_budgets_of_compl_not_connected G hcG r I hI A hA
+
 end WOWII180
 
 #print axioms WOWII180.alpha_two_with_connected_complement
+#print axioms WOWII180.alpha_two_parity_budgets
