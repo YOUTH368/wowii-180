@@ -125,6 +125,88 @@ theorem exists_rooted_dominating_paid_le_two [DecidableEq V]
     Finset.card_lt_card (Finset.filter_ssubset.mpr ⟨r, hrT, hr⟩)
   exact ⟨T, hrT, by omega, hT⟩
 
+/-- Enlarging a connected dominating set preserves both connectivity and domination. -/
+theorem connected_dominating_mono (G : SimpleGraph V) {S T : Set V}
+    (hST : S ⊆ T) (hS : IsConnectedDominating G S) :
+    IsConnectedDominating G T := by
+  let incl : G.induce S →g G.induce T :=
+    ⟨fun x => ⟨x.1, hST x.2⟩, fun h => h⟩
+  have hne : Nonempty S := hS.1.nonempty
+  obtain ⟨a⟩ := hne
+  have fromBase (x : T) : (G.induce T).Reachable (incl a) x := by
+    rcases hS.2 x.1 with hx | ⟨u, hu, huAdj⟩
+    · let y : S := ⟨x.1, hx⟩
+      have he : incl y = x := Subtype.ext rfl
+      rw [← he]
+      exact (hS.1 a y).map incl
+    · let y : S := ⟨u, hu⟩
+      have he : (G.induce T).Adj (incl y) x := huAdj
+      exact ((hS.1 a y).map incl).trans he.reachable
+  have : Nonempty T := ⟨incl a⟩
+  refine ⟨SimpleGraph.Connected.mk
+    (fun x y => (fromBase x).symm.trans (fromBase y)), ?_⟩
+  intro x
+  rcases hS.2 x with hx | ⟨u, hu, h⟩
+  · exact Or.inl (hST hx)
+  · exact Or.inr ⟨u, hST hu, h⟩
+
+/-- All prescribed free vertices can be added at no paid-vertex cost, while
+retaining any other prescribed vertices. -/
+theorem include_free_vertices [DecidableEq V] (G : SimpleGraph V)
+    (paid : V → Prop) [DecidablePred paid] (T F : Finset V)
+    (hT : IsConnectedDominating G (T : Set V))
+    (hF : ∀ v ∈ F, ¬ paid v) :
+    ∃ W : Finset V, T ⊆ W ∧ F ⊆ W ∧ IsConnectedDominating G (W : Set V) ∧
+      W.filter paid = T.filter paid := by
+  refine ⟨T ∪ F, Finset.subset_union_left, Finset.subset_union_right, ?_, ?_⟩
+  · apply connected_dominating_mono G _ hT
+    exact Finset.subset_union_left
+  · ext x
+    simp only [Finset.mem_filter, Finset.mem_union]
+    constructor
+    · intro h
+      exact ⟨h.1.resolve_right (fun h' => hF x h' h.2), h.2⟩
+    · intro h
+      exact ⟨Or.inl h.1, h.2⟩
+
+/-- In a finite graph the paid budget is equivalent to a size budget after
+requiring every free vertex. The root or other terminals Q may be prescribed
+on both sides. -/
+theorem paid_budget_iff_card_budget [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) (paid : V → Prop) [DecidablePred paid]
+    (Q : Finset V) (n : ℕ) :
+    (∃ T : Finset V, Q ⊆ T ∧ IsConnectedDominating G (T : Set V) ∧
+      (T.filter paid).card ≤ n) ↔
+    (∃ W : Finset V, Q ⊆ W ∧ IsConnectedDominating G (W : Set V) ∧
+      Finset.univ.filter (fun v => ¬ paid v) ⊆ W ∧
+      W.card ≤ n + (Finset.univ.filter (fun v => ¬ paid v)).card) := by
+  let F : Finset V := Finset.univ.filter (fun v => ¬ paid v)
+  have hF (v : V) (hv : v ∈ F) : ¬ paid v := (Finset.mem_filter.mp hv).2
+  have card_split (W : Finset V) (hFW : F ⊆ W) :
+      W.card = (W.filter paid).card + F.card := by
+    have hu : W.filter paid ∪ F = W := by
+      ext x
+      by_cases hp : paid x
+      · simp [F, hp]
+      · simp [F, hp, hFW (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hp⟩)]
+    have hd : Disjoint (W.filter paid) F := Finset.disjoint_left.mpr
+      (fun x hwp hf => hF x hf (Finset.mem_filter.mp hwp).2)
+    calc
+      W.card = (W.filter paid ∪ F).card := congrArg Finset.card hu.symm
+      _ = _ := Finset.card_union_of_disjoint hd
+  constructor
+  · rintro ⟨T, hQT, hT, hcost⟩
+    obtain ⟨W, hTW, hFW, hW, hf⟩ := include_free_vertices G paid T F hT hF
+    refine ⟨W, hQT.trans hTW, hW, hFW, ?_⟩
+    change W.card ≤ n + F.card
+    rw [card_split W hFW, hf]
+    omega
+  · rintro ⟨W, hQW, hW, hFW, hcard⟩
+    refine ⟨W, hQW, hW, ?_⟩
+    change W.card ≤ n + F.card at hcard
+    rw [card_split W hFW] at hcard
+    omega
+
 end WOWII180
 
 #print axioms WOWII180.exists_rooted_two_step
@@ -132,3 +214,8 @@ end WOWII180
 #print axioms WOWII180.exists_rooted_dominating_card_le_three
 
 #print axioms WOWII180.exists_rooted_dominating_paid_le_two
+
+#print axioms WOWII180.connected_dominating_mono
+#print axioms WOWII180.include_free_vertices
+
+#print axioms WOWII180.paid_budget_iff_card_budget
