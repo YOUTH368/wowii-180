@@ -402,6 +402,136 @@ theorem odd_paid_root_dominating_paid_le_two [DecidableEq V]
     paid inst (Or.inr (fun h => h.elim hwEven hwI))
   exact ⟨T, inst, hT⟩
 
+/-- If every neighbor of the root is free and there is no independent
+triple, an unrooted connected dominating set costs at most one. -/
+theorem free_neighborhood_dominating_paid_le_one [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (r : V) (paid : V → Prop) [DecidablePred paid]
+    (hfree : ∀ v, G.Adj r v → ¬ paid v) :
+    ∃ T : Finset V, (T.filter paid).card ≤ 1 ∧ IsConnectedDominating G (T : Set V) := by
+  classical
+  let N := Finset.univ.filter (G.Adj r)
+  have hN (v : V) : v ∈ N ↔ G.Adj r v := by simp [N]
+  have hcost (z : V) : ((insert z N).filter paid).card ≤ 1 := by
+    have hsub : (insert z N).filter paid ⊆ {z} := by
+      intro v hv
+      obtain ⟨hv, hp⟩ := Finset.mem_filter.mp hv
+      rcases Finset.mem_insert.mp hv with he | hn
+      · exact Finset.mem_singleton.mpr he
+      · exact (hfree v ((hN v).mp hn) hp).elim
+    simpa using Finset.card_le_card hsub
+  let Covered := fun x : V => x = r ∨ G.Adj r x ∨ ∃ u, G.Adj r u ∧ G.Adj u x
+  by_cases hall : ∀ x, Covered x
+  · let S : Set V := (insert r N : Finset V)
+    have hr : r ∈ S := Finset.mem_insert_self _ _
+    let rr : S := ⟨r, hr⟩
+    have reach (x : S) : (G.induce S).Reachable rr x := by
+      rcases Finset.mem_insert.mp x.2 with he | hn
+      · rw [show x = rr from Subtype.ext he]
+      · exact (show (G.induce S).Adj rr x from (hN x.1).mp hn).reachable
+    have : Nonempty S := ⟨rr⟩
+    refine ⟨insert r N, hcost r, SimpleGraph.Connected.mk
+      (fun x y => (reach x).symm.trans (reach y)), ?_⟩
+    intro x
+    rcases hall x with he | ha | ⟨u, hu, hux⟩
+    · exact Or.inl (Finset.mem_insert.mpr (Or.inl he))
+    · exact Or.inl (Finset.mem_insert_of_mem ((hN x).mpr ha))
+    · exact Or.inr ⟨u, Finset.mem_insert_of_mem ((hN u).mpr hu), hux⟩
+  · obtain ⟨x, hx⟩ := not_forall.mp hall
+    have hxr : x ≠ r := fun h => hx (Or.inl h)
+    have hrx : Gᶜ.Adj r x := (SimpleGraph.compl_adj G r x).mpr
+      ⟨hxr.symm, fun h => hx (Or.inr (Or.inl h))⟩
+    obtain ⟨u, z, hru, huz, hrz⟩ := exists_rooted_two_step G hG r ⟨x, hrx⟩
+    have hnclique (v w : V) (hv : G.Adj r v) (hw : G.Adj r w) (hne : v ≠ w) :
+        G.Adj v w := by
+      have hanti (a : V) (ha : G.Adj r a) : Gᶜ.Adj a x :=
+        (SimpleGraph.compl_adj G a x).mpr
+          ⟨fun h => hx (Or.inr (Or.inl (h ▸ ha))),
+            fun h => hx (Or.inr (Or.inr ⟨a, ha, h⟩))⟩
+      by_contra h
+      exact hα (hanti v hv) (hanti w hw).symm
+        ((SimpleGraph.compl_adj G v w).mpr ⟨hne, h⟩)
+    let S : Set V := (insert z N : Finset V)
+    let uu : S := ⟨u, Finset.mem_insert_of_mem ((hN u).mpr hru)⟩
+    have reach (v : S) : (G.induce S).Reachable uu v := by
+      rcases Finset.mem_insert.mp v.2 with he | hn
+      · have hvz : G.Adj u v.1 := he.symm ▸ huz
+        exact (show (G.induce S).Adj uu v from hvz).reachable
+      · by_cases he : u = v.1
+        · rw [show v = uu from Subtype.ext he.symm]
+        · exact (show (G.induce S).Adj uu v from
+            hnclique u v.1 hru ((hN v.1).mp hn) he).reachable
+    have : Nonempty S := ⟨uu⟩
+    refine ⟨insert z N, hcost z, SimpleGraph.Connected.mk
+      (fun v w => (reach v).symm.trans (reach w)), ?_⟩
+    intro v
+    by_cases hv : v ∈ S
+    · exact Or.inl hv
+    · right
+      by_cases he : v = r
+      · exact ⟨u, uu.2, he.symm ▸ hru.symm⟩
+      have hrv : Gᶜ.Adj r v := (SimpleGraph.compl_adj G r v).mpr
+        ⟨Ne.symm he, fun h => hv (Finset.mem_insert_of_mem ((hN v).mpr h))⟩
+      refine ⟨z, Finset.mem_insert_self _ _, ?_⟩
+      by_contra hn
+      exact hα hrz ((SimpleGraph.compl_adj G z v).mpr
+        ⟨fun h => hv (Finset.mem_insert.mpr (Or.inl h.symm)), hn⟩) hrv
+
+/-- On the even selected side, a pinned root makes all of its neighbors
+free, and the unrooted paid budget is at most one. -/
+theorem even_pinned_root_dominating_paid_le_one [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (r : V) (I : Set V) (hI : G.IsIndepSet I) (hrI : r ∈ I) :
+    let paid := fun v => Even (G.dist r v) ∨ v ∈ I
+    ∃ (T : Finset V) (_ : DecidablePred paid), (T.filter paid).card ≤ 1 ∧
+      IsConnectedDominating G (T : Set V) := by
+  classical
+  let paid : V → Prop := fun v => Even (G.dist r v) ∨ v ∈ I
+  let inst : DecidablePred paid := Classical.decPred _
+  have hfree (v : V) (ha : G.Adj r v) : ¬ paid v := by
+    rintro (he | hi)
+    · rw [G.dist_eq_one_iff_adj.mpr ha] at he
+      exact (by decide : ¬ Even (1 : ℕ)) he
+    · exact hI hrI hi ha.ne ha
+  obtain ⟨T, hT⟩ := @free_neighborhood_dominating_paid_le_one V _ _ G hG hα r paid inst hfree
+  exact ⟨T, inst, hT⟩
+
+/-- Two distinct even pins force the root to be pinned. The unrooted
+and rooted paid budgets are one and two, respectively. -/
+theorem two_even_pins_dominating_budgets [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected)
+    (hα : ∀ ⦃a b c⦄, Gᶜ.Adj a b → Gᶜ.Adj b c → ¬ Gᶜ.Adj a c)
+    (r : V) (I : Set V) (hI : G.IsIndepSet I) {s t : V}
+    (hsI : s ∈ I) (htI : t ∈ I) (hst : s ≠ t)
+    (hs : Even (G.dist r s)) (ht : Even (G.dist r t)) :
+    let paid := fun v => Even (G.dist r v) ∨ v ∈ I
+    ∃ _ : DecidablePred paid,
+      (∃ T : Finset V, (T.filter paid).card ≤ 1 ∧ IsConnectedDominating G (T : Set V)) ∧
+      (∃ T : Finset V, r ∈ T ∧ (T.filter paid).card ≤ 2 ∧ IsConnectedDominating G (T : Set V)) := by
+  classical
+  have hn (v : V) (hv : Even (G.dist r v)) : ¬ G.Adj r v := by
+    intro ha
+    rw [G.dist_eq_one_iff_adj.mpr ha] at hv
+    exact (by decide : ¬ Even (1 : ℕ)) hv
+  have ha : r = s ∨ r = t := by
+    by_contra! hn'
+    have hcs := (SimpleGraph.compl_adj G r s).mpr ⟨hn'.1, hn s hs⟩
+    have hct := (SimpleGraph.compl_adj G r t).mpr ⟨hn'.2, hn t ht⟩
+    have hcst := (SimpleGraph.compl_adj G s t).mpr ⟨hst, hI hsI htI hst⟩
+    exact hα hcs.symm hct hcst
+  have hrI : r ∈ I := ha.elim (· ▸ hsI) (· ▸ htI)
+  obtain ⟨T, inst₁, hT⟩ := even_pinned_root_dominating_paid_le_one G hG hα r I hI hrI
+  have hw : ∃ w ∈ I, r ≠ w ∧ Even (G.dist r w) := by
+    rcases ha with he | he
+    · exact ⟨t, htI, he.trans_ne hst, ht⟩
+    · exact ⟨s, hsI, he.trans_ne hst.symm, hs⟩
+  obtain ⟨w, hwI, hne, he⟩ := hw
+  obtain ⟨W, inst₂, hW⟩ := even_pin_dominating_paid_le_two G hG hα r I hI w hwI hne he
+  cases Subsingleton.elim inst₂ inst₁
+  exact ⟨inst₁, ⟨T, hT⟩, ⟨W, hW⟩⟩
+
 end WOWII180
 
 #print axioms WOWII180.exists_rooted_two_step
@@ -424,3 +554,8 @@ end WOWII180
 #print axioms WOWII180.even_pin_dominating_paid_le_two
 
 #print axioms WOWII180.odd_paid_root_dominating_paid_le_two
+
+#print axioms WOWII180.free_neighborhood_dominating_paid_le_one
+#print axioms WOWII180.even_pinned_root_dominating_paid_le_one
+
+#print axioms WOWII180.two_even_pins_dominating_budgets
