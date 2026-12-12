@@ -100,11 +100,13 @@ theorem spanning_tree_leaf_card_ge_compl [Fintype V] [DecidableEq V]
 
 /-- Turn the unrooted paid budget into the original additive leaf and
 bipartite witness bound, for a fixed root parity and independent set. -/
-theorem additive_leaf_bound_of_dominating_budget [Fintype V] [Nontrivial V] [DecidableEq V]
-    (G : SimpleGraph V) (hG : G.Connected) (r : V) (I : Finset V)
+theorem additive_leaf_bound_of_unrooted_budget [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected) (I : Finset V)
     (hI : G.IsIndepSet (I : Set V)) (A : V → Prop) [DecidablePred A]
     (paid : V → Prop) [DecidablePred paid] (hp : ∀ v, paid v ↔ A v ∨ v ∈ I)
-    (hb : HasJoinBudget G r (I.filter A) paid) :
+    (hb : ∃ B : Finset V, I.filter A ⊆ B ∧ (G.induce (B : Set V)).IsBipartite ∧
+      ∃ D : Finset V, (D.filter paid).card ≤ B.card - 1 - (I.filter A).card ∧
+        IsConnectedDominating G (D : Set V)) :
     ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
       I.filter A ⊆ B ∧ (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
       1 + I.card + (Finset.univ.filter A).card ≤
@@ -116,7 +118,7 @@ theorem additive_leaf_bound_of_dominating_budget [Fintype V] [Nontrivial V] [Dec
   let F := Finset.univ.filter (fun v => ¬ paid v)
   have hSI : S ⊆ I := Finset.filter_subset _ _
   have hS : G.IsIndepSet (S : Set V) := hI.mono hSI
-  obtain ⟨B₀, hSB₀, hbip₀, ⟨D, hc, hD⟩, _⟩ := hb
+  obtain ⟨B₀, hSB₀, hbip₀, D, hc, hD⟩ := hb
   have large : ∃ B : Finset V, B₀ ⊆ B ∧ S.card < B.card ∧ (G.induce (B : Set V)).IsBipartite := by
     by_cases ht : S.card < B₀.card
     · exact ⟨B₀, Finset.Subset.rfl, ht, hbip₀⟩
@@ -174,6 +176,19 @@ theorem additive_leaf_bound_of_dominating_budget [Fintype V] [Nontrivial V] [Dec
   change 1 + I.card + E.card ≤ _ + B.card
   have hsubEq : B.card - 1 - S.card + (S.card + 1) = B.card := by omega
   omega
+
+theorem additive_leaf_bound_of_dominating_budget [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected) (r : V) (I : Finset V)
+    (hI : G.IsIndepSet (I : Set V)) (A : V → Prop) [DecidablePred A]
+    (paid : V → Prop) [DecidablePred paid] (hp : ∀ v, paid v ↔ A v ∨ v ∈ I)
+    (hb : HasJoinBudget G r (I.filter A) paid) :
+    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      I.filter A ⊆ B ∧ (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + I.card + (Finset.univ.filter A).card ≤
+        (Finset.univ.filter (fun v => T.degree v = 1)).card + B.card :=
+  additive_leaf_bound_of_unrooted_budget G hG I hI A paid hp (by
+    obtain ⟨B, hi, hb, hD, _⟩ := hb
+    exact ⟨B, hi, hb, hD⟩)
 
 /-- The additive WOWII #180 inequality, expressed by simultaneous
 witnesses for every root and independent set, when α is at most two. -/

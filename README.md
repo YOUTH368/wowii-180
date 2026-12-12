@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-12：直径至多二已通过 Lean 核验
+
+[Lean 证明](lean/BoundedRadius.lean) · [数学证明](proofs/55-bounded-eccentricity-two.md)。覆盖所有直径至多二的非平凡连通图，不限制顶点数；更一般地，只需有一个取得最大偶距离类的根的离心率至多二。直径三和一般情形尚未形式化。
+
 ## 2026-12-11：公开证明与 Lean 核验
 
 - [§49 指定点、连通支配与割点拼接](proofs/49-anchored-block-reduction.md)

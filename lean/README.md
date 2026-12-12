@@ -12,6 +12,8 @@
 
 五个定理均通过 Lean 4.33.1 检查；启用警告即错误。文件不含 `sorry`。文件底部的 `#print axioms` 输出仅为 `propext`、`Classical.choice`、`Quot.sound`。[DominatingPath.lean](DominatingPath.lean) 另外严格核验了 §50 的二步路径与连通支配论证：无独立三元组的连通图对任意根都有至多三点的连通支配集；若根免费，则收费点至多两个。该文件还形式化了 [§49](../proofs/49-anchored-block-reduction.md) 的预算换算：扩充连通支配集可无偿纳入所有免费顶点；带指定点的收费上界，等价于强制纳入所有免费点后的总点数上界。另已核验 §50 的一个奇侧收费分支：若指定的独立集完全位于奇距离侧，只需一个收费顶点。§50 中任意两点距离至多三，以及两项收费至多二的情形也已核验：偶距离侧有非根指定点；或奇距离侧有指定点而根在独立集中。另已核验偶距离侧有两个指定点的分支：根自动属于指定独立集，不强制保留根时只需一个收费顶点，强制保留根时至多两个。该文件中的十七个定理均无 `sorry`，只依赖上述基础公理，其中 `parity_dominating_budgets_of_no_independent_triple` 汇总了两种奇偶侧和所有指定点数的收费上界。[Section50.lean](Section50.lean) 将四点见证和收费上界合并为一个 Lean 定理，覆盖 §50 中图与补图均连通的情形。[JoinCertificates.lean](JoinCertificates.lean) 完成了补图不连通时的两种预算，且这一分支不限制独立数。[Section50.lean](Section50.lean) 的 `alpha_two_parity_budgets` 合并两种补图情形：对所有独立数至多二的非平凡连通图，同一个诱导二分见证支持普通与指定根两种连通支配预算。[LeafBridge.lean](LeafBridge.lean) 把支配预算转换为实际的生成树和诱导二分子图，证明第 180 题原不等式在两类图上成立：独立数至多二的连通图，以及补图不连通的连通图。两条定理以见证形式给出，叶数与二分子图阶数之和已达下界，取各自最大值只会增大左侧。割点归约及一般猜想仍未形式化。
 
+[BoundedRadius.lean](BoundedRadius.lean) 已严格核验 **直径至多二** 的非平凡连通图满足原不等式。更一般地，只需有一个取得最大偶距离类的根的离心率至多二。此结果不限制顶点数，并直接构造生成树和诱导二分子图。可读[数学证明](../proofs/55-bounded-eccentricity-two.md)。直径三及一般情形未在这里形式化。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
@@ -28,6 +30,8 @@ lake build JoinCertificates
 lake env lean -DwarningAsError=true Section50.lean
 lake build Section50
 lake env lean -DwarningAsError=true LeafBridge.lean
+lake build LeafBridge
+lake env lean -DwarningAsError=true BoundedRadius.lean
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。
