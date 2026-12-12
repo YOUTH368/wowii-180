@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-13：直径三的支配预算与边界分支
+
+[Lean 源码](lean/RadiusThreeTight.lean) · [证明说明](proofs/57-radius-three-budget-savings.md)。核验了二分扩张边界、二分见证足够大、同层覆盖和共用前驱四种条件。一般直径三及整个猜想尚未完全形式化。
+
 ## 2026-12-12：离心率三的部分情形已通过 Lean 核验
 
 [Lean 证明](lean/RadiusThree.lean) · [证明说明](proofs/56-radius-three-local-conditions.md)。当取得最大偶距离类的根离心率至多三，并且根属于某个最大独立集或其邻域诱导连通子图时，原不等式成立。一般直径三和原猜想尚未完结。

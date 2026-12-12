@@ -16,6 +16,8 @@
 
 [RadiusThree.lean](RadiusThree.lean) 核验了离心率至多三时的固定根不等式：根在指定独立集中，或根的邻域诱导连通子图，均足以成立；两个不在指定独立集且不相邻的根邻点也是充分条件。当根取到最大偶距离类、指定独立集为最大独立集时即得原不等式。见[证明说明](../proofs/56-radius-three-local-conditions.md)。尚未覆盖所有直径三的图。
 
+第二批 [Lean 核验](RadiusThreeTight.lean) 覆盖四个条件：保留指定独立集的二分子图不能多出两点（不需要半径假设）；三层构造有足够大的二分见证；第三层的独立集顶点已由同层集外点覆盖；或两个不同第三层需求共用一个第二层前驱。最后两种情况下定理假定根不属于指定独立集；根在集内的情况由上一批处理。详见[证明说明](../proofs/57-radius-three-budget-savings.md)。一般直径三分支仍未完全核验。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
@@ -35,6 +37,8 @@ lake env lean -DwarningAsError=true LeafBridge.lean
 lake build LeafBridge
 lake env lean -DwarningAsError=true BoundedRadius.lean
 lake env lean -DwarningAsError=true RadiusThree.lean
+lake build RadiusThree
+lake env lean -DwarningAsError=true RadiusThreeTight.lean
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。
