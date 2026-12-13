@@ -1,5 +1,5 @@
 name = "wowii180_partial"
-defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction", "RadiusFourSoft", "RadiusFourForest", "RadiusFourCycle", "RadiusFourHall", "RadiusFourReserved", "RadiusFourNormalize", "RadiusFourCliqueParts"]
+defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction", "RadiusFourSoft", "RadiusFourForest", "RadiusFourCycle", "RadiusFourHall", "RadiusFourReserved", "RadiusFourNormalize", "RadiusFourCliqueParts", "RadiusFourBipartiteHoles"]
 
 [[require]]
 name = "mathlib"
@@ -59,3 +59,6 @@ name = "RadiusFourNormalize"
 
 [[lean_lib]]
 name = "RadiusFourCliqueParts"
+
+[[lean_lib]]
+name = "RadiusFourBipartiteHoles"

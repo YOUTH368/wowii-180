@@ -40,6 +40,8 @@
 
 [§68](../proofs/68-radius-four-cluster-holes.md) 用 [RadiusFourNormalize.lean](RadiusFourNormalize.lean) 及 [RadiusFourCliqueParts.lean](RadiusFourCliqueParts.lean) 核验硬难点成多个不相连团的完整特例。
 
+[§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
@@ -80,6 +82,8 @@ lake build RadiusFourReserved
 lake env lean -DwarningAsError=true RadiusFourReserved.lean
 lake build RadiusFourCliqueParts
 lake env lean -DwarningAsError=true RadiusFourCliqueParts.lean
+lake build RadiusFourBipartiteHoles
+lake env lean -DwarningAsError=true RadiusFourBipartiteHoles.lean
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。
