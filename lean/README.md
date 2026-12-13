@@ -36,6 +36,8 @@
 
 [§66](../proofs/66-radius-four-parent-hall.md) 与 [RadiusFourHall.lean](RadiusFourHall.lean) 从 Hall 条件构造匹配与前驱森林。
 
+[§67](../proofs/67-radius-four-reserved-parents.md) 与 [RadiusFourReserved.lean](RadiusFourReserved.lean) 核验预留前驱与 Hall 缺额分解。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
@@ -72,6 +74,8 @@ lake build RadiusFourCycle
 lake env lean -DwarningAsError=true RadiusFourCycle.lean
 lake build RadiusFourHall
 lake env lean -DwarningAsError=true RadiusFourHall.lean
+lake build RadiusFourReserved
+lake env lean -DwarningAsError=true RadiusFourReserved.lean
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。

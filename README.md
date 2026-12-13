@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-13：预留第四层硬难点的前驱，通过 Lean 核验
+
+[Lean 源码](lean/RadiusFourReserved.lean) · [判据与证明](proofs/67-radius-four-reserved-parents.md)。可以先保留一批前驱，再对剩余枢纽匹配；另给出最大 Hall 缺额的分解。一般直径四仍未解决。
+
 ## 2026-12-13：用 Hall 条件构造第四层前驱森林，通过 Lean 核验
 
 [Lean 源码](lean/RadiusFourHall.lean) · [判据与证明](proofs/66-radius-four-parent-hall.md)。普通 Hall 条件与无锚枢纽的严格 Hall 条件保证所需匹配和森林；无需把二者另作假设。

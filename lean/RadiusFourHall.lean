@@ -77,30 +77,19 @@ theorem parent_exit_depth [DecidableEq V] (L D : Finset V) (R : V → V → Prop
     exact ⟨h.1,h.2.1⟩
 
 
-/-- Strict Hall expansion for the unanchored pivots turns an injective
-parent assignment into a forest. Anchored pivots need no strict expansion. -/
-theorem conjecture180_witnesses_of_dist_le_four_of_strict_parent_hall
-    [Fintype V] [Nontrivial V] [DecidableEq V]
-    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
-    (hr : ∀ v, G.dist r v ≤ 4) (I X X0 Y L : Finset V)
-    (hI : G.IsIndepSet (I : Set V))
-    (hY : Y ⊆ radius4W G r I) (hiY : G.IsIndepSet (Y : Set V))
-    (hcard : X.card ≤ Y.card) (hX0 : X0 ⊆ X)
-    (hL : L ⊆ radius4U G r I)
-    (hWn : (radius4W G r I).Nonempty)
-    (hCover : ∀ w ∈ radius4W G r I, w ∈ X ∨ ∃ x ∈ X, G.Adj x w)
-    (hParent : ∀ p ∈ L, ∃ x ∈ X, G.Adj x p)
-    (m a : V → V) (hinj : Set.InjOn m (X : Set V))
+/-- Construct forest data from strict Hall expansion on the designated
+unanchored pivot set and a supplied injective assignment. -/
+theorem parent_hall_depth [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (X X0 L : Finset V) (hX0 : X0 ⊆ X)
+    (m : V → V) (hinj : Set.InjOn m (X : Set V))
     (hm : ∀ x ∈ X, m x ∈ L ∧ G.Adj (m x) x)
-    (ha : ∀ x ∈ X, x ∉ X0 →
-      G.Adj x (a x) ∧ ∃ q ∈ radius4Q G r I ∪ radius4J G r I, G.Adj q (a x))
     (hHall : ∀ H : Finset V, H.Nonempty → H ⊆ X0 →
       H.card < (L.filter (fun p => ∃ x ∈ H, G.Adj p x)).card) :
-    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
-      I.filter (fun v => Even (G.dist r v)) ⊆ B ∧
-      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
-      1 + I.card + (Finset.univ.filter (fun v => Even (G.dist r v))).card ≤
-        (Finset.univ.filter (fun v => T.degree v = 1)).card + B.card := by
+    ∃ (f : V → V) (d : V → ℕ),
+      (∀ p ∈ L, 0 < d p → f p ∈ L) ∧
+      (∀ p, 0 < d p → d (f p) + 1 = d p) ∧
+      (∀ x ∈ X, 0 < d (m x) → G.Adj (f (m x)) x) ∧
+      ∀ x ∈ X, d (m x) = 0 → x ∉ X0 := by
   classical
   let D := X0.image m
   let R (p q : V) : Prop := ∃ x ∈ X0, m x = p ∧ G.Adj q x
@@ -139,42 +128,21 @@ theorem conjecture180_witnesses_of_dist_le_four_of_strict_parent_hall
     obtain ⟨hx0,hxS⟩ := Finset.mem_filter.mp hx
     exact ⟨m x,hxS,q,Finset.mem_sdiff.mpr ⟨hqL,hnS⟩,x,hx0,rfl,e⟩
   obtain ⟨f,d,hz,hd,hf⟩ := parent_exit_depth L D R hexit
-  refine conjecture180_witnesses_of_dist_le_four_of_parent_forest
-    G hG r hr I X Y L hI hY hiY hcard hL hWn hCover hParent m f a d hinj hm
-    (fun p hp h => (hf p hp h).1) hd ?_ ?_
+  refine ⟨f,d,(fun p hp h => (hf p hp h).1),hd,?_,?_⟩
   · intro x hx hd'
     obtain ⟨y,hy,hm',e⟩ := (hf (m x) (hm x hx).1 hd').2
     have he : y = x := hinj (hX0 hy) hx hm'
     exact he ▸ e
-  · intro x hx hzero
-    have hn := (hz (m x) (hm x hx).1).mp hzero
-    exact ha x hx (fun hx0 => hn (Finset.mem_image_of_mem m hx0))
+  · intro x hx hzero hx0
+    exact (hz (m x) (hm x hx).1).mp hzero (Finset.mem_image_of_mem m hx0)
 
-/-- Ordinary Hall on all pivots and strict Hall on the unanchored pivots
-suffice, without a supplied matching or forest. -/
-theorem conjecture180_witnesses_of_dist_le_four_of_parent_hall_conditions
-    [Fintype V] [Nontrivial V] [DecidableEq V]
-    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
-    (hr : ∀ v, G.dist r v ≤ 4) (I X X0 Y L : Finset V)
-    (hI : G.IsIndepSet (I : Set V))
-    (hY : Y ⊆ radius4W G r I) (hiY : G.IsIndepSet (Y : Set V))
-    (hcard : X.card ≤ Y.card) (hX0 : X0 ⊆ X)
-    (hL : L ⊆ radius4U G r I)
-    (hWn : (radius4W G r I).Nonempty)
-    (hCover : ∀ w ∈ radius4W G r I, w ∈ X ∨ ∃ x ∈ X, G.Adj x w)
-    (hParent : ∀ p ∈ L, ∃ x ∈ X, G.Adj x p)
-    (a : V → V)
+/-- Ordinary finite Hall for parent neighborhoods. -/
+theorem parent_matching_of_hall [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (X L : Finset V)
     (hWeak : ∀ H : Finset V, H ⊆ X →
-      H.card ≤ (L.filter (fun p => ∃ x ∈ H, G.Adj p x)).card)
-    (ha : ∀ x ∈ X, x ∉ X0 →
-      G.Adj x (a x) ∧ ∃ q ∈ radius4Q G r I ∪ radius4J G r I, G.Adj q (a x))
-    (hHall : ∀ H : Finset V, H.Nonempty → H ⊆ X0 →
-      H.card < (L.filter (fun p => ∃ x ∈ H, G.Adj p x)).card) :
-    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
-      I.filter (fun v => Even (G.dist r v)) ⊆ B ∧
-      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
-      1 + I.card + (Finset.univ.filter (fun v => Even (G.dist r v))).card ≤
-        (Finset.univ.filter (fun v => T.degree v = 1)).card + B.card := by
+      H.card ≤ (L.filter (fun p => ∃ x ∈ H, G.Adj p x)).card) :
+    ∃ m : V → V, Set.InjOn m (X : Set V) ∧
+      ∀ x ∈ X, m x ∈ L ∧ G.Adj (m x) x := by
   classical
   let N (x : (X : Set V)) := L.filter (fun p => G.Adj p x.1)
   have hxHall (S : Finset (X : Set V)) : S.card ≤ (S.biUnion N).card := by
@@ -209,6 +177,63 @@ theorem conjecture180_witnesses_of_dist_le_four_of_parent_hall_conditions
   have hm (x : V) (hx : x ∈ X) : m x ∈ L ∧ G.Adj (m x) x := by
     have h := Finset.mem_filter.mp (hg ⟨x,hx⟩)
     simpa [m,hx] using h
+  exact ⟨m,mi,hm⟩
+
+/-- Strict Hall expansion for the unanchored pivots turns an injective
+parent assignment into a forest. Anchored pivots need no strict expansion. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_strict_parent_hall
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I X X0 Y L : Finset V)
+    (hI : G.IsIndepSet (I : Set V))
+    (hY : Y ⊆ radius4W G r I) (hiY : G.IsIndepSet (Y : Set V))
+    (hcard : X.card ≤ Y.card) (hX0 : X0 ⊆ X)
+    (hL : L ⊆ radius4U G r I)
+    (hWn : (radius4W G r I).Nonempty)
+    (hCover : ∀ w ∈ radius4W G r I, w ∈ X ∨ ∃ x ∈ X, G.Adj x w)
+    (hParent : ∀ p ∈ L, ∃ x ∈ X, G.Adj x p)
+    (m a : V → V) (hinj : Set.InjOn m (X : Set V))
+    (hm : ∀ x ∈ X, m x ∈ L ∧ G.Adj (m x) x)
+    (ha : ∀ x ∈ X, x ∉ X0 →
+      G.Adj x (a x) ∧ ∃ q ∈ radius4Q G r I ∪ radius4J G r I, G.Adj q (a x))
+    (hHall : ∀ H : Finset V, H.Nonempty → H ⊆ X0 →
+      H.card < (L.filter (fun p => ∃ x ∈ H, G.Adj p x)).card) :
+    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      I.filter (fun v => Even (G.dist r v)) ⊆ B ∧
+      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + I.card + (Finset.univ.filter (fun v => Even (G.dist r v))).card ≤
+        (Finset.univ.filter (fun v => T.degree v = 1)).card + B.card := by
+  obtain ⟨f,d,hf,hd,he,hzero⟩ := parent_hall_depth G X X0 L hX0 m hinj hm hHall
+  exact conjecture180_witnesses_of_dist_le_four_of_parent_forest
+    G hG r hr I X Y L hI hY hiY hcard hL hWn hCover hParent m f a d hinj hm
+    hf hd he (fun x hx h => ha x hx (hzero x hx h))
+
+/-- Ordinary Hall on all pivots and strict Hall on the unanchored pivots
+suffice, without a supplied matching or forest. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_parent_hall_conditions
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I X X0 Y L : Finset V)
+    (hI : G.IsIndepSet (I : Set V))
+    (hY : Y ⊆ radius4W G r I) (hiY : G.IsIndepSet (Y : Set V))
+    (hcard : X.card ≤ Y.card) (hX0 : X0 ⊆ X)
+    (hL : L ⊆ radius4U G r I)
+    (hWn : (radius4W G r I).Nonempty)
+    (hCover : ∀ w ∈ radius4W G r I, w ∈ X ∨ ∃ x ∈ X, G.Adj x w)
+    (hParent : ∀ p ∈ L, ∃ x ∈ X, G.Adj x p)
+    (a : V → V)
+    (hWeak : ∀ H : Finset V, H ⊆ X →
+      H.card ≤ (L.filter (fun p => ∃ x ∈ H, G.Adj p x)).card)
+    (ha : ∀ x ∈ X, x ∉ X0 →
+      G.Adj x (a x) ∧ ∃ q ∈ radius4Q G r I ∪ radius4J G r I, G.Adj q (a x))
+    (hHall : ∀ H : Finset V, H.Nonempty → H ⊆ X0 →
+      H.card < (L.filter (fun p => ∃ x ∈ H, G.Adj p x)).card) :
+    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      I.filter (fun v => Even (G.dist r v)) ⊆ B ∧
+      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + I.card + (Finset.univ.filter (fun v => Even (G.dist r v))).card ≤
+        (Finset.univ.filter (fun v => T.degree v = 1)).card + B.card := by
+  obtain ⟨m,mi,hm⟩ := parent_matching_of_hall G X L hWeak
   exact conjecture180_witnesses_of_dist_le_four_of_strict_parent_hall
     G hG r hr I X X0 Y L hI hY hiY hcard hX0 hL hWn hCover hParent m a mi hm ha hHall
 
@@ -218,3 +243,6 @@ end WOWII180
 
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_strict_parent_hall
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_parent_hall_conditions
+
+#print axioms WOWII180.parent_hall_depth
+#print axioms WOWII180.parent_matching_of_hall
