@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-14：混合锚点前驱森林判据通过 Lean 核验
+
+[Lean 源码](lean/RadiusFourMixedRoots.lean) · [证明范围](proofs/76-radius-four-mixed-root-forests.md)。允许根枢轴经正深度枢轴接入，不额外增加顶点；也允许预留前驱。定理以给定的森林证书为前提。
+
 ## 2026-12-14：用第四层内部边连接奇环闭合点，通过 Lean 核验
 
 [Lean 源码](lean/RadiusFourCycle.lean) · [证明范围](proofs/75-radius-four-connected-parent-blocks.md)。枢轴可沿第四层路径接到保留的前驱；奇环闭合点若邻接另一已覆盖枢轴，无需额外保留前驱。

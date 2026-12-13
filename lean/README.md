@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§76](../proofs/76-radius-four-mixed-root-forests.md) 与 [RadiusFourMixedRoots.lean](RadiusFourMixedRoots.lean) 核验内部／外部锚点及预留前驱可混用的森林判据。
+
 [§75](../proofs/75-radius-four-connected-parent-blocks.md) 放宽 §65 前驱分块：允许在第四层枢轴集内沿路径附着，并核验奇环闭合点无需额外前驱的条件。
 
 [§74](../proofs/74-radius-four-low-profit.md) 核验低层独立集替换代表的净收益判据与同分量推论。
