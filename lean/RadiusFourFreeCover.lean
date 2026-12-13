@@ -301,6 +301,138 @@ theorem conjecture180_witnesses_of_dist_le_four_of_paid_first_layer
   have hi2 : G.dist r i = 2 := by omega
   exact low i hi2 hi
 
+/-- A low independent set can replace the representatives it touches, as
+long as it brings at least two more vertices than it displaces. Only the
+bipartite witness changes: all representatives are used for attachment. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_low_profit
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V)
+    (hI : G.IsIndepSet (I : Set V)) (hU : radius4U G r I = ∅)
+    (h4 : ∀ d, G.dist r d = 4 → ∃ q ∈ radius4Q G r I, G.Adj q d)
+    (R Y : Finset V)
+    (hRQ : R ⊆ radius4Q G r I) (hiR : G.IsIndepSet (R : Set V))
+    (hR : ∀ q : (radius4Q G r I : Set V), ∃ x : (radius4Q G r I : Set V),
+      x.1 ∈ R ∧ (G.induce (radius4Q G r I : Set V)).Reachable q x)
+    (hiY : G.IsIndepSet (Y : Set V))
+    (hy : ∀ y ∈ Y, y ∉ I ∧ G.dist r y ≤ 2)
+    (hprofit : (R.filter (fun q => ∃ y ∈ Y, G.Adj y q)).card + 2 ≤ Y.card) :
+    RadiusFourWitnesses G r I := by
+  classical
+  let Q := radius4Q G r I
+  have hq (v : V) (hv : v ∈ Q) : G.dist r v = 3 ∧ v ∉ I := by
+    simpa [Q, radius4Q] using hv
+  obtain ⟨T, hTcard, hTdist, hTcov⟩ := exists_predecessor_cover G hG r R
+    (fun a ha => (hq a (hRQ ha)).1)
+  have hattach (q : (Q : Set V)) : ∃ x : (Q : Set V),
+      (G.induce (Q : Set V)).Reachable q x ∧ ∃ t ∈ T, G.Adj t x.1 := by
+    obtain ⟨x, hx, e⟩ := hR q
+    exact ⟨x, e, hTcov x.1 hx⟩
+  have hattachF : ∀ y : ((∅ : Finset V) : Set V), ∃ x : ((∅ : Finset V) : Set V),
+      (G.induce ((∅ : Finset V) : Set V)).Reachable y x ∧ ∃ q ∈ Q, G.Adj q x.1 :=
+    fun y => (Finset.notMem_empty y.1 y.2).elim
+  have cov₃ (v : V) (hv : G.dist r v = 3) :
+      v ∈ Q ∨ ∃ u ∈ T ∪ Q ∪ (∅ : Finset V), G.Adj u v := by
+    by_cases hi : v ∈ I
+    · right
+      by_contra! hn
+      have hu : v ∈ radius4U G r I := by
+        have hmiss : ¬ ∃ q ∈ Q, G.Adj v q :=
+          fun ⟨q, hq', e⟩ => hn q
+            (Finset.mem_union_left _ (Finset.mem_union_right _ hq')) e.symm
+        simpa only [radius4U, Finset.mem_filter, Q] using And.intro hi (And.intro hv hmiss)
+      rw [hU] at hu
+      exact Finset.notMem_empty _ hu
+    · exact Or.inl (by simp [Q, radius4Q, hv, hi])
+  have cov₄ (v : V) (hv : G.dist r v = 4) :
+      v ∈ (∅ : Finset V) ∨ ∃ u ∈ Q ∪ (∅ : Finset V), G.Adj u v :=
+    Or.inr (by simpa using h4 v hv)
+  have hqi : Q ∩ I = ∅ := by
+    apply Finset.eq_empty_iff_forall_notMem.mpr
+    intro a ha
+    exact (hq a (Finset.mem_inter.mp ha).1).2 (Finset.mem_inter.mp ha).2
+  obtain ⟨D, hD, hbudget⟩ := radius_four_dominating_budget G hG r hr I T Q ∅
+    hTdist (fun a ha => (hq a ha).1) hattach hattachF cov₃ cov₄
+  simp only [hqi, Finset.card_empty, Nat.add_zero] at hbudget
+  let P := fun q => ∃ y ∈ Y, G.Adj y q
+  let R' := R.filter (fun q => ¬ P q)
+  have hR' : R' ⊆ R := Finset.filter_subset _ _
+  obtain ⟨B, hBI, hB, hcard⟩ := radius4_bipartite_of_low_extension G hG r
+    I R' ∅ Y hI (hR'.trans hRQ) (fun a ha b hb e => hiR (hR' ha) (hR' hb) e)
+    (by simp) (by simp) hiY hy (by
+      intro y hy z hz _ e
+      exact (Finset.mem_filter.mp hz).2 ⟨y, hy, e⟩)
+  have hpart := Finset.card_filter_add_card_filter_not (s := R) (p := P)
+  change (R.filter P).card + R'.card = R.card at hpart
+  change (R.filter P).card + 2 ≤ Y.card at hprofit
+  simp only [Finset.card_empty, Nat.add_zero] at hcard
+  exact radius_four_witnesses_of_budget G hG r I hI D B (R.card + 1)
+    hD hB ((Finset.filter_subset _ _).trans hBI) (by omega) (by omega)
+
+/-- In particular, two nonadjacent free second-layer points that touch
+only the same single free-third-layer component give a net gain of one,
+and adding the root gives the second required vertex. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_two_low_same_component
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V)
+    (hI : G.IsIndepSet (I : Set V)) (hU : radius4U G r I = ∅)
+    (h4 : ∀ d, G.dist r d = 4 → ∃ q ∈ radius4Q G r I, G.Adj q d)
+    (hri : r ∉ I) (a b : V) (hab : a ≠ b) (hn : ¬ G.Adj a b)
+    (ha : G.dist r a = 2) (hb : G.dist r b = 2) (hai : a ∉ I) (hbi : b ∉ I)
+    (c : (radius4Q G r I : Set V))
+    (hc : ∀ q : (radius4Q G r I : Set V), G.Adj a q.1 ∨ G.Adj b q.1 →
+      (G.induce (radius4Q G r I : Set V)).Reachable q c) :
+    RadiusFourWitnesses G r I := by
+  classical
+  let Q := radius4Q G r I
+  obtain ⟨R, _, hRQ, hiR, hR, huniq⟩ :=
+    exists_component_representatives_containing G Q ∅ (by simp) (by simp)
+  let Y : Finset V := {r,a,b}
+  have hra : r ≠ a := by intro e; subst a; simp at ha
+  have hrb : r ≠ b := by intro e; subst b; simp at hb
+  have hY (v : V) (hv : v ∈ Y) : v = r ∨ v = a ∨ v = b := by simpa [Y] using hv
+  have era : ¬ G.Adj r a := fun e => by have h := dist_eq_one_iff_adj.mpr e; omega
+  have erb : ¬ G.Adj r b := fun e => by have h := dist_eq_one_iff_adj.mpr e; omega
+  have hiY : G.IsIndepSet (Y : Set V) := by
+    intro x hx y hy hxy e
+    rcases hY x hx with h | h | h <;> subst x <;>
+      rcases hY y hy with h | h | h <;> subst y
+    · exact hxy rfl
+    · exact era e
+    · exact erb e
+    · exact era e.symm
+    · exact hxy rfl
+    · exact hn e
+    · exact erb e.symm
+    · exact hn e.symm
+    · exact hxy rfl
+  have hy (y : V) (hy : y ∈ Y) : y ∉ I ∧ G.dist r y ≤ 2 := by
+    rcases hY y hy with h | h | h <;> subst y
+    · exact ⟨hri, by simp⟩
+    · exact ⟨hai, by omega⟩
+    · exact ⟨hbi, by omega⟩
+  have hYc : Y.card = 3 := by simp [Y, hra, hrb, hab]
+  obtain ⟨p, hp, hpc⟩ := hR c
+  have heq (q : V) (hq : q ∈ R) (h : ∃ y ∈ Y, G.Adj y q) : q = p.1 := by
+    let q' : (Q : Set V) := ⟨q, hRQ hq⟩
+    obtain ⟨y, hy, e⟩ := h
+    have hreach : (G.induce (Q : Set V)).Reachable q' c := by
+      rcases hY y hy with he | he | he <;> subst y
+      · have h₁ := dist_eq_one_iff_adj.mpr e
+        have h₃ : G.dist r q = 3 := (show G.dist r q = 3 ∧ q ∉ I by
+          simpa [Q, radius4Q] using hRQ hq).1
+        omega
+      · exact hc q' (Or.inl e)
+      · exact hc q' (Or.inr e)
+    exact congrArg Subtype.val (huniq q' p hq hp (hreach.trans hpc))
+  have hle : (R.filter (fun q => ∃ y ∈ Y, G.Adj y q)).card ≤ 1 := by
+    have hsub : R.filter (fun q => ∃ y ∈ Y, G.Adj y q) ⊆ {p.1} := by
+      intro q hq
+      obtain ⟨hq, hh⟩ := Finset.mem_filter.mp hq
+      exact Finset.mem_singleton.mpr (heq q hq hh)
+    simpa using Finset.card_le_card hsub
+  exact conjecture180_witnesses_of_dist_le_four_of_low_profit G hG r hr I hI hU h4
+    R Y hRQ hiR hR hiY hy (by omega)
+
 end WOWII180
 
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_free_cover
@@ -309,3 +441,6 @@ end WOWII180
 
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_low_switch
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_paid_first_layer
+
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_low_profit
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_two_low_same_component

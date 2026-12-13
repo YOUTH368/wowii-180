@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§74](../proofs/74-radius-four-low-profit.md) 核验低层独立集替换代表的净收益判据与同分量推论。
+
 [§73](../proofs/73-radius-four-low-switch.md) 在同一模块核验第二层换色判据及第一层全在独立集中的推论。
 
 [§72](../proofs/72-radius-four-shared-free-predecessor.md) 在同一模块核验了两个自由第三层分量共享前驱的情形。
