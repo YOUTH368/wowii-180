@@ -26,6 +26,8 @@
 
 [§61](../proofs/61-radius-four-two-parent-covers.md) 给出双前驱覆盖判据和单点交换约化，源码见 [RadiusFourReduction.lean](RadiusFourReduction.lean)。
 
+[§62](../proofs/62-radius-four-bulk-exchange.md) 的批量交换与严格前驱盈余约化也在 [RadiusFourReduction.lean](RadiusFourReduction.lean)。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：

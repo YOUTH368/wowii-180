@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-13：第四层批量交换与严格前驱盈余通过 Lean 核验
+
+[Lean 源码](lean/RadiusFourReduction.lean) · [约化范围](proofs/62-radius-four-bulk-exchange.md)。可一次交换多个独立难点，不引入新的第四层难点；它是约化，不是一般直径四证明。
+
 ## 2026-12-13：第四层双前驱覆盖与单点交换约化通过 Lean 核验
 
 [Lean 源码](lean/RadiusFourReduction.lean) · [证明范围](proofs/61-radius-four-two-parent-covers.md)。适用于满足双前驱覆盖条件的任意形状难点集，不要求其成团。

@@ -138,9 +138,173 @@ theorem conjecture180_of_max_even_root_dist_le_four_of_two_parent_covers [Fintyp
   rw [← hx, ← hcard]
   exact (Nat.add_le_add_left (hmax x) (1 + I.card)).trans hbound
 
+/-- Every independent family of holes missing the fourth-layer pins can
+replace all its hard parents, without creating any new hard holes. -/
+theorem radius4_exchange_hard_holes [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I H P : Finset V)
+    (hI : G.IsIndepSet (I : Set V)) (hiH : G.IsIndepSet (H : Set V))
+    (hH : H ⊆ radius4W G r I)
+    (hP : ∀ u, u ∈ P ↔ u ∈ radius4U G r I ∧ ∃ x ∈ H, G.Adj u x)
+    (hno : ∀ x ∈ H, ∀ y ∈ I, G.dist r y = 4 → ¬ G.Adj x y) :
+    let K := (I \ P) ∪ H
+    G.IsIndepSet (K : Set V) ∧
+      K.card + P.card = I.card + H.card ∧
+      I.filter (fun v => Even (G.dist r v)) ⊆ K.filter (fun v => Even (G.dist r v)) ∧
+      (∀ w, w ∈ radius4W G r K ↔
+        w ∈ radius4W G r I ∧ ¬ ∃ u ∈ P, G.Adj u w) := by
+  classical
+  let K := (I \ P) ∪ H
+  let Q := radius4Q G r I
+  let J := radius4J G r I
+  have pData (u : V) (hu : u ∈ P) :
+      u ∈ I ∧ G.dist r u = 3 ∧ ¬ ∃ q ∈ Q, G.Adj u q := by
+    simpa only [Q,radius4U,Finset.mem_filter] using ((hP u).mp hu).1
+  have xData (x : V) (hx : x ∈ H) : G.dist r x = 4 ∧ x ∉ I := by
+    have h := radius4W_has_parent G hG r I hI x (hH hx)
+    exact ⟨h.1,h.2.1⟩
+  have hsep (x : V) (hx : x ∈ H) (y : V) (hy : y ∈ I \ P) : ¬ G.Adj x y := by
+    intro e
+    have hd := (xData x hx).1
+    have hlo := layer_distance_le_succ_of_adj G hG r e.symm
+    have hhi := hr y
+    have ⟨hyI, hyP⟩ := Finset.mem_sdiff.mp hy
+    by_cases hd₄ : G.dist r y = 4
+    · exact hno x hx y hyI hd₄ e
+    have hd₃ : G.dist r y = 3 := by omega
+    have hbad : ¬ ∃ z ∈ Q ∪ J, G.Adj z x := by
+      have hh : G.dist r x = 4 ∧ ¬ ∃ z ∈ Q ∪ J, G.Adj z x := by
+        simpa [radius4W,Q,J] using hH hx
+      exact hh.2
+    have hyQ : ¬∃ q ∈ Q, G.Adj y q := by
+      intro hn
+      have hyJ : y ∈ J := by
+        simpa only [J,radius4J,Finset.mem_filter] using And.intro hyI (And.intro hd₃ hn)
+      exact hbad ⟨y,Finset.mem_union_right _ hyJ,e.symm⟩
+    have hyU : y ∈ radius4U G r I := by
+      simpa only [Q,radius4U,Finset.mem_filter] using And.intro hyI (And.intro hd₃ hyQ)
+    exact hyP ((hP y).mpr ⟨hyU,x,hx,e.symm⟩)
+  have hiK : G.IsIndepSet (K : Set V) := by
+    intro v hv w hw hne e
+    rcases Finset.mem_union.mp hv with hv | hv <;> rcases Finset.mem_union.mp hw with hw | hw
+    · exact hI (Finset.mem_sdiff.mp hv).1 (Finset.mem_sdiff.mp hw).1 hne e
+    · exact hsep w hw v hv e.symm
+    · exact hsep v hv w hw e
+    · exact hiH hv hw hne e
+  have hpI : P ⊆ I := fun {v} h => (pData v h).1
+  have hdis : Disjoint (I \ P) H := Finset.disjoint_left.mpr (by
+    intro v hv hx
+    exact (xData v hx).2 (Finset.mem_sdiff.mp hv).1)
+  have hc : K.card + P.card = I.card + H.card := by
+    change ((I \ P) ∪ H).card + P.card = _
+    rw [Finset.card_union_of_disjoint hdis, Finset.card_sdiff_of_subset hpI]
+    have := Finset.card_le_card hpI
+    omega
+  have hpin : I.filter (fun v => Even (G.dist r v)) ⊆
+      K.filter (fun v => Even (G.dist r v)) := by
+    intro v hv
+    obtain ⟨hi, he⟩ := Finset.mem_filter.mp hv
+    have hn : v ∉ P := by
+      intro h
+      rw [(pData v h).2.1] at he
+      exact (by decide : ¬ Even (3 : ℕ)) he
+    exact Finset.mem_filter.mpr ⟨Finset.mem_union_left _ (Finset.mem_sdiff.mpr ⟨hi,hn⟩),he⟩
+  have hmem (v : V) (hd : G.dist r v = 3) : v ∈ K ↔ v ∈ I ∧ v ∉ P := by
+    have hn : v ∉ H := fun h => by have := (xData v h).1; omega
+    simp [K,hn]
+  have qeq : radius4Q G r K = Q ∪ P := by
+    ext v
+    by_cases h : G.dist r v = 3
+    · by_cases hi : v ∈ I <;> simp [Q,radius4Q,h,hmem v h,hi]
+    · have hn : v ∉ P := fun hv => h (pData v hv).2.1
+      simp [Q,radius4Q,h,hn]
+  have jeq : radius4J G r K = J := by
+    ext v
+    simp only [J,radius4J,Finset.mem_filter,qeq]
+    constructor
+    · rintro ⟨hv,hd,q,hq,e⟩
+      obtain ⟨hi,_⟩ := (hmem v hd).mp hv
+      rcases Finset.mem_union.mp hq with hq | hq
+      · exact ⟨hi,hd,q,hq,e⟩
+      · exact (hI hi (pData q hq).1 e.ne e).elim
+    · rintro ⟨hi,hd,q,hq,e⟩
+      have hn : v ∉ P := fun hp => (pData v hp).2.2 ⟨q,hq,e⟩
+      exact ⟨(hmem v hd).mpr ⟨hi,hn⟩,hd,q,Finset.mem_union_left _ hq,e⟩
+  refine ⟨hiK,hc,hpin,?_⟩
+  intro w
+  change radius4Q G r ((I \ P) ∪ H) = _ at qeq
+  change radius4J G r ((I \ P) ∪ H) = _ at jeq
+  simp only [radius4W,Finset.mem_filter,Finset.mem_univ,true_and,qeq,jeq]
+  constructor
+  · rintro ⟨hd,hn⟩
+    refine ⟨⟨hd,?_⟩,?_⟩
+    · rintro ⟨v,hv,e⟩
+      exact hn ⟨v,(Finset.mem_union.mp hv).elim
+        (fun hq => Finset.mem_union_left _ (Finset.mem_union_left _ hq))
+        (Finset.mem_union_right _),e⟩
+    · rintro ⟨v,hv,e⟩
+      exact hn ⟨v,Finset.mem_union_left _ (Finset.mem_union_right _ hv),e⟩
+  · rintro ⟨⟨hd,hn⟩,hp⟩
+    refine ⟨hd,?_⟩
+    rintro ⟨v,hv,e⟩
+    rcases Finset.mem_union.mp hv with hv | hv
+    · rcases Finset.mem_union.mp hv with hv | hv
+      · exact hn ⟨v,Finset.mem_union_left _ hv,e⟩
+      · exact hp ⟨v,hv,e⟩
+    · exact hn ⟨v,Finset.mem_union_right _ hv,e⟩
+
+/-- Descent can retain the original hard-hole set as an upper bound.
+Every nonempty independent family missing the fourth layer of the
+resulting independent set then has a strict surplus of hard parents. -/
+theorem radius4_exists_strict_parent_surplus [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4)
+    (I : Finset V) (hI : G.IsIndepSet (I : Set V)) :
+    ∃ K : Finset V, G.IsIndepSet (K : Set V) ∧ I.card ≤ K.card ∧
+      I.filter (fun v => Even (G.dist r v)) ⊆ K.filter (fun v => Even (G.dist r v)) ∧
+      radius4W G r K ⊆ radius4W G r I ∧
+      ∀ H P : Finset V,
+        H.Nonempty → H ⊆ radius4W G r K → G.IsIndepSet (H : Set V) →
+        (∀ x ∈ H, ∀ y ∈ K, G.dist r y = 4 → ¬ G.Adj x y) →
+        (∀ u, u ∈ P ↔ u ∈ radius4U G r K ∧ ∃ x ∈ H, G.Adj u x) →
+        H.card < P.card := by
+  classical
+  let pins := fun x : Finset V => x.filter (fun v => Even (G.dist r v))
+  let Good := fun x : Finset V =>
+    G.IsIndepSet (x : Set V) ∧ I.card ≤ x.card ∧ pins I ⊆ pins x ∧
+      radius4W G r x ⊆ radius4W G r I
+  have ex : ∃ n : ℕ, ∃ K : Finset V, Good K ∧ (radius4W G r K).card = n :=
+    ⟨_, I, ⟨hI,le_rfl,fun _ h => h,fun _ h => h⟩,rfl⟩
+  obtain ⟨K, hK, hmin⟩ := Nat.find_spec ex
+  refine ⟨K,hK.1,hK.2.1,hK.2.2.1,hK.2.2.2,?_⟩
+  intro H P hHn hH hiH hno hP
+  by_contra! hn
+  obtain ⟨hiL,hc,hpins,hw⟩ := radius4_exchange_hard_holes G hG r hr K H P
+    hK.1 hiH hH hP hno
+  let L := (K \ P) ∪ H
+  have hsub : radius4W G r L ⊆ radius4W G r K := fun {v} hv => ((hw v).mp hv).1
+  have hcard : K.card ≤ L.card := by
+    change L.card + P.card = K.card + H.card at hc
+    omega
+  have gL : Good L := ⟨hiL,hK.2.1.trans hcard,hK.2.2.1.trans hpins,hsub.trans hK.2.2.2⟩
+  have hle : Nat.find ex ≤ (radius4W G r L).card :=
+    Nat.find_min' ex ⟨L,gL,rfl⟩
+  obtain ⟨x,hx⟩ := hHn
+  obtain ⟨_,_,u,hu,e⟩ := radius4W_has_parent G hG r K hK.1 x (hH hx)
+  have hp := (hP u).mpr ⟨hu,x,hx,e⟩
+  have hnL : x ∉ radius4W G r L := fun he => ((hw x).mp he).2 ⟨u,hp,e⟩
+  have hlt : (radius4W G r L).card < (radius4W G r K).card := by
+    apply Finset.card_lt_card
+    exact Finset.ssubset_iff_subset_ne.mpr ⟨hsub, fun he => hnL (he ▸ hH hx)⟩
+  omega
+
 end WOWII180
 
 #print axioms WOWII180.radius4_exists_singleton_reduced
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_two_parent_covers
 
 #print axioms WOWII180.conjecture180_of_max_even_root_dist_le_four_of_two_parent_covers
+
+#print axioms WOWII180.radius4_exchange_hard_holes
+
+#print axioms WOWII180.radius4_exists_strict_parent_surplus
