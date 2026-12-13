@@ -38,6 +38,8 @@
 
 [§67](../proofs/67-radius-four-reserved-parents.md) 与 [RadiusFourReserved.lean](RadiusFourReserved.lean) 核验预留前驱与 Hall 缺额分解。
 
+[§68](../proofs/68-radius-four-cluster-holes.md) 用 [RadiusFourNormalize.lean](RadiusFourNormalize.lean) 及 [RadiusFourCliqueParts.lean](RadiusFourCliqueParts.lean) 核验硬难点成多个不相连团的完整特例。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
@@ -76,6 +78,8 @@ lake build RadiusFourHall
 lake env lean -DwarningAsError=true RadiusFourHall.lean
 lake build RadiusFourReserved
 lake env lean -DwarningAsError=true RadiusFourReserved.lean
+lake build RadiusFourCliqueParts
+lake env lean -DwarningAsError=true RadiusFourCliqueParts.lean
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。

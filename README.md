@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-13：第四层硬难点分成互不相连的团，完整特例通过 Lean 核验
+
+[Lean 源码](lean/RadiusFourCliqueParts.lean) · [证明范围](proofs/68-radius-four-cluster-holes.md)。团数、团大小、不同团共享第三层前驱均不受限制；不等同于一般直径四证明。
+
 ## 2026-12-13：预留第四层硬难点的前驱，通过 Lean 核验
 
 [Lean 源码](lean/RadiusFourReserved.lean) · [判据与证明](proofs/67-radius-four-reserved-parents.md)。可以先保留一批前驱，再对剩余枢纽匹配；另给出最大 Hall 缺额的分解。一般直径四仍未解决。
