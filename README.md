@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-14：第四层硬难点成弦图、无锚点均为单纯点，完整特例通过 Lean 核验
+
+[Lean 源码](lean/RadiusFourSimplicial.lean) · [证明范围](proofs/70-radius-four-simplicial-holes.md)。允许相邻的无锚点，任意共用第三层前驱。
+
 ## 2026-12-13：第四层硬难点成二分图、无锚点两两不相邻，完整特例通过 Lean 核验
 
 [Lean 源码](lean/RadiusFourBipartiteHoles.lean) · [证明范围](proofs/69-radius-four-bipartite-holes.md)。用匹配构造紧团划分，不要求二分难点图的各分量是团；仍须满足无锚点之间独立。

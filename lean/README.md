@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§70](../proofs/70-radius-four-simplicial-holes.md) 与 [RadiusFourSimplicial.lean](RadiusFourSimplicial.lean) 核验可逐次消去单纯点且无锚点均为单纯点的难点图。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
@@ -84,6 +86,8 @@ lake build RadiusFourCliqueParts
 lake env lean -DwarningAsError=true RadiusFourCliqueParts.lean
 lake build RadiusFourBipartiteHoles
 lake env lean -DwarningAsError=true RadiusFourBipartiteHoles.lean
+lake build RadiusFourSimplicial
+lake env lean -DwarningAsError=true RadiusFourSimplicial.lean
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。
