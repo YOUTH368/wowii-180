@@ -20,6 +20,8 @@
 
 [RadiusThreeFinal.lean](RadiusThreeFinal.lean) 证明所有直径至多三的连通图，也覆盖某个实现最大偶距离类的根离心率至多三的情况。固定根定理另外保留独立集的偶距离顶点作为二分见证的指定点。见 [§58](../proofs/58-diameter-at-most-three.md)。
 
+[RadiusFour.lean](RadiusFour.lean) 核验第四层前驱覆盖判据，包括非空难点集独立的情形。见 [§59](../proofs/59-radius-four-parent-cover.md)。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
@@ -44,6 +46,8 @@ lake env lean -DwarningAsError=true RadiusThreeTight.lean
 lake build RadiusThreeTight
 lake env lean -DwarningAsError=true RadiusThreeFinal.lean
 lake build RadiusThreeFinal
+lake env lean -DwarningAsError=true RadiusFour.lean
+lake build RadiusFour
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。
