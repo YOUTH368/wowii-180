@@ -24,6 +24,8 @@
 
 [§60](../proofs/60-radius-four-clique-holes.md) 的 Lean 定理覆盖非空的第四层难点集成单团的情形，不限制第一层或团大小。
 
+[§61](../proofs/61-radius-four-two-parent-covers.md) 给出双前驱覆盖判据和单点交换约化，源码见 [RadiusFourReduction.lean](RadiusFourReduction.lean)。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
@@ -50,6 +52,8 @@ lake env lean -DwarningAsError=true RadiusThreeFinal.lean
 lake build RadiusThreeFinal
 lake env lean -DwarningAsError=true RadiusFour.lean
 lake build RadiusFour
+lake env lean -DwarningAsError=true RadiusFourReduction.lean
+lake build RadiusFourReduction
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。

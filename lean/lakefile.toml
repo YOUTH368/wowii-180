@@ -1,5 +1,5 @@
 name = "wowii180_partial"
-defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour"]
+defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction"]
 
 [[require]]
 name = "mathlib"
@@ -35,3 +35,6 @@ name = "RadiusThreeFinal"
 
 [[lean_lib]]
 name = "RadiusFour"
+
+[[lean_lib]]
+name = "RadiusFourReduction"
