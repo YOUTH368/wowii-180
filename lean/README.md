@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§73](../proofs/73-radius-four-low-switch.md) 在同一模块核验第二层换色判据及第一层全在独立集中的推论。
+
 [§72](../proofs/72-radius-four-shared-free-predecessor.md) 在同一模块核验了两个自由第三层分量共享前驱的情形。
 
 [§71](../proofs/71-radius-four-free-cover.md) 与 [RadiusFourFreeCover.lean](RadiusFourFreeCover.lean) 核验第三层自由点覆盖上层时的三个充分条件。

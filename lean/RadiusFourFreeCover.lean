@@ -167,8 +167,145 @@ theorem conjecture180_witnesses_of_dist_le_four_of_free_cover
   conjecture180_witnesses_of_dist_le_four_of_free_cover_or_shared G hG r hr I hI hU h4
     (Or.inr h)
 
+/-- With no third-layer pins or paid points, a free second-layer point
+can be paired with the root if its paid neighbors avoid the chosen
+representatives. In particular, this applies when the second layer
+contains no independent-set vertices. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_low_switch
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V)
+    (hI : G.IsIndepSet (I : Set V)) (hri : r ∉ I)
+    (h3 : ∀ i ∈ I, G.dist r i ≠ 3)
+    (h4 : ∀ d, G.dist r d = 4 → ∃ q ∈ radius4Q G r I, G.Adj q d)
+    (a : V) (ha : G.dist r a = 2) (hai : a ∉ I)
+    (hsep : ∀ i ∈ I, G.Adj a i → ∀ q ∈ radius4Q G r I, ¬ G.Adj i q) :
+    RadiusFourWitnesses G r I := by
+  classical
+  let Q := radius4Q G r I
+  have hq (v : V) (hv : v ∈ Q) : G.dist r v = 3 ∧ v ∉ I := by
+    simpa [Q, radius4Q] using hv
+  have hI3 : I.filter (fun v => G.dist r v = 3) = ∅ := by
+    apply Finset.eq_empty_iff_forall_notMem.mpr
+    intro v hv
+    exact h3 v (Finset.mem_filter.mp hv).1 (Finset.mem_filter.mp hv).2
+  have hJU := radius4J_add_radius4U_card G r I
+  rw [hI3, Finset.card_empty] at hJU
+  have hJ : radius4J G r I = ∅ := Finset.card_eq_zero.mp (by omega)
+  have hU : radius4U G r I = ∅ := Finset.card_eq_zero.mp (by omega)
+  have hW : radius4W G r I = ∅ := by
+    apply Finset.eq_empty_iff_forall_notMem.mpr
+    intro d hd
+    have hd' : G.dist r d = 4 ∧ ¬ ∃ q ∈ Q, G.Adj q d := by
+      simpa [radius4W, Q, hJ] using hd
+    exact hd'.2 (h4 d hd'.1)
+  obtain ⟨R, hRQ, hiR, hR⟩ := exists_independent_component_representatives G Q
+  obtain ⟨T, hTcard, hTdist, hTcov⟩ := exists_predecessor_cover G hG r R
+    (fun q h => (hq q (hRQ h)).1)
+  obtain ⟨D, hD, hcost⟩ := radius_four_standard_budget G hG r hr I ∅ ∅ R T ∅
+    (by simp) (by simp) hR hTdist (by simpa [hU] using hTcov)
+    (by simp) (by simp [hW]) 1 (Or.inl rfl)
+  simp only [hJ, Finset.card_empty, Nat.add_zero] at hcost
+  let P := I.filter (fun v => G.Adj r v ∨ G.Adj a v)
+  let N := I \ P
+  let Y : Finset V := {r,a}
+  have hra : r ≠ a := by intro e; subst a; simp at ha
+  have hY (v : V) (hv : v ∈ Y) : v = r ∨ v = a := by simpa [Y] using hv
+  have psep (p : V) (hp : p ∈ P) (q : V) (hrq : q ∈ R) : ¬ G.Adj p q := by
+    have hp' : p ∈ I ∧ (G.Adj r p ∨ G.Adj a p) := Finset.mem_filter.mp hp
+    rcases hp'.2 with e | e
+    · intro e'
+      have hp1 := dist_eq_one_iff_adj.mpr e
+      have hq3 := (hq q (hRQ hrq)).1
+      have hle := layer_distance_le_succ_of_adj G hG r e'
+      omega
+    · exact hsep p hp'.1 e q (hRQ hrq)
+  have hiL : G.IsIndepSet ((P ∪ R : Finset V) : Set V) := by
+    intro x hx y hy hne e
+    rcases Finset.mem_union.mp hx with hx | hx <;> rcases Finset.mem_union.mp hy with hy | hy
+    · exact hI (Finset.mem_filter.mp hx).1 (Finset.mem_filter.mp hy).1 hne e
+    · exact psep x hx y hy e
+    · exact psep y hy x hx e.symm
+    · exact hiR hx hy hne e
+  have nsep (n : V) (hn : n ∈ N) (v : V) (hv : v ∈ Y) : ¬ G.Adj n v := by
+    have hn' := Finset.mem_sdiff.mp hn
+    intro e
+    rcases hY v hv with rfl | rfl
+    · exact hn'.2 (Finset.mem_filter.mpr ⟨hn'.1, Or.inl e.symm⟩)
+    · exact hn'.2 (Finset.mem_filter.mpr ⟨hn'.1, Or.inr e.symm⟩)
+  have hiM : G.IsIndepSet ((N ∪ Y : Finset V) : Set V) := by
+    intro x hx y hy hne e
+    rcases Finset.mem_union.mp hx with hx | hx <;> rcases Finset.mem_union.mp hy with hy | hy
+    · exact hI (Finset.mem_sdiff.mp hx).1 (Finset.mem_sdiff.mp hy).1 hne e
+    · exact nsep x hx y hy e
+    · exact nsep y hy x hx e.symm
+    · rcases hY x hx with rfl | rfl <;> rcases hY y hy with rfl | rfl
+      · exact hne rfl
+      · have h := dist_eq_one_iff_adj.mpr e
+        omega
+      · have h := dist_eq_one_iff_adj.mpr e.symm
+        omega
+      · exact hne rfl
+  let B := (P ∪ R) ∪ (N ∪ Y)
+  have beq : B = (I ∪ R) ∪ Y := by
+    ext v
+    by_cases hv : v ∈ I <;> by_cases hp : v ∈ P <;> simp [B, N, hv, hp]
+    exact (hv (Finset.mem_filter.mp hp).1).elim
+  have dIR : Disjoint I R := Finset.disjoint_left.mpr
+    (fun v hi hv => (hq v (hRQ hv)).2 hi)
+  have dRY : Disjoint (I ∪ R) Y := Finset.disjoint_left.mpr (by
+    intro v hv hy
+    rcases hY v hy with he | he <;> subst v <;> rcases Finset.mem_union.mp hv with hv | hv
+    · exact hri hv
+    · have h := (hq r (hRQ hv)).1
+      simp at h
+    · exact hai hv
+    · have h := (hq a (hRQ hv)).1
+      omega)
+  have hcard : B.card = I.card + R.card + 2 := by
+    rw [beq, Finset.card_union_of_disjoint dRY, Finset.card_union_of_disjoint dIR]
+    simp [Y, hra]
+  have hBI : I ⊆ B := by
+    rw [beq]
+    exact Finset.subset_union_left.trans Finset.subset_union_left
+  exact radius_four_witnesses_of_budget G hG r I hI D B (R.card + 1)
+    hD (bipartite_finset_union_of_indepSets G hiL hiM)
+    ((Finset.filter_subset _ _).trans hBI) (by omega) (by omega)
+
+/-- In particular, if layer one lies wholly in the independent set,
+no layer-two point lies in it and a layer-two point can be switched. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_paid_first_layer
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V)
+    (hI : G.IsIndepSet (I : Set V))
+    (h1 : ∀ v, G.Adj r v → v ∈ I)
+    (h3 : ∀ i ∈ I, G.dist r i ≠ 3)
+    (h4 : ∀ d, G.dist r d = 4 → ∃ q ∈ radius4Q G r I, G.Adj q d)
+    (a : V) (ha : G.dist r a = 2) :
+    RadiusFourWitnesses G r I := by
+  have low (v : V) (hv : G.dist r v = 2) : v ∉ I := by
+    intro hi
+    obtain ⟨u, e, hu⟩ := exists_previous_layer G hG r v (by omega)
+    have hd : G.dist r u = 1 := by omega
+    exact hI (h1 u (dist_eq_one_iff_adj.mp hd)) hi e.ne e
+  obtain ⟨u, _, hu⟩ := exists_previous_layer G hG r a (by omega)
+  have hu1 : G.dist r u = 1 := by omega
+  have e := dist_eq_one_iff_adj.mp hu1
+  have hri : r ∉ I := fun h => hI h (h1 u e) e.ne e
+  refine conjecture180_witnesses_of_dist_le_four_of_low_switch G hG r hr I hI hri
+    h3 h4 a ha (low a ha) ?_
+  intro i hi e q hq eq
+  have hdq : G.dist r q = 3 := (show G.dist r q = 3 ∧ q ∉ I by simpa [radius4Q] using hq).1
+  have hd := layer_distance_le_succ_of_adj G hG r e
+  have hd' := layer_distance_le_succ_of_adj G hG r eq
+  have hneq := h3 i hi
+  have hi2 : G.dist r i = 2 := by omega
+  exact low i hi2 hi
+
 end WOWII180
 
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_free_cover
 
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_free_cover_or_shared
+
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_low_switch
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_paid_first_layer
