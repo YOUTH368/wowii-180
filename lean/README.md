@@ -32,6 +32,8 @@
 
 [§64](../proofs/64-radius-four-parent-forest.md) 与 [RadiusFourForest.lean](RadiusFourForest.lean) 给出混合前驱森林与严格修补判据。
 
+[§65](../proofs/65-radius-four-parent-blocks.md) 与 [RadiusFourCycle.lean](RadiusFourCycle.lean) 核验前驱分块与每块单点例外的判据。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
@@ -64,6 +66,8 @@ lake build RadiusFourSoft
 lake env lean -DwarningAsError=true RadiusFourSoft.lean
 lake build RadiusFourForest
 lake env lean -DwarningAsError=true RadiusFourForest.lean
+lake build RadiusFourCycle
+lake env lean -DwarningAsError=true RadiusFourCycle.lean
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。
