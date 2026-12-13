@@ -176,8 +176,32 @@ theorem conjecture180_witnesses_of_dist_le_four_of_simplicial_holes
     G hG r hr K Y hi hn hstr Y D hY hiY le_rfl hYD hsep hcl hcross
   exact ⟨B,T,dec,hpin.trans hp,hb,hle,ht,(Nat.add_le_add_right (Nat.add_le_add_left hk 1) _).trans hbnd⟩
 
+/-- The chordal hard-hole case, expressed by the hereditary existence of
+simplicial vertices, with no restriction on unanchored holes. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_chordal_holes
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V)
+    (hI : G.IsIndepSet (I : Set V)) (hWn : (radius4W G r I).Nonempty)
+    (hHer : ∀ T : Finset V, T ⊆ radius4W G r I → T.Nonempty →
+      ∃ v ∈ T, radius4SimplicialOn G T v) :
+    RadiusFourWitnesses G r I := by
+  classical
+  rcases radius4_witnesses_or_nonempty_strict G hG r hr I hI hWn with h | ⟨K,hi,hk,hpin,hs,hn,hstr⟩
+  · exact h
+  let W := radius4W G r K
+  obtain ⟨Y,D,hY,hiY,hYD,hsep,hcl,_⟩ := simplicial_clique_partition_with_marked G W
+    (fun _ => False) (fun T hT hTn => hHer T (hT.trans hs) hTn)
+    (fun _ _ h => h.elim)
+  obtain ⟨B,T,dec,hp,hb,hle,ht,hbnd⟩ := radius4_witnesses_of_tight_clique_partition
+    G hG r hr K Y hi hn hstr Y D hY hiY le_rfl hYD hsep hcl
+  exact ⟨B,T,dec,hpin.trans hp,hb,hle,ht,(Nat.add_le_add_right (Nat.add_le_add_left hk 1) _).trans hbnd⟩
+
+
 end WOWII180
 
 #print axioms WOWII180.simplicial_clique_partition_with_marked
 
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_simplicial_holes
+
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_chordal_holes

@@ -1,5 +1,7 @@
 /- SPDX-License-Identifier: MIT -/
 import RadiusFourNormalize
+import RadiusFourMixedRoots
+import RadiusFourTerminalSelection
 set_option maxHeartbeats 1600000
 namespace WOWII180
 open SimpleGraph
@@ -44,9 +46,9 @@ theorem vertex_matching_of_family {K : Type*} [DecidableEq K] [DecidableEq V]
     simpa [F,f,hj] using hm ⟨j,hj⟩
 
 
-/-- A tight clique partition whose unanchored holes in different parts
-are nonadjacent suffices under strict expansion. Parts may share parents arbitrarily. -/
-theorem radius4_witnesses_of_strict_clique_partition {K : Type*}
+/-- A tight clique partition suffices under strict expansion on independent
+unanchored sets. Parts may share parents and have arbitrary edges between them. -/
+theorem radius4_witnesses_of_tight_clique_partition {K : Type*}
     [DecidableEq K] [Fintype V] [Nontrivial V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
     (hr : ∀ v, G.dist r v ≤ 4) (I Y : Finset V) (hI : G.IsIndepSet (I : Set V))
@@ -56,10 +58,7 @@ theorem radius4_witnesses_of_strict_clique_partition {K : Type*}
     (hpart : J.biUnion D = radius4W G r I)
     (hsep : (J : Set K).PairwiseDisjoint D)
     (hcl : ∀ j ∈ J, G.IsClique (D j : Set V))
-    (hcross : ∀ j ∈ J, ∀ k ∈ J, j ≠ k → ∀ x ∈ D j, ∀ y ∈ D k,
-      (∀ u ∈ I, G.dist r u = 4 → ¬ G.Adj x u) →
-      (∀ u ∈ I, G.dist r u = 4 → ¬ G.Adj y u) → ¬ G.Adj x y) :
-    RadiusFourWitnesses G r I := by
+    : RadiusFourWitnesses G r I := by
   classical
   let U := radius4U G r I
   let W := radius4W G r I
@@ -136,18 +135,11 @@ theorem radius4_witnesses_of_strict_clique_partition {K : Type*}
       by_cases h : x j = w
       · exact Or.inl (h ▸ hv)
       · exact Or.inr ⟨x j,Finset.mem_union_left _ hv,hcl j hj (hxJ j hjA).1 hwj h⟩
-  have hHall2 (H : Finset V) (hn : H.Nonempty) (hH : H ⊆ X0) :
+  have hHall2 (H : Finset V) (hn : H.Nonempty) (hH : H ⊆ X0)
+      (hind : G.IsIndepSet (H : Set V)) :
       H.card < (L.filter (fun p => ∃ v ∈ H, G.Adj p v)).card := by
     have hHF : H ⊆ Xf := fun _ h => (Finset.mem_filter.mp (hH h)).1
     have hno (v : V) (hv : v ∈ H) : no v := (Finset.mem_filter.mp (hH hv)).2
-    have hind : G.IsIndepSet (H : Set V) := by
-      intro v hv w hw hne
-      obtain ⟨j,hjf,rfl⟩ := Finset.mem_image.mp (hHF hv)
-      obtain ⟨k,hkf,rfl⟩ := Finset.mem_image.mp (hHF hw)
-      have hj := (Finset.mem_filter.mp hjf).1
-      have hk := (Finset.mem_filter.mp hkf).1
-      exact hcross j (Finset.mem_sdiff.mp hj).1 k (Finset.mem_sdiff.mp hk).1
-        (fun he => hne (congrArg x he)) _ (hxJ j hj).1 _ (hxJ k hk).1 (hno _ hv) (hno _ hw)
     refine hs H _ hn (hHF.trans (hXF.trans hXW)) hind (fun v hv => hno v hv) ?_
     intro p
     rw [Finset.mem_filter]
@@ -206,26 +198,38 @@ theorem radius4_witnesses_of_strict_clique_partition {K : Type*}
   have hParent (p : V) (hp : p ∈ L) : ∃ v ∈ Xf, G.Adj v p := by
     obtain ⟨v,hv,e⟩ := (Finset.mem_filter.mp hp).2.2
     exact ⟨v,hv,e.symm⟩
-  by_cases hc : C.Nonempty
-  · have hsepCL : Disjoint C L := Finset.disjoint_left.mpr
-      (fun _ hc hl => (Finset.mem_filter.mp hl).2.1 hc)
-    exact conjecture180_witnesses_of_dist_le_four_of_parent_hall_with_reserved_parents
-      G hG r hr I X Xf X0 Y L C hI hY hiY hCard (Finset.filter_subset _ _) hL hCU hc hsepCL hDirect hCover
-      (fun p hp => by obtain ⟨v,hv,e⟩ := hParent p hp; exact ⟨v,hXF hv,e⟩)
-      a hWeak ha hHall2
-  · have he : C = ∅ := Finset.not_nonempty_iff_eq_empty.mp hc
-    have hXF' : Xf = X := Finset.Subset.antisymm hXF (by
-      intro v hv
-      by_contra hn
-      obtain ⟨p,hp,_⟩ := hDirect v (Finset.mem_sdiff.mpr ⟨hv,hn⟩)
-      simp [he] at hp)
-    have hcard : Xf.card ≤ Y.card := by rw [hXF']; omega
-    have hcov : ∀ w ∈ W, w ∈ Xf ∨ ∃ x ∈ Xf, G.Adj x w := by
-      intro w hw
-      simpa only [hXF',he,Finset.union_empty] using hCover w hw
-    exact conjecture180_witnesses_of_dist_le_four_of_parent_hall_conditions G hG r hr
-      I Xf X0 Y L hI hY hiY hcard (Finset.filter_subset _ _) hL hWn hcov hParent
-      a hWeak ha hHall2
+  have hsepCL : Disjoint C L := Finset.disjoint_left.mpr
+    (fun _ hc hl => (Finset.mem_filter.mp hl).2.1 hc)
+  obtain ⟨g,hginj,hg⟩ := parent_matching_of_hall G Xf L hWeak
+  obtain ⟨f,d,hf,hd,he,hab⟩ := parent_hall_depth_with_internal_roots G
+    Xf X0 L (Finset.filter_subset _ _) g hginj hg hHall2
+  refine conjecture180_witnesses_of_dist_le_four_of_mixed_root_forest
+    G hG r hr I X Xf Y L C (Xf \ X0) hI hY hiY hCard hXF hL hCU hsepCL hWn
+    hDirect hCover (fun p hp => by obtain ⟨v,hv,e⟩ := hParent p hp; exact ⟨v,hXF hv,e⟩)
+    g f a d hginj hg hf hd he (fun x hx _ hk => ha x hx (Finset.mem_sdiff.mp hk).2) ?_
+  intro x hx hd' hk
+  have hx0 : x ∈ X0 := by
+    by_contra hn
+    exact hk (Finset.mem_sdiff.mpr ⟨hx,hn⟩)
+  obtain ⟨y,hy,hdv,eadj⟩ := hab x hx hd' hx0
+  exact ⟨y,Finset.filter_subset _ _ hy,hdv,eadj⟩
+
+theorem radius4_witnesses_of_strict_clique_partition {K : Type*}
+    [DecidableEq K] [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I Y : Finset V) (hI : G.IsIndepSet (I : Set V))
+    (hWn : (radius4W G r I).Nonempty) (hs : RadiusFourStrict G r I)
+    (J : Finset K) (D : K → Finset V)
+    (hY : Y ⊆ radius4W G r I) (hiY : G.IsIndepSet (Y : Set V)) (hJ : J.card ≤ Y.card)
+    (hpart : J.biUnion D = radius4W G r I)
+    (hsep : (J : Set K).PairwiseDisjoint D)
+    (hcl : ∀ j ∈ J, G.IsClique (D j : Set V))
+    (_hcross : ∀ j ∈ J, ∀ k ∈ J, j ≠ k → ∀ x ∈ D j, ∀ y ∈ D k,
+      (∀ u ∈ I, G.dist r u = 4 → ¬ G.Adj x u) →
+      (∀ u ∈ I, G.dist r u = 4 → ¬ G.Adj y u) → ¬ G.Adj x y) :
+    RadiusFourWitnesses G r I :=
+  radius4_witnesses_of_tight_clique_partition
+    G hG r hr I Y hI hWn hs J D hY hiY hJ hpart hsep hcl
 
 
 /-- A nonempty fourth-layer hard-hole graph that is a union of disjoint
@@ -289,9 +293,33 @@ theorem conjecture180_witnesses_of_dist_le_four_of_cluster_holes
   obtain ⟨B,T,dec,hp',hb,hle,ht,hbound⟩ := result
   exact ⟨B,T,dec,hp.trans hp',hb,hle,ht,(Nat.add_le_add_right (Nat.add_le_add_left hk 1) _).trans hbound⟩
 
+/-- A hereditary tight clique cover of the initial hard-hole graph is
+enough, since normalization can only shrink the hard-hole vertex set.
+The witness for tightness is an independent set in the same subset. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_hereditary_tight_clique_cover
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V)
+    (hI : G.IsIndepSet (I : Set V)) (hWn : (radius4W G r I).Nonempty)
+    (hHer : ∀ W' : Finset V, W' ⊆ radius4W G r I → W'.Nonempty →
+      ∃ (J Y : Finset V) (D : V → Finset V), Y ⊆ W' ∧ G.IsIndepSet (Y : Set V) ∧
+        J.card ≤ Y.card ∧ J.biUnion D = W' ∧ (J : Set V).PairwiseDisjoint D ∧
+          ∀ j ∈ J, G.IsClique (D j : Set V)) :
+    RadiusFourWitnesses G r I := by
+  rcases radius4_witnesses_or_nonempty_strict G hG r hr I hI hWn with h | ⟨K,hi,hk,hpin,hs,hn,hstr⟩
+  · exact h
+  obtain ⟨J,Y,D,hY,hiY,hJ,hpart,hsep,hcl⟩ := hHer _ hs hn
+  obtain ⟨B,T,dec,hp,hb,hle,ht,hbnd⟩ := radius4_witnesses_of_tight_clique_partition
+    G hG r hr K Y hi hn hstr J D hY hiY hJ hpart hsep hcl
+  exact ⟨B,T,dec,hpin.trans hp,hb,hle,ht,(Nat.add_le_add_right (Nat.add_le_add_left hk 1) _).trans hbnd⟩
+
 end WOWII180
 
 #print axioms WOWII180.vertex_matching_of_family
 #print axioms WOWII180.radius4_witnesses_of_strict_clique_partition
 
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_cluster_holes
+
+#print axioms WOWII180.radius4_witnesses_of_tight_clique_partition
+
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_hereditary_tight_clique_cover

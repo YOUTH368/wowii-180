@@ -261,6 +261,82 @@ theorem conjecture180_witnesses_of_dist_le_four_of_bipartite_holes_of_isBipartit
   exact conjecture180_witnesses_of_dist_le_four_of_bipartite_holes G hG r hr I
     (side 0) (side 1) hI hWn hpart hd (hi 0) (hi 1) hi0
 
+/-- A nonempty bipartite hard-hole graph suffices, with no restriction
+on how the unanchored holes are adjacent. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_any_bipartite_holes
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I A B : Finset V)
+    (hI : G.IsIndepSet (I : Set V)) (hWn : (radius4W G r I).Nonempty)
+    (hpart : A ∪ B = radius4W G r I)
+    (hAB : Disjoint A B) (hiA : G.IsIndepSet (A : Set V)) (hiB : G.IsIndepSet (B : Set V)) :
+    RadiusFourWitnesses G r I := by
+  classical
+  rcases radius4_witnesses_or_nonempty_strict G hG r hr I hI hWn with h | ⟨K,hi,hk,hpin,hs,hn,hstr⟩
+  · exact h
+  let W := radius4W G r K
+  let A' := A ∩ W
+  let B' := B ∩ W
+  have hW : A' ∪ B' = W := by
+    ext x
+    simp only [A',B',Finset.mem_union,Finset.mem_inter]
+    constructor
+    · exact fun h => h.elim And.right And.right
+    · intro h
+      have hx : x ∈ A ∪ B := hpart.symm ▸ hs h
+      exact (Finset.mem_union.mp hx).elim (fun h' => Or.inl ⟨h',h⟩) (fun h' => Or.inr ⟨h',h⟩)
+  have hAd : A' ⊆ A := Finset.inter_subset_left
+  have hBd : B' ⊆ B := Finset.inter_subset_left
+  obtain ⟨Y,D,hY,hiY,hYD,hsep,hcl⟩ := bipartite_tight_clique_partition G A' B'
+    (hAB.mono hAd hBd) (hiA.mono hAd) (hiB.mono hBd)
+  have hDW : Y.biUnion D = W := hYD.trans hW
+  have hYW : Y ⊆ W := hW ▸ hY
+  obtain ⟨B',T,dec,hp,hb,hle,ht,hbnd⟩ :=
+    radius4_witnesses_of_tight_clique_partition G hG r hr K Y hi hn hstr
+      Y D hYW hiY le_rfl hDW hsep hcl
+  exact ⟨B',T,dec,hpin.trans hp,hb,hle,ht,(Nat.add_le_add_right (Nat.add_le_add_left hk 1) _).trans hbnd⟩
+
+
+/-- The same fourth-layer theorem stated using Mathlib bipartiteness directly. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_any_bipartite_holes_of_isBipartite
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V)
+    (hI : G.IsIndepSet (I : Set V)) (hWn : (radius4W G r I).Nonempty)
+    (hb : (G.induce (radius4W G r I : Set V)).IsBipartite) :
+    RadiusFourWitnesses G r I := by
+  classical
+  let W := radius4W G r I
+  obtain ⟨c,hc⟩ := hb
+  let side (k : Fin 2) := W.filter (fun v => ∃ hv : v ∈ W, c ⟨v,hv⟩ = k)
+  have hi (k : Fin 2) : G.IsIndepSet (side k : Set V) := by
+    intro x hx y hy _ e
+    obtain ⟨_,hxw,hxc⟩ := Finset.mem_filter.mp hx
+    obtain ⟨_,hyw,hyc⟩ := Finset.mem_filter.mp hy
+    exact (hc (show (G.induce (W : Set V)).Adj ⟨x,hxw⟩ ⟨y,hyw⟩ from e)) (hxc.trans hyc.symm)
+  have hpart : side 0 ∪ side 1 = W := by
+    ext x
+    constructor
+    · intro hx
+      exact (Finset.mem_union.mp hx).elim (fun h => (Finset.mem_filter.mp h).1)
+        (fun h => (Finset.mem_filter.mp h).1)
+    · intro hx
+      have h : c ⟨x,hx⟩ = 0 ∨ c ⟨x,hx⟩ = 1 := by
+        have hfin : ∀ i : Fin 2, i = 0 ∨ i = 1 := by decide
+        exact hfin _
+      exact (Finset.mem_union.mpr (h.imp
+        (fun he => Finset.mem_filter.mpr ⟨hx,hx,he⟩)
+        (fun he => Finset.mem_filter.mpr ⟨hx,hx,he⟩)))
+  have hd : Disjoint (side 0) (side 1) := by
+    apply Finset.disjoint_left.mpr
+    intro x hx hy
+    obtain ⟨_,_,h0⟩ := Finset.mem_filter.mp hx
+    obtain ⟨_,_,h1⟩ := Finset.mem_filter.mp hy
+    exact (by decide : (0 : Fin 2) ≠ 1) (h0.symm.trans h1)
+  exact conjecture180_witnesses_of_dist_le_four_of_any_bipartite_holes G hG r hr I
+    (side 0) (side 1) hI hWn hpart hd (hi 0) (hi 1)
+
+
 end WOWII180
 
 #print axioms WOWII180.bipartite_independent_transversal_matching
@@ -269,3 +345,5 @@ end WOWII180
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_bipartite_holes
 
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_bipartite_holes_of_isBipartite
+
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_any_bipartite_holes_of_isBipartite
