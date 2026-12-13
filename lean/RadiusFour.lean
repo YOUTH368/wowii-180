@@ -900,7 +900,7 @@ theorem conjecture180_of_max_even_root_dist_le_four_of_parent_cover [Fintype V] 
   exact (Nat.add_le_add_left (hmax x) (1 + I.card)).trans hbound
 
 /-- An anchored repair with a live predecessor demand is paid for by an independent set of hard holes. -/
-theorem conjecture180_witnesses_of_dist_le_four_of_repair
+theorem conjecture180_witnesses_of_dist_le_four_of_repair_or_root_mem
     [Fintype V] [Nontrivial V] [DecidableEq V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
     (hr : ∀ v, G.dist r v ≤ 4) (I O P F X : Finset V)
@@ -908,14 +908,13 @@ theorem conjecture180_witnesses_of_dist_le_four_of_repair
     (hOU : O ⊆ radius4U G r I)
     (hP : P ⊆ radius4U G r I \ O)
     (hO : ∀ u ∈ O, ∃ f ∈ F, G.Adj f u)
-    (hLive : (radius4U G r I \ O).Nonempty)
+    (hLive : r ∉ I → (radius4U G r I \ O).Nonempty)
     (hF : ∀ y : (F : Set V), ∃ x : (F : Set V),
       (G.induce (F : Set V)).Reachable y x ∧
         ∃ z ∈ radius4Q G r I ∪ radius4J G r I ∪ P, G.Adj z x.1)
     (hW : ∀ w ∈ radius4W G r I, w ∈ F ∨
         ∃ z ∈ radius4Q G r I ∪ radius4J G r I ∪ P ∪ F, G.Adj z w)
     (hX : X ⊆ radius4W G r I) (hiX : G.IsIndepSet (X : Set V))
-    (hXn : X.Nonempty)
     (hnet : P.card + F.card ≤ X.card + O.card) :
     ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
       I.filter (fun v => Even (G.dist r v)) ⊆ B ∧
@@ -936,7 +935,6 @@ theorem conjecture180_witnesses_of_dist_le_four_of_repair
     · have h : G.dist r v = 3 ∧ v ∉ I := by simpa [Q, radius4Q] using hR hv
       exact h.1
     · exact (hpdata v hv).2
-  have hXpos : 0 < X.card := Finset.card_pos.mpr hXn
   have hUcard : U.card + O.card = (radius4U G r I).card := by
     have h₁ := Finset.card_sdiff_of_subset hOU
     have h₂ := Finset.card_le_card hOU
@@ -954,7 +952,7 @@ theorem conjecture180_witnesses_of_dist_le_four_of_repair
       (hiY : G.IsIndepSet (Y : Set V))
       (hy : ∀ y ∈ Y, y ∉ I ∧ G.dist r y ≤ 2)
       (hsep : ∀ y ∈ Y, ∀ z ∈ R, G.dist r y = 2 → ¬ G.Adj y z)
-      (hY : ε + 1 ≤ Y.card + d) :
+      (hY : ε + 1 ≤ Y.card + d ∧ 0 < Y.card) :
       ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
       I.filter (fun v => Even (G.dist r v)) ⊆ B ∧
       (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
@@ -967,7 +965,9 @@ theorem conjecture180_witnesses_of_dist_le_four_of_repair
     apply radius_four_witnesses_of_budget G hG r I hI D B
       (R.card + X.card + Y.card - 1) hD hb ((Finset.filter_subset _ _).trans hBI)
     · omega
-    · change T.card + d ≤ R.card + U.card at hcard
+    · have hYpos := hY.2
+      have hYbudget := hY.1
+      change T.card + d ≤ R.card + U.card at hcard
       omega
   have ordinary (R : Finset V) (hR : R ⊆ Q) :
       ∃ T : Finset V, T.card ≤ R.card + U.card ∧
@@ -1016,7 +1016,7 @@ theorem conjecture180_witnesses_of_dist_le_four_of_repair
       · intro v hv _ _ he
         have := dist_eq_one_iff_adj.mpr (hy v hv)
         omega
-  · obtain ⟨u, huU⟩ := hLive
+  · obtain ⟨u, huU⟩ := hLive hri
     have ⟨hui, hu₃⟩ := hpdata u huU
     obtain ⟨a, eau, ha⟩ := exists_previous_layer G hG r u (by omega)
     have ha₂ : G.dist r a = 2 := by omega
@@ -1068,6 +1068,33 @@ theorem conjecture180_witnesses_of_dist_le_four_of_repair
         · simp at he
         · obtain rfl := Finset.mem_singleton.mp h
           exact fun e => hs ⟨z,hRQ hz,e⟩
+
+/-- Compatibility formulation of the repair criterion, with a nonempty
+independent witness and an unconditional live demand. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_repair
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I O P F X : Finset V)
+    (hI : G.IsIndepSet (I : Set V))
+    (hOU : O ⊆ radius4U G r I)
+    (hP : P ⊆ radius4U G r I \ O)
+    (hO : ∀ u ∈ O, ∃ f ∈ F, G.Adj f u)
+    (hLive : (radius4U G r I \ O).Nonempty)
+    (hF : ∀ y : (F : Set V), ∃ x : (F : Set V),
+      (G.induce (F : Set V)).Reachable y x ∧
+        ∃ z ∈ radius4Q G r I ∪ radius4J G r I ∪ P, G.Adj z x.1)
+    (hW : ∀ w ∈ radius4W G r I, w ∈ F ∨
+        ∃ z ∈ radius4Q G r I ∪ radius4J G r I ∪ P ∪ F, G.Adj z w)
+    (hX : X ⊆ radius4W G r I) (hiX : G.IsIndepSet (X : Set V))
+    (_hXn : X.Nonempty)
+    (hnet : P.card + F.card ≤ X.card + O.card) :
+    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      I.filter (fun v => Even (G.dist r v)) ⊆ B ∧
+      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + I.card + (Finset.univ.filter (fun v => Even (G.dist r v))).card ≤
+        (Finset.univ.filter (fun v => T.degree v = 1)).card + B.card :=
+  conjecture180_witnesses_of_dist_le_four_of_repair_or_root_mem G hG r hr I O P F X
+    hI hOU hP hO (fun _ => hLive) hF hW hX hiX hnet
 
 private theorem radius4_singleton_attach [DecidableEq V] (G : SimpleGraph V)
     (F : Finset V) (w u : V) (hF : F = {w}) (e : G.Adj u w) :
@@ -1415,6 +1442,7 @@ end WOWII180
 #print axioms WOWII180.conjecture180_of_max_even_root_dist_le_four_of_parent_cover
 
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_repair
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_repair_or_root_mem
 
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_clique_two_parents
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_clique_anchor

@@ -28,6 +28,8 @@
 
 [§62](../proofs/62-radius-four-bulk-exchange.md) 的批量交换与严格前驱盈余约化也在 [RadiusFourReduction.lean](RadiusFourReduction.lean)。
 
+[§63](../proofs/63-radius-four-no-hard-holes.md) 及 [RadiusFourSoft.lean](RadiusFourSoft.lean) 覆盖第四层没有硬难点时的三个充分条件。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
@@ -56,6 +58,8 @@ lake env lean -DwarningAsError=true RadiusFour.lean
 lake build RadiusFour
 lake env lean -DwarningAsError=true RadiusFourReduction.lean
 lake build RadiusFourReduction
+lake build RadiusFourSoft
+lake env lean -DwarningAsError=true RadiusFourSoft.lean
 ```
 
 `lean-toolchain` 和 `lakefile.toml` 分别固定 Lean 版本与 Mathlib 提交。项目的原创 Lean 代码采用 [MIT](../LICENSE-MIT)，证明文档沿用 [CC BY 4.0](../LICENSE-CC-BY-4.0.md)。
