@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-13：第四层难点成单团的情形通过 Lean 核验
+
+[Lean 源码](lean/RadiusFour.lean) · [证明说明](proofs/60-radius-four-clique-holes.md)。根离心率至多四，且非空的第四层难点集两两相邻时，原不等式成立（根取最大偶距离类，独立集取最大）。不限团大小，也不要求已有第四层外部连接。
+
 ## 2026-12-13：第四层前驱覆盖判据通过 Lean 核验
 
 [Lean 源码](lean/RadiusFour.lean) · [证明范围与复现](proofs/59-radius-four-parent-cover.md)。涵盖非空的第四层难点集独立的情形，并允许更一般的前驱覆盖；不等同于证明全部直径四图。

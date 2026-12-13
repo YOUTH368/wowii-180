@@ -899,6 +899,490 @@ theorem conjecture180_of_max_even_root_dist_le_four_of_parent_cover [Fintype V] 
   rw [← hx, ← hcard]
   exact (Nat.add_le_add_left (hmax x) (1 + I.card)).trans hbound
 
+/-- An anchored repair with a live predecessor demand is paid for by an independent set of hard holes. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_repair
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I O P F X : Finset V)
+    (hI : G.IsIndepSet (I : Set V))
+    (hOU : O ⊆ radius4U G r I)
+    (hP : P ⊆ radius4U G r I \ O)
+    (hO : ∀ u ∈ O, ∃ f ∈ F, G.Adj f u)
+    (hLive : (radius4U G r I \ O).Nonempty)
+    (hF : ∀ y : (F : Set V), ∃ x : (F : Set V),
+      (G.induce (F : Set V)).Reachable y x ∧
+        ∃ z ∈ radius4Q G r I ∪ radius4J G r I ∪ P, G.Adj z x.1)
+    (hW : ∀ w ∈ radius4W G r I, w ∈ F ∨
+        ∃ z ∈ radius4Q G r I ∪ radius4J G r I ∪ P ∪ F, G.Adj z w)
+    (hX : X ⊆ radius4W G r I) (hiX : G.IsIndepSet (X : Set V))
+    (hXn : X.Nonempty)
+    (hnet : P.card + F.card ≤ X.card + O.card) :
+    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      I.filter (fun v => Even (G.dist r v)) ⊆ B ∧
+      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + I.card + (Finset.univ.filter (fun v => Even (G.dist r v))).card ≤
+        (Finset.univ.filter (fun v => T.degree v = 1)).card + B.card := by
+  classical
+  let Q := radius4Q G r I
+  let U := radius4U G r I \ O
+  have hpdata (v : V) (hv : v ∈ U) : v ∈ I ∧ G.dist r v = 3 := by
+    have h : v ∈ I ∧ G.dist r v = 3 ∧ ¬ ∃ q ∈ Q, G.Adj v q := by
+      simpa only [radius4U, Finset.mem_filter] using (Finset.mem_sdiff.mp hv).1
+    exact ⟨h.1,h.2.1⟩
+  have demand (R : Finset V) (hR : R ⊆ Q) :
+      ∀ v ∈ R ∪ U, G.dist r v = 3 := by
+    intro v hv
+    rcases Finset.mem_union.mp hv with hv | hv
+    · have h : G.dist r v = 3 ∧ v ∉ I := by simpa [Q, radius4Q] using hR hv
+      exact h.1
+    · exact (hpdata v hv).2
+  have hXpos : 0 < X.card := Finset.card_pos.mpr hXn
+  have hUcard : U.card + O.card = (radius4U G r I).card := by
+    have h₁ := Finset.card_sdiff_of_subset hOU
+    have h₂ := Finset.card_le_card hOU
+    change U.card = (radius4U G r I).card - O.card at h₁
+    omega
+  have hj := radius4J_add_radius4U_card G r I
+  have finish (R T Y : Finset V) (ε d : ℕ)
+      (hRQ : R ⊆ Q) (hiR : G.IsIndepSet (R : Set V))
+      (hR : ∀ q : (Q : Set V), ∃ x : (Q : Set V),
+        x.1 ∈ R ∧ (G.induce (Q : Set V)).Reachable q x)
+      (hT : ∀ a ∈ T, G.dist r a = 2)
+      (hcov : ∀ u ∈ R ∪ U, ∃ a ∈ T, G.Adj a u)
+      (hcard : T.card + d ≤ R.card + U.card)
+      (hε : ε = 1 ∨ (ε = 0 ∧ (G.induce {u | G.Adj r u}).Connected))
+      (hiY : G.IsIndepSet (Y : Set V))
+      (hy : ∀ y ∈ Y, y ∉ I ∧ G.dist r y ≤ 2)
+      (hsep : ∀ y ∈ Y, ∀ z ∈ R, G.dist r y = 2 → ¬ G.Adj y z)
+      (hY : ε + 1 ≤ Y.card + d) :
+      ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      I.filter (fun v => Even (G.dist r v)) ⊆ B ∧
+      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + I.card + (Finset.univ.filter (fun v => Even (G.dist r v))).card ≤
+        (Finset.univ.filter (fun v => T.degree v = 1)).card + B.card := by
+    obtain ⟨D, hD, hcost⟩ := radius_four_standard_budget G hG r hr I O P R T F
+      hP hO hR hT hcov hF hW ε hε
+    obtain ⟨B, hBI, hb, hc⟩ := radius4_bipartite_of_low_extension G hG r
+      I R X Y hI hRQ hiR hX hiX hiY hy hsep
+    apply radius_four_witnesses_of_budget G hG r I hI D B
+      (R.card + X.card + Y.card - 1) hD hb ((Finset.filter_subset _ _).trans hBI)
+    · omega
+    · change T.card + d ≤ R.card + U.card at hcard
+      omega
+  have ordinary (R : Finset V) (hR : R ⊆ Q) :
+      ∃ T : Finset V, T.card ≤ R.card + U.card ∧
+        (∀ a ∈ T, G.dist r a = 2) ∧ ∀ u ∈ R ∪ U, ∃ a ∈ T, G.Adj a u := by
+    obtain ⟨T, hn, hd, hc⟩ := exists_predecessor_cover G hG r _ (demand R hR)
+    exact ⟨T, hn.trans (Finset.card_union_le _ _), hd, hc⟩
+  by_cases hri : r ∈ I
+  · let N := {u | G.Adj r u}
+    have hn0 : Nonempty N := by
+      obtain ⟨v, hne⟩ := exists_ne r
+      have hpos := hG.pos_dist_of_ne hne.symm
+      obtain ⟨w,e,_⟩ := exists_previous_layer G hG v r (by simpa only [dist_comm] using hpos)
+      exact ⟨⟨w,e.symm⟩⟩
+    have free (v : V) (e : G.Adj r v) : v ∉ I := fun hv => hI hri hv e.ne e
+    obtain ⟨R, hRQ, hiR, hR⟩ := exists_independent_component_representatives G Q
+    obtain ⟨T, hcard, hd, hc⟩ := ordinary R hRQ
+    by_cases hn : (G.induce N).Connected
+    · obtain ⟨v⟩ := hn0
+      refine finish R T {v.1} 0 0 hRQ hiR hR hd hc (by simpa using hcard)
+        (Or.inr ⟨rfl, hn⟩) (radius4_indep_singleton G v.1) ?_ ?_ (by simp)
+      · intro y hy
+        obtain rfl := Finset.mem_singleton.mp hy
+        exact ⟨free _ v.2, by rw [dist_eq_one_iff_adj.mpr v.2]; decide⟩
+      · intro y hy _ _ he
+        obtain rfl := Finset.mem_singleton.mp hy
+        have := dist_eq_one_iff_adj.mpr v.2
+        omega
+    · have hpair : ∃ x y : N, x ≠ y ∧ ¬ (G.induce N).Adj x y := by
+        by_contra! h
+        exact hn (SimpleGraph.Connected.mk (fun x y => by
+          by_cases e : x = y
+          · subst y
+            exact Reachable.rfl
+          · exact (h x y e).reachable))
+      obtain ⟨x,y,hne,hno⟩ := hpair
+      have hne' : x.1 ≠ y.1 := fun h => hne (Subtype.ext h)
+      have hy (v : V) (hv : v ∈ ({x.1,y.1} : Finset V)) : G.Adj r v := by
+        rcases Finset.mem_insert.mp hv with rfl | h
+        · exact x.2
+        · obtain rfl := Finset.mem_singleton.mp h
+          exact y.2
+      refine finish R T {x.1,y.1} 1 0 hRQ hiR hR hd hc (by simpa using hcard)
+        (Or.inl rfl) (radius4_indep_pair G _ _ hno) ?_ ?_ (by simp [hne'])
+      · intro v hv
+        exact ⟨free _ (hy v hv), by rw [dist_eq_one_iff_adj.mpr (hy v hv)]; decide⟩
+      · intro v hv _ _ he
+        have := dist_eq_one_iff_adj.mpr (hy v hv)
+        omega
+  · obtain ⟨u, huU⟩ := hLive
+    have ⟨hui, hu₃⟩ := hpdata u huU
+    obtain ⟨a, eau, ha⟩ := exists_previous_layer G hG r u (by omega)
+    have ha₂ : G.dist r a = 2 := by omega
+    by_cases hs : ∃ q ∈ Q, G.Adj a q
+    · obtain ⟨q,hq,eaq⟩ := hs
+      obtain ⟨R, hqr, hRQ, hiR, hR, _⟩ :=
+        exists_component_representatives_containing G Q {q} (by simpa using hq)
+          (by
+            intro x y hx hy _
+            exact Subtype.ext ((Finset.mem_singleton.mp hx).trans (Finset.mem_singleton.mp hy).symm))
+      have hqR := hqr (Finset.mem_singleton_self q)
+      have hne : u ≠ q := by
+        intro e
+        have hn : q ∉ I := by
+          have h : G.dist r q = 3 ∧ q ∉ I := by simpa [Q, radius4Q] using hq
+          exact h.2
+        exact hn (e ▸ hui)
+      obtain ⟨T, hcard, hd, hc⟩ := exists_predecessor_cover_of_shared G hG r
+        (R ∪ U) (demand R hRQ) u q a (Finset.mem_union_right _ huU)
+        (Finset.mem_union_left _ hqR) hne ha₂ eau eaq
+      refine finish R T {r} 1 1 hRQ hiR hR hd hc (hcard.trans (Finset.card_union_le _ _))
+        (Or.inl rfl) (radius4_indep_singleton G r) ?_ ?_ (by simp)
+      · intro y hy
+        obtain rfl := Finset.mem_singleton.mp hy
+        exact ⟨hri, by simp⟩
+      · intro y hy _ _ he
+        obtain rfl := Finset.mem_singleton.mp hy
+        simp at he
+    · obtain ⟨R, hRQ, hiR, hR⟩ := exists_independent_component_representatives G Q
+      obtain ⟨T, hcard, hd, hc⟩ := ordinary R hRQ
+      have haI : a ∉ I := fun hai => hI hai hui eau.ne eau
+      have hra : ¬ G.Adj r a := by
+        intro e
+        have := dist_eq_one_iff_adj.mpr e
+        omega
+      have hn : r ≠ a := by
+        intro h
+        subst a
+        simp at ha₂
+      refine finish R T {r,a} 1 0 hRQ hiR hR hd hc (by simpa using hcard)
+        (Or.inl rfl) (radius4_indep_pair G _ _ hra) ?_ ?_ (by simp [hn])
+      · intro y hy
+        rcases Finset.mem_insert.mp hy with rfl | h
+        · exact ⟨hri, by simp⟩
+        · obtain rfl := Finset.mem_singleton.mp h
+          exact ⟨haI, by omega⟩
+      · intro y hy z hz he
+        rcases Finset.mem_insert.mp hy with rfl | h
+        · simp at he
+        · obtain rfl := Finset.mem_singleton.mp h
+          exact fun e => hs ⟨z,hRQ hz,e⟩
+
+private theorem radius4_singleton_attach [DecidableEq V] (G : SimpleGraph V)
+    (F : Finset V) (w u : V) (hF : F = {w}) (e : G.Adj u w) :
+    ∀ y : (F : Set V), ∃ x : (F : Set V),
+      (G.induce (F : Set V)).Reachable y x ∧ G.Adj u x.1 := by
+  subst F
+  intro y
+  exact ⟨y, Reachable.rfl, (Finset.mem_singleton.mp y.2).symm ▸ e⟩
+
+private theorem radius4_pair_attach [DecidableEq V] (G : SimpleGraph V)
+    (w x u : V) (e : G.Adj w x) (a : G.Adj u x) :
+    ∀ y : (({w,x} : Finset V) : Set V), ∃ z : (({w,x} : Finset V) : Set V),
+      (G.induce (({w,x} : Finset V) : Set V)).Reachable y z ∧ G.Adj u z.1 := by
+  let xt : (({w,x} : Finset V) : Set V) := ⟨x, by simp⟩
+  intro y
+  have hy : y.1 = w ∨ y.1 = x := by simpa using y.2
+  rcases hy with h | h
+  · have e' : G.Adj y.1 xt.1 := by change G.Adj y.1 x; rw [h]; exact e
+    exact ⟨xt, (show (G.induce (({w,x} : Finset V) : Set V)).Adj y xt from e').reachable,a⟩
+  · exact ⟨xt, (show y = xt from Subtype.ext h) ▸ Reachable.rfl, a⟩
+
+/-- For a single clique of hard holes, one hole with two parents permits
+one to attach it and omit the other's predecessor demand. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_clique_two_parents
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V) (hI : G.IsIndepSet (I : Set V))
+    (hWcl : G.IsClique (radius4W G r I : Set V))
+    (w u v : V) (hw : w ∈ radius4W G r I)
+    (hu : u ∈ radius4U G r I) (hv : v ∈ radius4U G r I) (hne : u ≠ v)
+    (eu : G.Adj u w) (ev : G.Adj v w) :
+    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      I.filter (fun x => Even (G.dist r x)) ⊆ B ∧
+      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + I.card + (Finset.univ.filter (fun x => Even (G.dist r x))).card ≤
+        (Finset.univ.filter (fun x => T.degree x = 1)).card + B.card := by
+  classical
+  have hu' : u ∈ radius4U G r I \ {v} := Finset.mem_sdiff.mpr ⟨hu, by simpa using hne⟩
+  apply conjecture180_witnesses_of_dist_le_four_of_repair G hG r hr I {v} {u} {w} {w} hI
+  · simpa using hv
+  · simpa using hu'
+  · intro a ha
+    obtain rfl := Finset.mem_singleton.mp ha
+    exact ⟨w, Finset.mem_singleton_self _, ev.symm⟩
+  · exact ⟨u,hu'⟩
+  · intro y
+    obtain ⟨x,hx,ex⟩ := radius4_singleton_attach G {w} w u rfl eu y
+    exact ⟨x, hx, u, Finset.mem_union_right _ (Finset.mem_singleton_self _), ex⟩
+  · intro x hx
+    by_cases h : x = w
+    · exact Or.inl (Finset.mem_singleton.mpr h)
+    · exact Or.inr ⟨w, Finset.mem_union_right _ (Finset.mem_singleton_self _),
+        hWcl hw hx (fun hh => h hh.symm)⟩
+  · simpa using hw
+  · exact radius4_indep_singleton G w
+  · exact ⟨w,Finset.mem_singleton_self _⟩
+  · simp
+
+/-- An I₄ neighbor attaches a chosen hole through the free third layer.
+One parent demand can be dropped while another remains live. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_clique_anchor
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V) (hI : G.IsIndepSet (I : Set V))
+    (hWcl : G.IsClique (radius4W G r I : Set V))
+    (w u v x : V) (hw : w ∈ radius4W G r I)
+    (hu : u ∈ radius4U G r I) (hv : v ∈ radius4U G r I) (hne : v ≠ u)
+    (eu : G.Adj u w) (ex : G.Adj w x) (hx : x ∈ I) (hx₄ : G.dist r x = 4) :
+    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      I.filter (fun y => Even (G.dist r y)) ⊆ B ∧
+      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + I.card + (Finset.univ.filter (fun y => Even (G.dist r y))).card ≤
+        (Finset.univ.filter (fun y => T.degree y = 1)).card + B.card := by
+  classical
+  obtain ⟨q, e, hq⟩ := exists_previous_layer G hG r x (by omega)
+  have hq₃ : G.dist r q = 3 := by omega
+  have hqQ : q ∈ radius4Q G r I := by
+    have hqi : q ∉ I := fun h => hI h hx e.ne e
+    simp [radius4Q,hq₃,hqi]
+  apply conjecture180_witnesses_of_dist_le_four_of_repair G hG r hr I {u} ∅ {w,x} {w} hI
+  · simpa using hu
+  · simp
+  · intro a ha
+    obtain rfl := Finset.mem_singleton.mp ha
+    exact ⟨w, Finset.mem_insert_self _ _, eu.symm⟩
+  · exact ⟨v,Finset.mem_sdiff.mpr ⟨hv, by simpa using hne⟩⟩
+  · intro y
+    obtain ⟨z,hz,ez⟩ := radius4_pair_attach G w x q ex e y
+    exact ⟨z, hz, q, Finset.mem_union_left _ (Finset.mem_union_left _ hqQ), ez⟩
+  · intro t ht
+    by_cases h : t = w
+    · exact Or.inl (Finset.mem_insert.mpr (Or.inl h))
+    · exact Or.inr ⟨w, Finset.mem_union_right _ (Finset.mem_insert_self _ _),
+        hWcl hw ht (fun hh => h hh.symm)⟩
+  · simpa using hw
+  · exact radius4_indep_singleton G w
+  · exact ⟨w,Finset.mem_singleton_self _⟩
+  · simpa using (Finset.card_insert_le w ({x} : Finset V))
+
+/-- Move an unanchored fourth-layer hole into the independent set and
+its sole parent out. This preserves the count and all old even pins. -/
+theorem radius4_exchange_hard_hole
+    [Fintype V] [DecidableEq V] (G : SimpleGraph V) (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V) (hI : G.IsIndepSet (I : Set V))
+    (s u : V) (hs : s ∈ radius4W G r I) (hu : u ∈ radius4U G r I)
+    (huonly : ∀ v ∈ radius4U G r I, G.Adj v s → v = u)
+    (hsno : ∀ v ∈ I, G.dist r v = 4 → ¬ G.Adj s v) :
+    let I' := insert s (I.erase u)
+    G.IsIndepSet (I' : Set V) ∧ I'.card = I.card ∧
+      I.filter (fun v => Even (G.dist r v)) ⊆ I'.filter (fun v => Even (G.dist r v)) ∧
+      (∀ w, w ∈ radius4W G r I' ↔ w ∈ radius4W G r I ∧ ¬ G.Adj u w) := by
+  classical
+  let I' := insert s (I.erase u)
+  let Q := radius4Q G r I
+  let J := radius4J G r I
+  have hsd : G.dist r s = 4 ∧ ¬ ∃ q ∈ Q ∪ J, G.Adj q s := by
+    simpa [Q,J,radius4W] using hs
+  have hsI : s ∉ I := (radius4W_has_parent G hG r I hI s hs).2.1
+  have huD : u ∈ I ∧ G.dist r u = 3 ∧ ¬ ∃ q ∈ Q, G.Adj u q := by
+    simpa only [radius4U, Finset.mem_filter, Q] using hu
+  have hssep (v : V) (hv : v ∈ I.erase u) : ¬ G.Adj s v := by
+    intro e
+    obtain ⟨hne, hvI⟩ := Finset.mem_erase.mp hv
+    have hlo := layer_distance_le_succ_of_adj G hG r e.symm
+    have hhi := hr v
+    by_cases h₄ : G.dist r v = 4
+    · exact hsno v hvI h₄ e
+    have h₃ : G.dist r v = 3 := by have := hsd.1; omega
+    have hno : ¬ ∃ q ∈ Q, G.Adj v q := by
+      intro hq
+      have hj : v ∈ J := by
+        simpa only [J, radius4J, Finset.mem_filter] using And.intro hvI (And.intro h₃ hq)
+      exact hsd.2 ⟨v, Finset.mem_union_right _ hj, e.symm⟩
+    have hvU : v ∈ radius4U G r I := by
+      simpa only [radius4U, Finset.mem_filter, Q] using And.intro hvI (And.intro h₃ hno)
+    exact hne (huonly v hvU e.symm)
+  have hi' : G.IsIndepSet (I' : Set V) := by
+    intro v hv w hw hne e
+    change v ∈ insert s (I.erase u) at hv
+    change w ∈ insert s (I.erase u) at hw
+    rcases Finset.mem_insert.mp hv with hv₁ | hv₁ <;> rcases Finset.mem_insert.mp hw with hw₁ | hw₁
+    · exact hne (hv₁.trans hw₁.symm)
+    · exact hssep w hw₁ (hv₁ ▸ e)
+    · exact hssep v hv₁ (hw₁ ▸ e.symm)
+    · exact hI (Finset.mem_erase.mp hv₁).2 (Finset.mem_erase.mp hw₁).2 hne e
+  have hc' : I'.card = I.card := by
+    have hsn : s ∉ I.erase u := fun h => hsI (Finset.mem_erase.mp h).2
+    have hp := Finset.card_pos.mpr ⟨u,huD.1⟩
+    change (insert s (I.erase u)).card = I.card
+    rw [Finset.card_insert_of_notMem hsn,Finset.card_erase_of_mem huD.1]
+    omega
+  have pin : I.filter (fun v => Even (G.dist r v)) ⊆
+      I'.filter (fun v => Even (G.dist r v)) := by
+    intro v hv
+    obtain ⟨hI',he⟩ := Finset.mem_filter.mp hv
+    have hne : v ≠ u := by
+      intro h
+      subst v
+      rw [huD.2.1] at he
+      exact (by decide : ¬ Even (3 : ℕ)) he
+    exact Finset.mem_filter.mpr ⟨Finset.mem_insert_of_mem (Finset.mem_erase.mpr ⟨hne,hI'⟩),he⟩
+  have h₃mem (v : V) (hd : G.dist r v = 3) : v ∈ I' ↔ v ≠ u ∧ v ∈ I := by
+    have hne : v ≠ s := fun h => by rw [h,hsd.1] at hd; omega
+    simp [I',hne]
+  have qeq : radius4Q G r I' = insert u Q := by
+    ext v
+    by_cases hv : G.dist r v = 3
+    · by_cases h : v = u
+      · subst v
+        simp [radius4Q,huD.2.1,h₃mem u huD.2.1]
+      · simp [Q,radius4Q,hv,h,h₃mem v hv]
+    · have hn : v ≠ u := fun h => hv (h ▸ huD.2.1)
+      simp [Q,radius4Q,hv,hn]
+  have jeq : radius4J G r I' = J := by
+    ext v
+    simp only [radius4J, Finset.mem_filter, J,qeq]
+    constructor
+    · rintro ⟨hiv, hd,q,hq,e⟩
+      obtain ⟨hne,hv⟩ := (h₃mem v hd).mp hiv
+      rcases Finset.mem_insert.mp hq with rfl | hq
+      · exact (hI hv huD.1 hne e).elim
+      · exact ⟨hv,hd,q,hq,e⟩
+    · rintro ⟨hv,hd,q,hq,e⟩
+      have hne : v ≠ u := fun h => huD.2.2 ⟨q,hq,h ▸ e⟩
+      exact ⟨(h₃mem v hd).mpr ⟨hne,hv⟩,hd,q,Finset.mem_insert_of_mem hq,e⟩
+  refine ⟨hi',hc',pin,?_⟩
+  intro w
+  change radius4Q G r (insert s (I.erase u)) = _ at qeq
+  change radius4J G r (insert s (I.erase u)) = _ at jeq
+  simp only [radius4W,Finset.mem_filter,Finset.mem_univ,true_and,qeq,jeq]
+  constructor
+  · rintro ⟨hd,h⟩
+    refine ⟨⟨hd,?_⟩,?_⟩
+    · rintro ⟨v,hv,e⟩
+      exact h ⟨v,(Finset.mem_union.mp hv).elim
+        (fun hq => Finset.mem_union_left _ (Finset.mem_insert_of_mem hq))
+        (Finset.mem_union_right _),e⟩
+    · exact fun e => h ⟨u,Finset.mem_union_left _ (Finset.mem_insert_self _ _),e⟩
+  · rintro ⟨⟨hd,h⟩,hne⟩
+    refine ⟨hd,?_⟩
+    rintro ⟨v,hv,e⟩
+    rcases Finset.mem_union.mp hv with hq | hj
+    · rcases Finset.mem_insert.mp hq with rfl | hq
+      · exact hne e
+      · exact h ⟨v,Finset.mem_union_left _ hq,e⟩
+    · exact h ⟨v,Finset.mem_union_right _ hj,e⟩
+
+/-- A single hard-hole clique with an anchor at any one hole. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_clique_with_anchor
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V) (hI : G.IsIndepSet (I : Set V))
+    (hWcl : G.IsClique (radius4W G r I : Set V))
+    (w x : V) (hw : w ∈ radius4W G r I)
+    (ex : G.Adj w x) (hx : x ∈ I) (hx₄ : G.dist r x = 4) :
+    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      I.filter (fun y => Even (G.dist r y)) ⊆ B ∧
+      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + I.card + (Finset.univ.filter (fun y => Even (G.dist r y))).card ≤
+        (Finset.univ.filter (fun y => T.degree y = 1)).card + B.card := by
+  classical
+  obtain ⟨_, _, u, hu, eu⟩ := radius4W_has_parent G hG r I hI w hw
+  by_cases hn : ∃ v ∈ radius4U G r I, v ≠ u
+  · obtain ⟨v,hv,hvu⟩ := hn
+    exact conjecture180_witnesses_of_dist_le_four_of_clique_anchor G hG r hr I hI
+      hWcl w u v x hw hu hv hvu eu ex hx hx₄
+  apply conjecture180_witnesses_of_dist_le_four_of_parent_cover G hG r hr I {u} {w} hI
+  · simpa using hu
+  · exact ⟨u,Finset.mem_singleton_self _⟩
+  · intro t ht
+    obtain ⟨_, _, v, hv, e⟩ := radius4W_has_parent G hG r I hI t ht
+    have he : v = u := by by_contra! h; exact hn ⟨v,hv,h⟩
+    exact ⟨u,Finset.mem_singleton_self _,he ▸ e⟩
+  · simpa using hw
+  · exact radius4_indep_singleton G w
+  · simp
+
+/-- At distance at most four, every nonempty single clique of hard holes
+satisfies the fixed-root pinned WOWII #180 inequality. -/
+theorem conjecture180_witnesses_of_dist_le_four_of_clique_holes
+    [Fintype V] [Nontrivial V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4) (I : Finset V) (hI : G.IsIndepSet (I : Set V))
+    (hWcl : G.IsClique (radius4W G r I : Set V))
+    (hWn : (radius4W G r I).Nonempty) :
+    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      I.filter (fun y => Even (G.dist r y)) ⊆ B ∧
+      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + I.card + (Finset.univ.filter (fun y => Even (G.dist r y))).card ≤
+        (Finset.univ.filter (fun y => T.degree y = 1)).card + B.card := by
+  classical
+  let U := radius4U G r I
+  let W := radius4W G r I
+  by_cases ha : ∃ w ∈ W, ∃ x ∈ I, G.dist r x = 4 ∧ G.Adj w x
+  · obtain ⟨w,hw,x,hx,hx₄,e⟩ := ha
+    exact conjecture180_witnesses_of_dist_le_four_of_clique_with_anchor G hG r hr I hI
+      hWcl w x hw e hx hx₄
+  by_cases ht : ∃ w ∈ W, ∃ u ∈ U, ∃ v ∈ U, u ≠ v ∧ G.Adj u w ∧ G.Adj v w
+  · obtain ⟨w,hw,u,hu,v,hv,hne,eu,ev⟩ := ht
+    exact conjecture180_witnesses_of_dist_le_four_of_clique_two_parents G hG r hr I hI
+      hWcl w u v hw hu hv hne eu ev
+  obtain ⟨s,hs⟩ := hWn
+  obtain ⟨hs₄, _, u, hu, eu⟩ := radius4W_has_parent G hG r I hI s hs
+  by_cases hall : ∀ w ∈ W, G.Adj u w
+  · apply conjecture180_witnesses_of_dist_le_four_of_parent_cover G hG r hr I {u} {s} hI
+    · simpa using hu
+    · exact ⟨u,Finset.mem_singleton_self _⟩
+    · exact fun w hw => ⟨u,Finset.mem_singleton_self _,hall w hw⟩
+    · simpa using hs
+    · exact radius4_indep_singleton G s
+    · simp
+  · push Not at hall
+    obtain ⟨t,htW,htno⟩ := hall
+    obtain ⟨hI', hcard, hpins, hW⟩ := radius4_exchange_hard_hole G hG r hr I hI s u hs hu
+      (fun v hv ev => by by_contra! h; exact ht ⟨s,hs,v,hv,u,hu,h,ev,eu⟩)
+      (fun v hv hd e => ha ⟨s,hs,v,hv,hd,e⟩)
+    let I' := insert s (I.erase u)
+    have ht' : t ∈ radius4W G r I' := (hW t).mpr ⟨htW,htno⟩
+    have hcl' : G.IsClique (radius4W G r I' : Set V) :=
+      fun x hx y hy hne => hWcl ((hW x).mp hx).1 ((hW y).mp hy).1 hne
+    have hne : t ≠ s := fun e => htno (e.symm ▸ eu)
+    obtain ⟨B,T,d,hBp,hBb,hTG,hT,hbound⟩ :=
+      conjecture180_witnesses_of_dist_le_four_of_clique_with_anchor G hG r hr I' hI'
+        hcl' t s ht' (hWcl htW hs hne) (Finset.mem_insert_self _ _) hs₄
+    change I'.card = I.card at hcard
+    exact ⟨B,T,d,hpins.trans hBp,hBb,hTG,hT,by simpa only [hcard] using hbound⟩
+
+/-- WOWII #180 when a maximizing even root has eccentricity at most
+four and its nonempty hard holes form a clique. -/
+theorem conjecture180_of_max_even_root_dist_le_four_of_clique_holes [Fintype V] [Nontrivial V]
+    [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj] (hG : G.Connected) (r : V)
+    (hr : ∀ v, G.dist r v ≤ 4)
+    (I : Finset V) (hi : G.IsIndepSet (I : Set V)) (hcard : I.card = G.indepNum)
+    (hWcl : G.IsClique (radius4W G r I : Set V))
+    (hWn : (radius4W G r I).Nonempty)
+    (hmax : ∀ x : V, (Finset.univ.filter (fun v => Even (G.dist x v))).card ≤
+      (Finset.univ.filter (fun v => Even (G.dist r v))).card) :
+    let sizes := Finset.univ.image
+      (fun x : V => (Finset.univ.filter (fun v => Even (G.dist x v))).card)
+    ∃ (B : Finset V) (T : SimpleGraph V) (_ : DecidableRel T.Adj),
+      (G.induce (B : Set V)).IsBipartite ∧ T ≤ G ∧ T.IsTree ∧
+      1 + G.indepNum + sizes.max' (by simp [sizes]) ≤
+        (Finset.univ.filter (fun v => T.degree v = 1)).card + B.card := by
+  classical
+  let evenSize := fun x : V => (Finset.univ.filter (fun v => Even (G.dist x v))).card
+  let sizes := Finset.univ.image evenSize
+  let M := sizes.max' (by simp [sizes])
+  obtain ⟨x, _, hx⟩ := Finset.mem_image.mp (show M ∈ sizes from Finset.max'_mem _ _)
+  obtain ⟨B, T, i, _, hb, hTG, ht, hbound⟩ :=
+    conjecture180_witnesses_of_dist_le_four_of_clique_holes G hG r hr I hi hWcl hWn
+  refine ⟨B, T, i, hb, hTG, ht, ?_⟩
+  change 1 + G.indepNum + M ≤ _
+  rw [← hx, ← hcard]
+  exact (Nat.add_le_add_left (hmax x) (1 + I.card)).trans hbound
+
 end WOWII180
 
 #print axioms WOWII180.radius_four_dominating_by_layer_attachment
@@ -929,3 +1413,14 @@ end WOWII180
 #print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_independent_holes
 
 #print axioms WOWII180.conjecture180_of_max_even_root_dist_le_four_of_parent_cover
+
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_repair
+
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_clique_two_parents
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_clique_anchor
+
+#print axioms WOWII180.radius4_exchange_hard_hole
+
+#print axioms WOWII180.conjecture180_witnesses_of_dist_le_four_of_clique_holes
+
+#print axioms WOWII180.conjecture180_of_max_even_root_dist_le_four_of_clique_holes

@@ -22,6 +22,8 @@
 
 [RadiusFour.lean](RadiusFour.lean) 核验第四层前驱覆盖判据，包括非空难点集独立的情形。见 [§59](../proofs/59-radius-four-parent-cover.md)。
 
+[§60](../proofs/60-radius-four-clique-holes.md) 的 Lean 定理覆盖非空的第四层难点集成单团的情形，不限制第一层或团大小。
+
 ## 复现
 
 需安装 [Elan](https://github.com/leanprover/elan)。在仓库根目录：
