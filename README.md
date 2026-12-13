@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-14：用第四层内部边连接奇环闭合点，通过 Lean 核验
+
+[Lean 源码](lean/RadiusFourCycle.lean) · [证明范围](proofs/75-radius-four-connected-parent-blocks.md)。枢轴可沿第四层路径接到保留的前驱；奇环闭合点若邻接另一已覆盖枢轴，无需额外保留前驱。
+
 ## 2026-12-14：用低层独立集替换第三层代表，判据与推论通过 Lean 核验
 
 [Lean 源码](lean/RadiusFourFreeCover.lean) · [证明范围](proofs/74-radius-four-low-profit.md)。只在二分见证中移除与低层独立集冲突的代表，支配集不变；特别覆盖只接触同一个自由第三层分量的两个不相邻第二层顶点。
