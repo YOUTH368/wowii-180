@@ -18,6 +18,8 @@
 
 [§97 唯一入口与距离分解](proofs/97-separated-gate-distances.md) · [Lean](lean/GateMetric.lean)：由跨区边只能连接两区入口推出跨区距离等式，不再预设该等式。
 
+[§98 二分核心的细分传递](proofs/98-gated-bipartite-subdivision.md) · [Lean](lean/GateSplitFiber.lean)：非二分附件可经单一入口附接，且不再额外预设任何距离公式。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。
