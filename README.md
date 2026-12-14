@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-15：二次细分后，连通支配集给出的叶子下界不变
+
+[证明与适用范围](proofs/93-twice-subdivision-domination.md) · [Lean](lean/TwiceSubdivisionDomination.lean)。任意旧连通支配集可以增加两个顶点得到新见证，因此对应的新生成树叶子下界不降低。
+
 ## 2026-12-14：二次细分时，二分子图见证可增加两个顶点
 
 [证明与适用范围](proofs/92-twice-subdivision-transfer.md) · [Lean](lean/TwiceSubdivisionTransfer.lean)。独立数与二分子图两项已完成核验；总体传递定理仍以距离奇偶和生成树叶子不减少为条件。
