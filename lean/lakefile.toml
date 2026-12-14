@@ -1,5 +1,5 @@
 name = "wowii180_partial"
-defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction", "RadiusFourSoft", "RadiusFourForest", "RadiusFourCycle", "RadiusFourHall", "RadiusFourReserved", "RadiusFourNormalize", "RadiusFourCliqueParts", "RadiusFourBipartiteHoles", "RadiusFourSimplicial", "RadiusFourFreeCover", "RadiusFourMixedRoots", "RadiusFourTerminalSelection", "RadiusFourSmallIndependence", "RadiusFourMixedCover", "RadiusFourClosedCluster", "RadiusFourNoHardHoles", "RadiusFourShortDomination", "RadiusFourParentSurplus", "RadiusFourLinkedPivot", "RadiusFourPivotBridge", "RadiusFourParentPivotCover", "RadiusFourIndependentHall", "RadiusFourSharedEdges", "RadiusFourLeakage", "RadiusFourCrossEdges", "RadiusFourOneReserve", "TwiceSubdivision", "TwiceSubdivisionTransfer", "TwiceSubdivisionDomination", "TwiceSubdivisionLeaves", "TwiceSubdivisionBipartite", "TwiceSubdivisionGates"]
+defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction", "RadiusFourSoft", "RadiusFourForest", "RadiusFourCycle", "RadiusFourHall", "RadiusFourReserved", "RadiusFourNormalize", "RadiusFourCliqueParts", "RadiusFourBipartiteHoles", "RadiusFourSimplicial", "RadiusFourFreeCover", "RadiusFourMixedRoots", "RadiusFourTerminalSelection", "RadiusFourSmallIndependence", "RadiusFourMixedCover", "RadiusFourClosedCluster", "RadiusFourNoHardHoles", "RadiusFourShortDomination", "RadiusFourParentSurplus", "RadiusFourLinkedPivot", "RadiusFourPivotBridge", "RadiusFourParentPivotCover", "RadiusFourIndependentHall", "RadiusFourSharedEdges", "RadiusFourLeakage", "RadiusFourCrossEdges", "RadiusFourOneReserve", "TwiceSubdivision", "TwiceSubdivisionTransfer", "TwiceSubdivisionDomination", "TwiceSubdivisionLeaves", "TwiceSubdivisionBipartite", "TwiceSubdivisionGates", "GateMetric"]
 
 [[require]]
 name = "mathlib"
@@ -134,3 +134,6 @@ name = "TwiceSubdivisionBipartite"
 
 [[lean_lib]]
 name = "TwiceSubdivisionGates"
+
+[[lean_lib]]
+name = "GateMetric"

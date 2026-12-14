@@ -46,6 +46,8 @@
 
 [§96](../proofs/96-twice-subdivision-gates.md) 与 [TwiceSubdivisionGates.lean](TwiceSubdivisionGates.lean) 核验给定门点距离等式时的环境图奇偶传递。
 
+[§97](../proofs/97-separated-gate-distances.md) 与 [GateMetric.lean](GateMetric.lean) 核验跨区距离分解及弱图映射的距离不增性。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。
