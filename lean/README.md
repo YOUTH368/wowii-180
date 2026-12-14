@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§83](../proofs/83-radius-four-linked-pivot.md) 与 [RadiusFourLinkedPivot.lean](RadiusFourLinkedPivot.lean) 核验枢纽经相邻枢纽或锚点接入的判据。
+
 [§82](../proofs/82-radius-four-parent-surplus.md) 与 [RadiusFourParentSurplus.lean](RadiusFourParentSurplus.lean) 核验未保留父点抵扣及两个直接推论。
 
 [§81](../proofs/81-radius-four-short-domination.md) 与 [RadiusFourShortDomination.lean](RadiusFourShortDomination.lean) 核验短支配集判据与正 Hall 亏量。
