@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-14：第四层难点图的支配数与独立数判据通过 Lean 核验
+
+[证明与适用范围](proofs/81-radius-four-short-domination.md) · [Lean](lean/RadiusFourShortDomination.lean)。在难点图上，独立数至少为支配数两倍即可应用；规范化后可再少一单位。条件不是针对整张图的支配数。
+
 ## 2026-12-14：第四层没有硬难点的整个分支已通过 Lean 核验
 
 [证明与适用范围](proofs/80-radius-four-empty-hard-holes.md) · [Lean 主定理](lean/RadiusFourNoHardHoles.lean)。固定根离心率不超过四，且第四层硬难点集合为空，即可得保持原独立集偶距顶点的结论，无需再附加第一层结构等条件。
