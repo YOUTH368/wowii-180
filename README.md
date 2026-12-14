@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-14：只需修补一个选定的最大亏量保留集
+
+[证明与适用范围](proofs/90-radius-four-one-reserve.md) · [Lean](lean/RadiusFourOneReserve.lean)。可用任意足够大的独立见证覆盖修补成本；最小修补集的大小由跨边界诱导匹配数给出上界。
+
 ## 2026-12-14：无共同父点的难点边不必有共同端点
 
 [证明与适用范围](proofs/89-radius-four-parent-cross-edges.md) · [Lean](lean/RadiusFourCrossEdges.lean)。满足四点交叉边条件时，一个额外枢纽就足以补上保留父点未覆盖的边界；允许没有共同端点的难点边。
