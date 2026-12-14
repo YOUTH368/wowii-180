@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§92](../proofs/92-twice-subdivision-transfer.md) 与 [TwiceSubdivisionTransfer.lean](TwiceSubdivisionTransfer.lean) 核验二分子图见证的扩张及条件传递定理。
+
 [§91](../proofs/91-twice-subdivision.md) 与 [TwiceSubdivision.lean](TwiceSubdivision.lean) 核验边的二次细分的独立数和条件性偶距计数。
 
 [§90](../proofs/90-radius-four-one-reserve.md) 与 [RadiusFourOneReserve.lean](RadiusFourOneReserve.lean) 核验单保留集的修补预算及私有见证匹配引理。
