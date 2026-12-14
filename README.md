@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-14：相邻难点共用父点时，允许独立集的 Hall 条件失败
+
+[证明与适用范围](proofs/87-radius-four-shared-parent-edges.md) · [Lean](lean/RadiusFourSharedEdges.lean)。若每条难点边的两端都有共同的第三层父点，可先保留最大亏量独立集的父点，再匹配剩余枢纽。
+
 ## 2026-12-14：第四层独立难点集的 Hall 判据
 
 [证明与适用范围](proofs/86-radius-four-independent-parent-hall.md) · [Lean](lean/RadiusFourIndependentHall.lean)。如果每个独立难点集拥有不少于自身大小的第三层父点，则半径四的有钉结论成立；难点的父点关系在规范化后保持不变。

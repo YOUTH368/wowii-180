@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§87](../proofs/87-radius-four-shared-parent-edges.md) 与 [RadiusFourSharedEdges.lean](RadiusFourSharedEdges.lean) 核验所有难点边共享父点时的最大亏量判据。
+
 [§86](../proofs/86-radius-four-independent-parent-hall.md) 与 [RadiusFourIndependentHall.lean](RadiusFourIndependentHall.lean) 核验独立难点集的 Hall 判据及父点邻域为团的推论。
 
 [§85](../proofs/85-radius-four-parent-pivot-cover.md) 与 [RadiusFourParentPivotCover.lean](RadiusFourParentPivotCover.lean) 核验父点与枢纽共同覆盖。
