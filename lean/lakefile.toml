@@ -1,5 +1,5 @@
 name = "wowii180_partial"
-defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction", "RadiusFourSoft", "RadiusFourForest", "RadiusFourCycle", "RadiusFourHall", "RadiusFourReserved", "RadiusFourNormalize", "RadiusFourCliqueParts", "RadiusFourBipartiteHoles", "RadiusFourSimplicial", "RadiusFourFreeCover", "RadiusFourMixedRoots", "RadiusFourTerminalSelection", "RadiusFourSmallIndependence", "RadiusFourMixedCover", "RadiusFourClosedCluster", "RadiusFourNoHardHoles", "RadiusFourShortDomination", "RadiusFourParentSurplus", "RadiusFourLinkedPivot", "RadiusFourPivotBridge", "RadiusFourParentPivotCover", "RadiusFourIndependentHall", "RadiusFourSharedEdges", "RadiusFourLeakage", "RadiusFourCrossEdges", "RadiusFourOneReserve", "TwiceSubdivision", "TwiceSubdivisionTransfer", "TwiceSubdivisionDomination", "TwiceSubdivisionLeaves", "TwiceSubdivisionBipartite", "TwiceSubdivisionGates", "GateMetric", "GateSplitFiber"]
+defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction", "RadiusFourSoft", "RadiusFourForest", "RadiusFourCycle", "RadiusFourHall", "RadiusFourReserved", "RadiusFourNormalize", "RadiusFourCliqueParts", "RadiusFourBipartiteHoles", "RadiusFourSimplicial", "RadiusFourFreeCover", "RadiusFourMixedRoots", "RadiusFourTerminalSelection", "RadiusFourSmallIndependence", "RadiusFourMixedCover", "RadiusFourClosedCluster", "RadiusFourNoHardHoles", "RadiusFourShortDomination", "RadiusFourParentSurplus", "RadiusFourLinkedPivot", "RadiusFourPivotBridge", "RadiusFourParentPivotCover", "RadiusFourIndependentHall", "RadiusFourSharedEdges", "RadiusFourLeakage", "RadiusFourCrossEdges", "RadiusFourOneReserve", "TwiceSubdivision", "TwiceSubdivisionTransfer", "TwiceSubdivisionDomination", "TwiceSubdivisionLeaves", "TwiceSubdivisionBipartite", "TwiceSubdivisionGates", "GateMetric", "GateSplitFiber", "CoreSeparation"]
 
 [[require]]
 name = "mathlib"
@@ -140,3 +140,6 @@ name = "GateMetric"
 
 [[lean_lib]]
 name = "GateSplitFiber"
+
+[[lean_lib]]
+name = "CoreSeparation"
