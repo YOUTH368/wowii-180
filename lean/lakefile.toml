@@ -1,5 +1,5 @@
 name = "wowii180_partial"
-defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction", "RadiusFourSoft", "RadiusFourForest", "RadiusFourCycle", "RadiusFourHall", "RadiusFourReserved", "RadiusFourNormalize", "RadiusFourCliqueParts", "RadiusFourBipartiteHoles", "RadiusFourSimplicial", "RadiusFourFreeCover", "RadiusFourMixedRoots", "RadiusFourTerminalSelection", "RadiusFourSmallIndependence", "RadiusFourMixedCover", "RadiusFourClosedCluster", "RadiusFourNoHardHoles", "RadiusFourShortDomination", "RadiusFourParentSurplus", "RadiusFourLinkedPivot", "RadiusFourPivotBridge", "RadiusFourParentPivotCover", "RadiusFourIndependentHall", "RadiusFourSharedEdges", "RadiusFourLeakage"]
+defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction", "RadiusFourSoft", "RadiusFourForest", "RadiusFourCycle", "RadiusFourHall", "RadiusFourReserved", "RadiusFourNormalize", "RadiusFourCliqueParts", "RadiusFourBipartiteHoles", "RadiusFourSimplicial", "RadiusFourFreeCover", "RadiusFourMixedRoots", "RadiusFourTerminalSelection", "RadiusFourSmallIndependence", "RadiusFourMixedCover", "RadiusFourClosedCluster", "RadiusFourNoHardHoles", "RadiusFourShortDomination", "RadiusFourParentSurplus", "RadiusFourLinkedPivot", "RadiusFourPivotBridge", "RadiusFourParentPivotCover", "RadiusFourIndependentHall", "RadiusFourSharedEdges", "RadiusFourLeakage", "RadiusFourCrossEdges"]
 
 [[require]]
 name = "mathlib"
@@ -110,3 +110,6 @@ name = "RadiusFourSharedEdges"
 
 [[lean_lib]]
 name = "RadiusFourLeakage"
+
+[[lean_lib]]
+name = "RadiusFourCrossEdges"
