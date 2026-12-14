@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§82](../proofs/82-radius-four-parent-surplus.md) 与 [RadiusFourParentSurplus.lean](RadiusFourParentSurplus.lean) 核验未保留父点抵扣及两个直接推论。
+
 [§81](../proofs/81-radius-four-short-domination.md) 与 [RadiusFourShortDomination.lean](RadiusFourShortDomination.lean) 核验短支配集判据与正 Hall 亏量。
 
 [§80](../proofs/80-radius-four-empty-hard-holes.md) 与 [RadiusFourNoHardHoles.lean](RadiusFourNoHardHoles.lean) 核验所有第四层硬难点为空的情形；[RadiusFourClosedCluster.lean](RadiusFourClosedCluster.lean) 是换色和支配预算的辅助证明。

@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-14：第四层枢纽的未保留父点可抵扣支配预算
+
+[证明与适用范围](proofs/82-radius-four-parent-surplus.md) · [Lean](lean/RadiusFourParentSurplus.lean)。不必预先规范化独立集；当两个支配枢纽共用父点，或某个枢纽有第二个父点时，所需独立见证比两倍枢纽数少一即可。
+
 ## 2026-12-14：第四层难点图的支配数与独立数判据通过 Lean 核验
 
 [证明与适用范围](proofs/81-radius-four-short-domination.md) · [Lean](lean/RadiusFourShortDomination.lean)。在难点图上，独立数至少为支配数两倍即可应用；规范化后可再少一单位。条件不是针对整张图的支配数。
