@@ -44,6 +44,8 @@
 
 [§95](../proofs/95-twice-subdivision-bipartite.md) 与 [TwiceSubdivisionBipartite.lean](TwiceSubdivisionBipartite.lean) 核验整个原图为二分图时的距离奇偶和完整见证传递。
 
+[§96](../proofs/96-twice-subdivision-gates.md) 与 [TwiceSubdivisionGates.lean](TwiceSubdivisionGates.lean) 核验给定门点距离等式时的环境图奇偶传递。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。
