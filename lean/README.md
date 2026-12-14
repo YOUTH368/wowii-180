@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§80](../proofs/80-radius-four-empty-hard-holes.md) 与 [RadiusFourNoHardHoles.lean](RadiusFourNoHardHoles.lean) 核验所有第四层硬难点为空的情形；[RadiusFourClosedCluster.lean](RadiusFourClosedCluster.lean) 是换色和支配预算的辅助证明。
+
 [§79](../proofs/79-radius-four-mixed-hole-cover.md) 与 [RadiusFourMixedCover.lean](RadiusFourMixedCover.lean) 核验混合覆盖判据及规范化后全无锚点的推论。
 
 [§78](../proofs/78-radius-four-hole-independence-two.md) 与 [RadiusFourSmallIndependence.lean](RadiusFourSmallIndependence.lean) 核验难点图独立数至多二的固定根情形。
