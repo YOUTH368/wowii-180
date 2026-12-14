@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-14：混合覆盖判据及规范化后全无锚点情形通过 Lean 核验
+
+[证明与适用范围](proofs/79-radius-four-mixed-hole-cover.md) · [Lean](lean/RadiusFourMixedCover.lean)。覆盖可同时使用预留前驱与第四层枢轴；对已经规范化且全无锚点的难点图，不再要求其有特定形状。
+
 ## 2026-12-14：第四层难点独立数至多 2，通过 Lean 核验
 
 [证明与适用范围](proofs/78-radius-four-hole-independence-two.md) · [Lean](lean/RadiusFourSmallIndependence.lean)。条件只针对难点图，覆盖五环等并非弦图或二分图的情形。

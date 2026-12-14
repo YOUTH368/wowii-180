@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§79](../proofs/79-radius-four-mixed-hole-cover.md) 与 [RadiusFourMixedCover.lean](RadiusFourMixedCover.lean) 核验混合覆盖判据及规范化后全无锚点的推论。
+
 [§78](../proofs/78-radius-four-hole-independence-two.md) 与 [RadiusFourSmallIndependence.lean](RadiusFourSmallIndependence.lean) 核验难点图独立数至多二的固定根情形。
 
 [§77](../proofs/77-radius-four-hereditary-tight-clique-cover.md) 使用 [RadiusFourTerminalSelection.lean](RadiusFourTerminalSelection.lean) 构造森林，正式移除无锚点邻接限制，并包含任意二分与弦图难点子例。
