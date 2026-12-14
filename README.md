@@ -10,6 +10,10 @@
 
 设 G 为至少有两个顶点的有限简单连通图。记 L 为生成树的最大叶数，b 为最大诱导二分子图的阶，α 为独立数，M 为离某个顶点偶数距离的顶点数的最大值（计入该顶点）。[原题目录](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/)第 180 题猜想 **L + b ≥ 1 + α + M**。
 
+## 2026-12-14：父点与枢纽可以共同覆盖第四层难点
+
+[证明与适用范围](proofs/85-radius-four-parent-pivot-cover.md) · [Lean](lean/RadiusFourParentPivotCover.lean)。保留父点能直接覆盖部分难点时，可以减少必需的支配枢纽，并继续抵扣未保留的父点。
+
 ## 2026-12-14：第四层支配枢纽可以经一个中间顶点接入
 
 [证明与适用范围](proofs/84-radius-four-pivot-bridge.md) · [Lean](lean/RadiusFourPivotBridge.lean)。新增一顶点即可把两个枢纽接起来，或接入另一枢纽的父点时，可抵扣一单位支配预算。

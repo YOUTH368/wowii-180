@@ -42,6 +42,8 @@
 
 [§69](../proofs/69-radius-four-bipartite-holes.md) 与 [RadiusFourBipartiteHoles.lean](RadiusFourBipartiteHoles.lean) 核验二分难点图且无锚难点独立的特例。
 
+[§85](../proofs/85-radius-four-parent-pivot-cover.md) 与 [RadiusFourParentPivotCover.lean](RadiusFourParentPivotCover.lean) 核验父点与枢纽共同覆盖。
+
 [§84](../proofs/84-radius-four-pivot-bridge.md) 与 [RadiusFourPivotBridge.lean](RadiusFourPivotBridge.lean) 核验单中间点桥接判据。
 
 [§83](../proofs/83-radius-four-linked-pivot.md) 与 [RadiusFourLinkedPivot.lean](RadiusFourLinkedPivot.lean) 核验枢纽经相邻枢纽或锚点接入的判据。
