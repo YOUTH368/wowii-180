@@ -57,6 +57,7 @@
 [§115 核心到路径内部的距离](proofs/115-corridor-terminal-walks.md) · [Lean](lean/CorridorTerminalWalks.lean)：距离等于经两端进入的两条路线长度的最小值。
 [§116 路径内部两点的距离](proofs/116-corridor-interior-metric.md) · [Lean](lean/CorridorInteriorMetric.lean)：精确计算直接走与经核心绕行两种路线的最小值。
 [§117 内部偏移的偶距计数](proofs/117-corridor-offset-counting.md) · [Lean](lean/CorridorOffsetCounting.lean)：两侧各延长两个位置时，数值区间恰好多两项偶距。
+[§118 内部根的实际偶距集合](proofs/118-corridor-interior-shell.md) · [Lean](lean/CorridorInteriorShell.lean)：长路径增加四步、旧内部根平移两格，整个偶距集合恰好多两个顶点。
 
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
