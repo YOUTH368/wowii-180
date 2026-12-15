@@ -58,6 +58,8 @@
 
 [§102](../proofs/102-radius-four-single-boundary.md) 与 [RadiusFourLexExchange.lean](RadiusFourLexExchange.lean) 核验最大缺额并列时的严格交换和单顶点边界的充分条件。
 
+[§103](../proofs/103-radius-four-bounded-boundary.md) 与 [RadiusFourBoundedExchange.lean](RadiusFourBoundedExchange.lean) 核验有界边界的小子集判据及双顶点特例。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。
