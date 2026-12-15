@@ -79,6 +79,7 @@
 [§112](../proofs/112-corridor-parity-arithmetic.md) 与 [CorridorParityArithmetic.lean](CorridorParityArithmetic.lean) 核验双入口长路径的奇偶算术。
 
 [§113](../proofs/113-corridor-shell-gluing.md) 与 [CorridorShellGluing.lean](CorridorShellGluing.lean) 核验双入口路径归约的条件计数步骤。
+[§114](../proofs/114-corridor-core-metric.md) 与 [CorridorMetric.lean](CorridorMetric.lean) 核验具体路径扩展及旧顶点距离保持。
 
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
