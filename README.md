@@ -32,6 +32,8 @@
 
 [§104 共用父点转入储备](proofs/104-radius-four-promoted-pair-parents.md) · [Lean](lean/RadiusFourPromotedParents.lean)：处理双顶点边界中匹配失败但能用储备恢复覆盖的情形。
 
+[§105 按剩余覆盖替换修复点](proofs/105-radius-four-relative-replacement.md) · [Lean](lean/RadiusFourRelativeReplacement.lean)：替代父点只需接手旧储备和保留修复点尚未覆盖的部分。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。

@@ -62,6 +62,8 @@
 
 [§104](../proofs/104-radius-four-promoted-pair-parents.md) 与 [RadiusFourPromotedParents.lean](RadiusFourPromotedParents.lean) 核验将失败配对的唯一父点纳入储备的充分条件。
 
+[§105](../proofs/105-radius-four-relative-replacement.md) 与 [RadiusFourRelativeReplacement.lean](../lean/RadiusFourRelativeReplacement.lean) 核验只补剩余覆盖的父点替换判据。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。

@@ -1,5 +1,5 @@
 name = "wowii180_partial"
-defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction", "RadiusFourSoft", "RadiusFourForest", "RadiusFourCycle", "RadiusFourHall", "RadiusFourReserved", "RadiusFourNormalize", "RadiusFourCliqueParts", "RadiusFourBipartiteHoles", "RadiusFourSimplicial", "RadiusFourFreeCover", "RadiusFourMixedRoots", "RadiusFourTerminalSelection", "RadiusFourSmallIndependence", "RadiusFourMixedCover", "RadiusFourClosedCluster", "RadiusFourNoHardHoles", "RadiusFourShortDomination", "RadiusFourParentSurplus", "RadiusFourLinkedPivot", "RadiusFourPivotBridge", "RadiusFourParentPivotCover", "RadiusFourIndependentHall", "RadiusFourSharedEdges", "RadiusFourLeakage", "RadiusFourCrossEdges", "RadiusFourOneReserve", "TwiceSubdivision", "TwiceSubdivisionTransfer", "TwiceSubdivisionDomination", "TwiceSubdivisionLeaves", "TwiceSubdivisionBipartite", "TwiceSubdivisionGates", "GateMetric", "GateSplitFiber", "CoreSeparation", "OutsideCore", "RadiusFourReserveExchange", "RadiusFourLexExchange", "RadiusFourBoundedExchange", "RadiusFourPromotedParents"]
+defaultTargets = ["PinnedFour", "DominatingPath", "Section50", "JoinCertificates", "LeafBridge", "BoundedRadius", "RadiusThree", "RadiusThreeTight", "RadiusThreeFinal", "RadiusFour", "RadiusFourReduction", "RadiusFourSoft", "RadiusFourForest", "RadiusFourCycle", "RadiusFourHall", "RadiusFourReserved", "RadiusFourNormalize", "RadiusFourCliqueParts", "RadiusFourBipartiteHoles", "RadiusFourSimplicial", "RadiusFourFreeCover", "RadiusFourMixedRoots", "RadiusFourTerminalSelection", "RadiusFourSmallIndependence", "RadiusFourMixedCover", "RadiusFourClosedCluster", "RadiusFourNoHardHoles", "RadiusFourShortDomination", "RadiusFourParentSurplus", "RadiusFourLinkedPivot", "RadiusFourPivotBridge", "RadiusFourParentPivotCover", "RadiusFourIndependentHall", "RadiusFourSharedEdges", "RadiusFourLeakage", "RadiusFourCrossEdges", "RadiusFourOneReserve", "TwiceSubdivision", "TwiceSubdivisionTransfer", "TwiceSubdivisionDomination", "TwiceSubdivisionLeaves", "TwiceSubdivisionBipartite", "TwiceSubdivisionGates", "GateMetric", "GateSplitFiber", "CoreSeparation", "OutsideCore", "RadiusFourReserveExchange", "RadiusFourLexExchange", "RadiusFourBoundedExchange", "RadiusFourPromotedParents", "RadiusFourRelativeReplacement"]
 
 [[require]]
 name = "mathlib"
@@ -158,3 +158,6 @@ name = "RadiusFourBoundedExchange"
 
 [[lean_lib]]
 name = "RadiusFourPromotedParents"
+
+[[lean_lib]]
+name = "RadiusFourRelativeReplacement"
