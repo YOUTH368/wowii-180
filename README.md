@@ -22,6 +22,8 @@
 
 [§99 删除核心内部边的分离判据](proofs/99-core-separation-test.md) · [Lean](lean/CoreSeparation.lean)：直接从剩余图的连通分量确定入口，无需手工提供入口。
 
+[§100 核心外分量单入口](proofs/100-single-outside-attachments.md) · [Lean](lean/OutsideCore.lean)：只需检查核心顶点以外各分量的核心邻居，即可应用细分传递。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。
