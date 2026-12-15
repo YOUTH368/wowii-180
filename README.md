@@ -54,6 +54,7 @@
 
 [§113 合并偶距计数](proofs/113-corridor-shell-gluing.md) · [Lean](lean/CorridorShellGluing.lean)：已核验重复顶点扣除和最大偶距数的条件传递。
 [§114 原核心距离保持](proofs/114-corridor-core-metric.md) · [Lean](lean/CorridorMetric.lean)：双入口路径不短于原端点距离时，旧顶点之间的距离不变。
+[§115 核心到路径内部的距离](proofs/115-corridor-terminal-walks.md) · [Lean](lean/CorridorTerminalWalks.lean)：距离等于经两端进入的两条路线长度的最小值。
 
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
