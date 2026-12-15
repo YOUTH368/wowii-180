@@ -61,6 +61,7 @@
 [§119 核心根的实际偶距集合](proofs/119-corridor-core-shell.md) · [Lean](lean/CorridorCoreShell.lean)：足够长的路径增加四步时，每个旧核心根的偶距集合恰好多两个顶点。
 [§120 左端两个新根的偶距集合](proofs/120-corridor-left-ends.md) · [Lean](lean/CorridorLeftEnds.lean)：最左两个未匹配新根分别与旧首内部根和旧左端点比较，偶距数恰多二。
 [§121 最大偶距数恰增二](proofs/121-corridor-maximum-even-shell.md) · [Lean](lean/CorridorMaxShell.lean)：足够长的双入口路径延长四步时，已核验取遍所有根的最大值。
+[§122 细分与路径延长同构](proofs/122-corridor-subdivision-isomorphism.md) · [Lean](lean/CorridorSplitIso.lean)：核验首边插入两点就是把路径延长两步。
 
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
