@@ -52,6 +52,8 @@
 
 [§112 双入口长路径的奇偶算术](proofs/112-corridor-parity-arithmetic.md) · [Lean](lean/CorridorParityArithmetic.lean)：已核验四步加长中的算术；实际图距离与完整归约尚未形式化。
 
+[§113 合并偶距计数](proofs/113-corridor-shell-gluing.md) · [Lean](lean/CorridorShellGluing.lean)：已核验重复顶点扣除和最大偶距数的条件传递。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。
