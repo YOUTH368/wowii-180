@@ -64,6 +64,8 @@
 
 [§105](../proofs/105-radius-four-relative-replacement.md) 与 [RadiusFourRelativeReplacement.lean](../lean/RadiusFourRelativeReplacement.lean) 核验只补剩余覆盖的父点替换判据。
 
+[§106](../proofs/106-radius-four-minimal-matching-obstructions.md) 与 [RadiusFourHitDeficiencies.lean](RadiusFourHitDeficiencies.lean) 核验极小匹配缺口恰为一，以及命中各极小障碍的判据。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。
