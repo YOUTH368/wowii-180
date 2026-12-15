@@ -2,7 +2,11 @@
 
 > **一般猜想仍未解决。** 下列结论是对特定图类的证明，不是 WOWII 第 180 题的一般证明。有限枚举也不能代替一般证明。
 >
-> **最新已证范围：** 所有连通仙人掌图（两个不同的环至多共享一个顶点），以及删去至多三个顶点即可变成二分图的连通图（[完整子类证明](proofs/48-three-vertices-to-bipartite.md)）。连通块图、度数至少 3 的顶点两两不相邻的图亦已证明。所有连通无爪图也已证明，更一般地覆盖 $P\le\tau+1$（$P$ 为最大距离奇偶类大小，$\tau=n-\alpha$）。
+> **Lean 已完整验证：** 所有直径至多 3 的有限简单连通图（至少两个顶点，不限制顶点数）。[§58 证明](proofs/58-diameter-at-most-three.md) · [Lean 源码](lean/RadiusThreeFinal.lean)。
+>
+> **直径 4 尚未全证。** 已验证特定子类，例如[无硬难点 §80](proofs/80-radius-four-empty-hard-holes.md)和[可在归一化前检查的条件 §110](proofs/110-radius-four-guarded-normalization.md)；不能据此声称一般猜想已证。
+>
+> **较早的子类证明：** 所有连通仙人掌图（两个不同的环至多共享一个顶点），以及删去至多三个顶点即可变成二分图的连通图（[完整子类证明](proofs/48-three-vertices-to-bipartite.md)）。连通块图、度数至少 3 的顶点两两不相邻的图亦已证明。所有连通无爪图也已证明，更一般地覆盖 $P\le\tau+1$（$P$ 为最大距离奇偶类大小，$\tau=n-\alpha$）。
 >
 > **审查状态（2026-12-07）：** 另一名 AI 审查者逐步复核了仙人掌图证明与删一点可二分的证明，未发现数学漏洞。[阅览审查记录](proofs/REVIEW-2026-12-07.md)。这不是 Lean 形式化验证或外部同行评审。 
 >
@@ -43,6 +47,8 @@
 [§109 储备覆盖有锚难点](proofs/109-radius-four-anchored-sponsor-pool.md) · [Lean](lean/RadiusFourSponsorPool.lean)：有锚部分可由父点承担时，无锚部分由归一化自动匹配。
 
 [§110 归一化保护不可替换点](proofs/110-radius-four-guarded-normalization.md) · [Lean](lean/RadiusFourGuardedNormalization.lean)：可在归一化前检查交换判据，而不必事先知道哪些锚会出现。
+
+[§111 独占父点排除危险交换](proofs/111-radius-four-private-parent-guard.md) · [Lean](lean/RadiusFourPrivateParentGuard.lean)：有足量独占父点的难点不会进入不扩张的交换集。
 
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 

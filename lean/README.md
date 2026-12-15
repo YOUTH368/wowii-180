@@ -74,6 +74,8 @@
 
 [§110](../proofs/110-radius-four-guarded-normalization.md) 与 [RadiusFourGuardedNormalization.lean](RadiusFourGuardedNormalization.lean) 核验标记难点在归一化交换中不会获得新锚。
 
+[§111](../proofs/111-radius-four-private-parent-guard.md) 与 [RadiusFourPrivateParentGuard.lean](RadiusFourPrivateParentGuard.lean) 核验独占父点的局部保护判据。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。
