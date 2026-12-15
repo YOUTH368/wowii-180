@@ -26,6 +26,8 @@
 
 [§101 四层难点的储备交换](proofs/101-radius-four-reserve-exchange.md) · [Lean](lean/RadiusFourReserveExchange.lean)：按损失父点计数，可改用储备之外的修复点。
 
+[§102 四层难点的单顶点修复边界](proofs/102-radius-four-single-boundary.md) · [Lean](lean/RadiusFourLexExchange.lean)：优先选较大的最大缺额储备，可由单顶点边界直接推出匹配。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。
