@@ -40,6 +40,8 @@
 
 [§108 按共用父点分组修复](proofs/108-radius-four-shared-parent-sponsors.md) · [Lean](lean/RadiusFourParentSponsors.lean)：每个冲突组只需省掉一个可替换点，不必提前构造全局匹配。
 
+[§109 储备覆盖有锚难点](proofs/109-radius-four-anchored-sponsor-pool.md) · [Lean](lean/RadiusFourSponsorPool.lean)：有锚部分可由父点承担时，无锚部分由归一化自动匹配。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。

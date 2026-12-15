@@ -70,6 +70,8 @@
 
 [§108](../proofs/108-radius-four-shared-parent-sponsors.md) 与 [RadiusFourParentSponsors.lean](RadiusFourParentSponsors.lean) 核验按共用父点分组的修复判据。
 
+[§109](../proofs/109-radius-four-anchored-sponsor-pool.md) 与 [RadiusFourSponsorPool.lean](RadiusFourSponsorPool.lean) 核验有锚难点可替换的半径四判据。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。
