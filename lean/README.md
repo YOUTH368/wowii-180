@@ -54,6 +54,8 @@
 
 [§100](../proofs/100-single-outside-attachments.md) 与 [OutsideCore.lean](OutsideCore.lean) 核验核心外分量单入口判据与细分传递。
 
+[§101](../proofs/101-radius-four-reserve-exchange.md) 与 [RadiusFourReserveExchange.lean](RadiusFourReserveExchange.lean) 核验独立储备交换和外部修复的充分条件。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。
