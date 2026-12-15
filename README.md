@@ -42,6 +42,8 @@
 
 [§109 储备覆盖有锚难点](proofs/109-radius-four-anchored-sponsor-pool.md) · [Lean](lean/RadiusFourSponsorPool.lean)：有锚部分可由父点承担时，无锚部分由归一化自动匹配。
 
+[§110 归一化保护不可替换点](proofs/110-radius-four-guarded-normalization.md) · [Lean](lean/RadiusFourGuardedNormalization.lean)：可在归一化前检查交换判据，而不必事先知道哪些锚会出现。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。
