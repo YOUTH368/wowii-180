@@ -84,6 +84,7 @@
 [§116](../proofs/116-corridor-interior-metric.md) 与 [CorridorInteriorMetric.lean](CorridorInteriorMetric.lean) 核验路径内部两点间的精确距离。
 [§117](../proofs/117-corridor-offset-counting.md) 与 [CorridorOffsetCounting.lean](CorridorOffsetCounting.lean) 核验路径内部偏移区间的偶距增长。
 [§118](../proofs/118-corridor-interior-shell.md) 与 [CorridorInteriorShell.lean](CorridorInteriorShell.lean) 核验旧内部根平移后的完整偶距集合增长。
+[§119](../proofs/119-corridor-core-shell.md) 与 [CorridorCoreShell.lean](CorridorCoreShell.lean) 核验旧核心根的偶距增长。
 
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
