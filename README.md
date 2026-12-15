@@ -38,6 +38,8 @@
 
 [§107 保留未匹配修复点](proofs/107-radius-four-matched-owner-exchange.md) · [Lean](lean/RadiusFourMatchedOwnerExchange.lean)：可以省掉能由父点接手覆盖的已匹配点，从而留下原本未匹配的修复点。
 
+[§108 按共用父点分组修复](proofs/108-radius-four-shared-parent-sponsors.md) · [Lean](lean/RadiusFourParentSponsors.lean)：每个冲突组只需省掉一个可替换点，不必提前构造全局匹配。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。
