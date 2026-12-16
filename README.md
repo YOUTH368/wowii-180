@@ -67,6 +67,7 @@
 [§125 四个起始长度](proofs/125-corridor-four-seeds.md) · [Lean](lean/CorridorFourSeeds.lean)：固定核心和端点后，四个起始情形覆盖任意长的路径。
 [§126 两条路径的交换](proofs/126-two-corridor-exchange.md) · [Lean](lean/TwoCorridors.lean)：核验同时添加两条长路径时的核心距离保持和顺序无关性。
 [§127 两条长路径的十六组起始长度](proofs/127-two-corridor-sixteen-seeds.md) · [Lean](lean/TwoCorridorSeeds.lean)：两条路径长度均可无界，仅需相同核心上的十六组起始长度。
+[§128 直径四的局部父点条件](proofs/128-radius-four-local-parent-guard.md) · [Lean](lean/RadiusFourLocalParentGuard.lean)：允许父点在不可能参与交换的困难点之间共享。
 
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
