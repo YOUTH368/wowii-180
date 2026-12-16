@@ -73,6 +73,8 @@
 
 [§130 仅检查初始无锚的困难点](proofs/130-radius-four-unanchored-guard.md) · [Lean](lean/RadiusFourUnanchoredGuard.lean)：取最大独立集时，交换障碍只能发生在父点数恰好持平的集合上。
 
+[§131 把交换障碍缩到最小支撑](proofs/131-radius-four-smallest-tight-support.md) · [Lean](lean/RadiusFourTightSupport.lean)：给定一次持平交换，可缩到仍能触发同一问题的唯一最小子集。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。

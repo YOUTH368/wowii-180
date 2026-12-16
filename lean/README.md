@@ -99,6 +99,8 @@
 
 [§130](../proofs/130-radius-four-unanchored-guard.md) 与 [RadiusFourUnanchoredGuard.lean](RadiusFourUnanchoredGuard.lean) 核验无锚交换限制，以及最大独立集的父点数下界。
 
+[§131](../proofs/131-radius-four-smallest-tight-support.md) 与 [RadiusFourTightSupport.lean](RadiusFourTightSupport.lean) 核验固定交换内的最小持平支撑。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。
