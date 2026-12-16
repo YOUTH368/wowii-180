@@ -91,6 +91,7 @@
 [§123](../proofs/123-corridor-set-transport.md) 与 [CorridorSetTransport.lean](CorridorSetTransport.lean) 核验独立集和诱导二分顶点集在两次路径延长中的传递。
 [§124](../proofs/124-long-corridor-shortening.md) 与 [CorridorShortening.lean](CorridorShortening.lean) 核验生成树叶数及完整长路径缩短传递。
 [§125](../proofs/125-corridor-four-seeds.md) 与 [CorridorFourSeeds.lean](CorridorFourSeeds.lean) 核验模 4 起始长度和反例缩小。
+[§126](../proofs/126-two-corridor-exchange.md) 与 [TwoCorridors.lean](TwoCorridors.lean) 核验两路径交换同构及核心距离保持。
 
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
