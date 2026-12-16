@@ -105,6 +105,8 @@
 
 [§133](../proofs/133-radius-four-movable-parent-vacancy.md) 与 [RadiusFourTightVacancy.lean](RadiusFourTightVacancy.lean) 核验父点空位的充要条件。
 
+[§134](../proofs/134-radius-four-common-pivot-connector.md) 与 [RadiusFourCommonConnector.lean](RadiusFourCommonConnector.lean) 核验多个支点共用连接点的预算。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。
