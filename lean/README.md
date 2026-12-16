@@ -1,5 +1,7 @@
 # Lean 部分形式化 / Partial formalization
 
+一般猜想已有 Jasper Luo 的外部反例，且我们已独立复跑其 Lean 验证。见[复核记录](../proofs/135-external-counterexample-verification.md)。本目录的适用范围不变。
+
 本目录不是 WOWII 第 180 题的一般证明。它形式化了 [§50 第 1 部分](../proofs/50-independence-at-most-two.md)：当图与其补图均连通、且没有独立三元组时，任意指定独立集包含于一个恰有四个顶点的诱导二分子图。
 
 [源文件](PinnedFour.lean)中的五个定理：

@@ -1,10 +1,10 @@
 # WOWII 第 180 题
 
-> **一般猜想仍未解决。** 下列结论是对特定图类的证明，不是 WOWII 第 180 题的一般证明。有限枚举也不能代替一般证明。
+> **一般猜想已被反驳（2026-12-16 更新）。** Jasper Luo 的 81 点、115 边反例满足 $L_s+b\le 112<113\le 1+\alpha+M$。见[原始提交](https://github.com/google-deepmind/formal-conjectures/issues/10504)和[独立复核记录](proofs/135-external-counterexample-verification.md)。下列子类证明仍有效。
 >
 > **Lean 已完整验证：** 所有直径至多 3 的有限简单连通图（至少两个顶点，不限制顶点数）。[§58 证明](proofs/58-diameter-at-most-three.md) · [Lean 源码](lean/RadiusThreeFinal.lean)。
 >
-> **直径 4 尚未全证。** 已验证特定子类，例如[无硬难点 §80](proofs/80-radius-four-empty-hard-holes.md)和[可在归一化前检查的条件 §110](proofs/110-radius-four-guarded-normalization.md)；不能据此声称一般猜想已证。
+> **直径 4 尚未全证。** 已验证特定子类，例如[无硬难点 §80](proofs/80-radius-four-empty-hard-holes.md)和[可在归一化前检查的条件 §110](proofs/110-radius-four-guarded-normalization.md)；这个问题不由已知直径 8 的反例决定。
 >
 > **较早的子类证明：** 所有连通仙人掌图（两个不同的环至多共享一个顶点），以及删去至多三个顶点即可变成二分图的连通图（[完整子类证明](proofs/48-three-vertices-to-bipartite.md)）。连通块图、度数至少 3 的顶点两两不相邻的图亦已证明。所有连通无爪图也已证明，更一般地覆盖 $P\le\tau+1$（$P$ 为最大距离奇偶类大小，$\tau=n-\alpha$）。
 >
@@ -227,7 +227,7 @@
 
 ## 2026-12-13：所有直径至多三的连通图已通过 Lean 核验
 
-[Lean 证明](lean/RadiusThreeFinal.lean) · [证明说明](proofs/58-diameter-at-most-three.md)。不限顶点数，也不要求根的邻域连通。更一般地，只要某个实现最大偶距离类的根离心率至多三，原不等式即成立。一般猜想仍未解决。
+[Lean 证明](lean/RadiusThreeFinal.lean) · [证明说明](proofs/58-diameter-at-most-three.md)。不限顶点数，也不要求根的邻域连通。更一般地，只要某个实现最大偶距离类的根离心率至多三，原不等式即成立。这个子类不受外部反例影响。
 
 ## 2026-12-13：直径三的支配预算与边界分支
 
@@ -297,7 +297,7 @@
 - [根在森林外的单外叶三臂](proofs/45-one-exterior-leaf-root-outside.md)：覆盖分支点的两种奇偶，排除这类全部删三点候选。
 - [单外叶的长臂与换边限制](proofs/46-single-leaf-opposite-root-inside.md)：完全排除根侧长臂，并缩小剩余短根侧臂候选。
 - [两条长外尾的删点与翻转](proofs/47-two-long-tails-opposite-branch.md)：覆盖不限制根位置的一大类双外叶候选，两种分支点奇偶均有结论。
-- [删除至多三个顶点可二分](proofs/48-three-vertices-to-bipartite.md)：补齐单外叶与双外叶的最后分支，证明全部这一子类；一般猜想仍未解。
+- [删除至多三个顶点可二分](proofs/48-three-vertices-to-bipartite.md)：补齐单外叶与双外叶的最后分支，证明全部这一子类。
 - [所有至多 11 点的图](verification/geng-through-11.md)：使用 nauty/geng 和精确检查器，共覆盖 1,006,700,565 个 11 点非同构连通图，未见反例。
 - [早期九点核验](verification/README.md)：覆盖所有至多 9 点的连通图，未发现原题反例；另给出一个 8 点图，排除“任取最大独立集”的加强形式。代码和数据可复现。
 
