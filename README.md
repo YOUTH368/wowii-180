@@ -64,6 +64,7 @@
 [§122 细分与路径延长同构](proofs/122-corridor-subdivision-isomorphism.md) · [Lean](lean/CorridorSplitIso.lean)：核验首边插入两点就是把路径延长两步。
 [§123 路径延长的顶点集传递](proofs/123-corridor-set-transport.md) · [Lean](lean/CorridorSetTransport.lean)：加四步后，独立集回拉至多损失二，诱导二分顶点集可增四。
 [§124 长路径缩短定理](proofs/124-long-corridor-shortening.md) · [Lean](lean/CorridorShortening.lean)：核验从短图到长图的完整逐根证据传递。
+[§125 四个起始长度](proofs/125-corridor-four-seeds.md) · [Lean](lean/CorridorFourSeeds.lean)：固定核心和端点后，四个起始情形覆盖任意长的路径。
 
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
