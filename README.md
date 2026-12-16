@@ -69,6 +69,8 @@
 [§127 两条长路径的十六组起始长度](proofs/127-two-corridor-sixteen-seeds.md) · [Lean](lean/TwoCorridorSeeds.lean)：两条路径长度均可无界，仅需相同核心上的十六组起始长度。
 [§128 直径四的局部父点条件](proofs/128-radius-four-local-parent-guard.md) · [Lean](lean/RadiusFourLocalParentGuard.lean)：允许父点在不可能参与交换的困难点之间共享。
 
+[§129 局部缺额的精确条件](proofs/129-radius-four-exact-local-deficiency.md) · [Lean](lean/RadiusFourLocalDeficiency.lean)：按共享父点去重后，刻画恰好哪些交换使保护条件失效。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。

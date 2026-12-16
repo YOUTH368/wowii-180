@@ -95,6 +95,8 @@
 [§127](../proofs/127-two-corridor-sixteen-seeds.md) 与 [TwoCorridorSeeds.lean](TwoCorridorSeeds.lean) 核验全证据的同构搬运及双路径有限起始组合。
 [§128](../proofs/128-radius-four-local-parent-guard.md) 与 [RadiusFourLocalParentGuard.lean](RadiusFourLocalParentGuard.lean) 核验只需在可能参与交换的局部集合内检查缺额和父点。
 
+[§129](../proofs/129-radius-four-exact-local-deficiency.md) 与 [RadiusFourLocalDeficiency.lean](RadiusFourLocalDeficiency.lean) 把保护条件等价地化为逐边的局部缺额预算。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。
