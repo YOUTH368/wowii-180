@@ -103,6 +103,8 @@
 
 [§132](../proofs/132-radius-four-tight-reachability.md) 与 [RadiusFourTightReachability.lean](RadiusFourTightReachability.lean) 核验持平支撑的匹配可达性刻画。
 
+[§133](../proofs/133-radius-four-movable-parent-vacancy.md) 与 [RadiusFourTightVacancy.lean](RadiusFourTightVacancy.lean) 核验父点空位的充要条件。
+
 [§94](../proofs/94-twice-subdivision-leaves.md) 与 [TwiceSubdivisionLeaves.lean](TwiceSubdivisionLeaves.lean) 核验生成树叶子的传递和只依赖偶距条件的组合定理。
 
 [§93](../proofs/93-twice-subdivision-domination.md) 与 [TwiceSubdivisionDomination.lean](TwiceSubdivisionDomination.lean) 核验连通支配见证和叶子下界的传递。

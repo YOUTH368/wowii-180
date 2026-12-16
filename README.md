@@ -77,6 +77,8 @@
 
 [§132 用搜索找最小交换障碍](proofs/132-radius-four-tight-reachability.md) · [Lean](lean/RadiusFourTightReachability.lean)：已知持平交换，匹配其父点后，沿依赖边即可找到最小支撑。
 
+[§133 最小交换障碍中的匹配空位](proofs/133-radius-four-movable-parent-vacancy.md) · [Lean](lean/RadiusFourTightVacancy.lean)：保留一个固定父点不用，可把未配对的困难点移到最小支撑的任意位置。
+
 ## 2026-12-15：二次细分后，任意生成树的叶子数下界不降低
 
 [证明与适用范围](proofs/94-twice-subdivision-leaves.md) · [Lean](lean/TwiceSubdivisionLeaves.lean)。生成树见证传递已通过核验；组合后的 #180 传递定理现在只待验证距离奇偶条件。
